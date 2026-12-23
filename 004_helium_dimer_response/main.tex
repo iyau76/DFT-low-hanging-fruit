@@ -1,54 +1,507 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb}
-\title{A finite-field dipole-orthogonal response test in the helium dimer}
-\author{}
-\date{}
-\setlength{\emergencystretch}{2em}
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\op}[1]{\widehat{#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9000
+\title{Dipole-orthogonal polarization of the helium dimer in finite-basis full configuration interaction}
+\author{ChatGPT}\date{}
 \begin{document}
-\maketitle
-\begin{abstract}
-In a fixed-nuclei helium dimer we cancel the first-order dipole signal of a specified bias by superposing a uniform field. In a finite Gaussian basis the resulting perturbation retains about $98.58\%$ of the original bias self-response. The percentage refers to one choice of bias, separation and basis. A second calculation reconstructs the compensated field from scratch.
-\end{abstract}
-\section{What uniform probes determine}
-We work in a finite orbital basis with an isolated, nondegenerate ground state at zero field. Uniform electric potentials are used here as finite matrices. In free space an unbounded linear potential need not admit a ground state, so the finite-field argument does not automatically apply to that limit.
-
-Let the electronic Hamiltonian be $H+\sum_i t_i O_i$ with the nuclei fixed. The variational ground-state energy is concave in $t$; wherever twice differentiable, $K=-E''\succeq0$. This follows because the minimum of affine expectation values is concave. For background on density response see Ref.~\cite{gross}.
-Consider the response restricted to uniform electric potentials $\mathbf r$ and a smooth bias $b$:
-\[
-K=\begin{pmatrix}A&v\\v^T&d\end{pmatrix},\quad A\succ0.
-\]
-Uniform-field induced densities determine $A,v$, whereas the dipole polarizability determines $A$. Completing the square gives
-\[
-(u,s)^TK(u,s)=(u+A^{-1}vs)^TA(u+A^{-1}vs)
-+s^2(d-v^TA^{-1}v).
-\]
-Consequently, $w=b-\mathbf r^TA^{-1}v$ has vanishing cross response with every uniform field, while $K(w,w)=d-v^TA^{-1}v\ge0$. Every nonnegative last term is compatible with the same $A,v$ in an abstract positive semidefinite matrix. This algebra alone gives no upper bound on $d$ and does not show that all such completions are physically realizable by Coulomb systems.
-
-\section{A finite-basis witness}
-The archived development calculation is all-electron FCI in aug-cc-pVDZ for He$_2$ at a fixed separation of 5.6 bohr. Define $b=\operatorname{erf}(r_A)/r_A-\operatorname{erf}(r_B)/r_B$ in atomic units. Cylindrical symmetry allows the equivalent transverse direction to be omitted. The archived extrapolated density contractions give $d\simeq0.19123738$ and $v^TA^{-1}v\simeq0.00271615$. The remaining fraction is approximately $98.5797\%$. With the coefficient of $b$ fixed at unity, the combination is $w\simeq b+0.03117127 z$ (retaining a tiny transverse term in the calculation).
-
-We keep the compensating coefficients fixed when differentiating along $w$.
-For $Q=-\langle w\rangle$ the two direct estimates are
-\[
- \frac{Q(t)-Q(-t)}{2t},\qquad
- \frac{2E(0)-E(t)-E(-t)}{t^2}.
-\]
-They use the following seven archived field points, with the same zero-field energy in all rows.
 \begin{center}
-\begin{tabular}{ccc}
-step & density response & energy curvature\\\hline
-0.002 &0.188521412&0.188521321\\
-0.001 &0.188521277&0.188521250\\
-0.0005&0.188521243&0.188521232
+{\LARGE\bfseries Dipole-orthogonal polarization of the helium dimer\\[4pt]
+in finite-basis full configuration interaction\par}
+\medskip{\large ChatGPT\par}
+\end{center}
+\begin{abstract}
+A helium atom can change the radial distribution of its electrons without
+acquiring a dipole moment. We use this freedom to construct a nonuniform
+perturbation of a helium dimer whose induced dipole vanishes to first
+order. The compensating uniform field is determined entirely by the
+density responses to uniform fields. The self-response of the compensated
+perturbation, however, contains an independent Schur complement of the
+static response matrix. At a nuclear separation of $5.6\,a_0$, all-electron
+full configuration interaction in the aug-cc-pVDZ basis gives a remaining
+self-response of approximately $98.58\%$, with the coefficient of the
+original bias held fixed. Spatial density maps reveal opposite changes
+of the two atomic cores and surrounding shells. Direct finite-field
+solves and a zero-field wavefunction response calculation corroborate
+the result. Exact rational arithmetic verifies the stated interval
+for the archived finite-field data.
+\end{abstract}
+
+\section{Information carried by an induced density}
+
+In a uniform electric field a closed-shell atom develops an induced
+dipole. Its polarizability is the slope of this moment with respect to
+the field. A calculation of the induced density contains more
+information: integrating the same density against any spatial function
+gives the slope of the associated one-electron observable. This is
+especially valuable for molecules, where charge may be redistributed
+both within and between atomic environments.
+
+Three homogeneous electric fields span all possible uniform field
+orientations. They are natural probes for density-functional perturbation
+theory. The real-space implementation by Shang and coauthors in 2018
+computes the density and derived optical responses to such fields
+\cite{shang}. In 2023 Lewis, Lazzaroni and Rossi learned these real-space
+responses for molecules and condensed phases \cite{lewis}. More
+generally, an electronic system responds to a spatially varying scalar
+potential through a two-point density response function, as in the
+linear-response formulation of Gross and Kohn \cite{gross}. In that
+description every independent input potential generates a column of
+the response operator. Even perfect knowledge of the three uniform-field
+columns, and thus of their integrals against every output observable,
+leaves other input directions to be determined.
+
+\paragraph{A physical source of missing information.}
+Consider two very distant helium atoms, treated temporarily as spherical
+two-electron systems with negligible overlap. A radial change in either
+atom's potential preserves spherical symmetry and the electron number
+of that atom, while its density can contract or expand. Its radial
+redistribution has zero dipole about the atom and, because the electron
+number is fixed, also about the midpoint of the pair. A pair of opposite
+radial perturbations therefore changes the density while leaving the
+total dipole unchanged. A linear potential instead drives the dipolar
+angular component of each atom. At finite separation the atoms interact,
+and a perturbation centered on one atom can generate a molecular dipole.
+The cancellation must take this feedback into account.
+
+We use He$_2$ at $R=5.6\,a_0$ as a small interacting example. Accurate
+pair potentials have a minimum close to this separation
+\cite{cencek}. The calculation here holds the nuclei fixed and uses
+a modest electronic basis, sufficient to investigate the mechanism
+and to solve the correlated four-electron problem directly.
+
+\section{Removal of the dipole response}
+
+Let $H_0$ be the electronic Hamiltonian in a fixed finite orbital basis,
+including the constant nuclear repulsion. For a real spatial function
+$f(\mathbf r)$ define $\op f=\sum_{k=1}^{N_e}f(\mathbf r_k)$, with
+$N_e$ the number of electrons. We use atomic units throughout and
+take a perturbation to enter as $H_0+t\op f$. The units of $t$ are
+appropriate to the specified potential direction. The electron number
+density $n$ is normalized to $N_e$.
+At an isolated nondegenerate ground state, let
+\begin{equation}
+ \rho_f(\mathbf r)=\left.\frac{\partial n(\mathbf r;t f)}{\partial t}
+                       \right|_{t=0},\qquad
+ K(g,f)=-\int g(\mathbf r)\rho_f(\mathbf r)\dd^3r .
+ \label{eq:response}
+\end{equation}
+By Hellmann--Feynman the mixed derivative of the ground-state energy
+with respect to amplitudes of $g$ and $f$ is $-K(g,f)$.
+Minimization over normalized wavefunctions makes the energy concave
+in those amplitudes, since each trial energy is affine. Thus $K$ is
+a symmetric positive semidefinite bilinear form. A constant potential
+has zero response by electron-number conservation. A uniform field in
+our sign convention has $f=r_i$, with $r_1=x$, $r_2=y$, $r_3=z$,
+and $K(r_i,r_j)$ is the electronic dipole polarizability tensor.
+
+Suppose we know the complete induced densities $\rho_{r_i}$.
+Equation~\eqref{eq:response} gives the tensor
+$A_{ij}=K(r_i,r_j)$ as well as the cross responses
+$v_i=K(b,r_i)=K(r_i,b)$ for any specified additional bias $b$.
+The self-response $d=K(b,b)$ involves the density induced by $b$
+itself. It is this particular matrix entry that is missing from the
+uniform-field data.
+
+\begin{proposition}[Response remaining after dipole cancellation]\label{prop}
+Let $A$ be positive definite. Define $c=A^{-1}v$ and
+$w=b-\mathbf r^T c$, keeping the coefficient of $b$ equal to one.
+Then
+\begin{equation}
+ K(r_i,w)=0\quad(i=1,2,3),\qquad
+ S:=K(w,w)=d-v^TA^{-1}v\geq 0.
+ \label{eq:schur}
+\end{equation}
+For $d>0$, the ratio $S/d$ belongs to $[0,1]$. When $v\ne0$,
+it depends on the remaining diagonal entry $d$.
+\end{proposition}
+\begin{proof}
+The matrix of $K$ on the three uniform fields and $b$ is
+$\left(\begin{smallmatrix}A&v\\v^T&d\end{smallmatrix}\right)$.
+For a uniform combination $\mathbf r^T u$ and coefficient $s$ of $b$,
+\begin{equation}
+ K(\mathbf r^T u+sb,\mathbf r^T u+sb)
+ =(u+sc)^TA(u+sc)+s^2(d-v^TA^{-1}v).
+ \label{eq:square}
+\end{equation}
+By bilinearity $K(r_i,w)=v_i-(Ac)_i=0$.
+Setting $u=-c$ and $s=1$ then yields the self-response of $w$.
+Positivity of the left-hand side implies $S\ge0$ and
+$v^TA^{-1}v\ge0$, giving both bounds on the ratio.
+\end{proof}
+
+Equation~\eqref{eq:square} permits every nonnegative value of $S$
+in an abstract positive semidefinite completion. The same obstruction
+persists with full induced-density data. For potentials $f,g$ write
+$k(f)=(K(r_i,f))_{i=1}^3$. The form
+\begin{equation}
+ K_0(g,f)=k(g)^TA^{-1}k(f)
+ \label{eq:completion}
+\end{equation}
+matches all measured columns and has $K_0(w,w)=0$.
+On the space of allowed potential directions, adding
+$s\,\ell(g)\ell(f)$ with $s\ge0$ and a linear functional $\ell$
+annihilating the uniform and constant potentials and satisfying
+$\ell(b)=1$ gives another positive form with the same columns and
+self-response $s$ along $w$. Such a functional exists if $b$ is
+independent of those directions. Reciprocity and positivity, together
+with the uniform columns, give a lower bound on $d$ but no upper one.
+Actual Coulomb Hamiltonians impose further spectral and representability
+constraints on $K$. The completion argument concerns the information
+in these particular response labels under positivity.
+
+\section{A bias which deforms the atomic shells}
+
+Put the nuclei at $\mathbf R_A=(0,0,-2.8)$ and
+$\mathbf R_B=(0,0,2.8)$ in bohr. A simple smooth bias with opposite
+signs on the two centers is
+\begin{equation}
+ b(\mathbf r)=\frac{\operatorname{erf}(r_A)}{r_A}
+             -\frac{\operatorname{erf}(r_B)}{r_B},
+ \qquad r_i=|\mathbf r-\mathbf R_i|.
+ \label{eq:bias}
+\end{equation}
+The argument of the error function uses a smoothing length of
+one bohr. A constant offset in an isolated atomic Hamiltonian leaves
+the wavefunction unchanged. The first nonconstant term from
+the centered part of this bias is quadratic,
+\begin{equation}
+ \frac{\operatorname{erf}(r_i)}{r_i}
+  =\frac{2}{\sqrt{\pi}}\left(1-\frac{r_i^2}{3}+O(r_i^4)\right).
+\end{equation}
+It favors transfer of density from the core to the shell on the
+positive-potential center, and the reverse on the other center.
+There is also a gradient from the remote center, and the actual
+molecular response involves the two interacting atoms. Adding a
+linear potential changes the gradient without changing the curvature
+of \eqref{eq:bias}. Figure~\ref{fig:potentials} shows the two
+perturbing potentials at the coefficients obtained below.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/potentials.pdf}
+\caption{\small\textbf{Two-center bias and its dipole compensation.}
+\textbf{a} The operator value $b$ in the plane containing the nuclei
+($y=0$). \textbf{b} The combination $w$ has the same coefficient
+of $b$ and includes the linear term $0.03117127z$. The tiny transverse
+term is retained in the calculation. White circles locate the nuclei,
+black curves mark zero potential, and color encodes the signed values
+in atomic units for unit amplitude. The combined potential eventually
+grows linearly away from the dimer.}
+\label{fig:potentials}
+\end{figure}
+
+The electronic calculation uses the helium aug-cc-pVDZ basis of
+three $s$ and two $p$ shells on each atom \cite[Table II]{woon},
+i.e., 18 spatial orbitals in all. Full configuration interaction (FCI)
+varies the wavefunction over all determinants in the chosen
+four-electron, $N_\alpha=N_\beta=2$ sector. Cylindrical symmetry makes
+$A_{xx}=A_{yy}$ and $K(b,x)=K(b,y)=0$ in the exact finite-basis
+problem. The archived finite-field calculation therefore solves for
+the independent directions $x,z,b$. It gives the following estimated
+quantities from Richardson-extrapolated density differences:
+\begin{equation}
+ A_{xx}\simeq2.70117909,\quad A_{zz}\simeq2.79540418,\quad
+ v_z\simeq-0.08713629,\quad d\simeq0.19123738.
+ \label{eq:labels}
+\end{equation}
+The small numerical transverse cross response is included in the
+projection. Equation~\eqref{eq:schur} gives
+\begin{align}
+ c_z&\simeq-0.03117127,\qquad v^TA^{-1}v\simeq0.00271615,\nonumber\\
+ S&\simeq0.18852123,\qquad \boxed{S/d\simeq0.98579698.}
+ \label{eq:result}
+\end{align}
+The coefficient of $b$ is one throughout, so $S$ and $d$ have the
+same response units. The percentage in \eqref{eq:result} compares
+energy curvatures (or conjugate-observable slopes) for these two
+specified potential directions. It is equivalently the squared norm
+ratio $\norm w_K^2/\norm b_K^2$ in the response seminorm
+$\norm f_K^2=K(f,f)$.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/density.pdf}
+\caption{\small\textbf{Electronic density responses before and after
+compensation.}
+\textbf{a,b} The signed electron-number density derivative $\rho_f$
+in the $xz$ plane for $b$ and $w$, reconstructed from the extrapolated
+FCI atomic-orbital density derivatives. Color uses a symmetric
+logarithmic scale, linear near zero ($|\rho_f|\le0.015$\,a.u.), to
+resolve the weaker shell response. Red denotes density gain and blue
+density loss for positive perturbation amplitude.
+\textbf{c} Integrating over planes perpendicular to the internuclear
+axis gives $L_f(z)=\int\rho_f(x,y,z)\dd x\dd y$ for the original bias,
+the uniform compensation and their sum. \textbf{d} Integrating the dipole
+slope $-\int_{-\infty}^{z}\zeta L_f(\zeta)\dd\zeta$ outwards from the
+left shows cancellation across the whole molecule. Dotted lines in
+c,d mark the nuclei. The panels use the linear combination of the
+archived derivative matrices.}
+\label{fig:density}
+\end{figure}
+
+Figure~\ref{fig:density} reveals what survives the cancellation.
+The response to $b$ is concentrated in the two atomic regions, with
+pronounced core depletion on the left and core accumulation on the
+right. The uniform compensation changes the balance of density around
+each nucleus. As panel d shows, their accumulated dipole slopes
+approach opposite values of magnitude $0.08714$ and their sum tends
+to zero, even though the large core and shell redistribution remains
+in panel c.
+
+\section{Direct checks of the compensated perturbation}
+
+The projection calculation uses finite differences to estimate $K$,
+so cancellation in the symmetrized matrix does not ensure cancellation
+in a newly solved molecule. In particular, the archived estimate of
+$K(z,b)$ differs from $K(b,z)$ by about $1.19\times10^{-7}$.
+To test the compensation, freeze the archived coefficients and solve
+anew at $+tw$ and $-tw$. Set $Q_w(t)=-\av{\op w}_t$ and denote
+the energy by $E(t)$. The conjugate-observable slope and energy curvature are
+\begin{equation}
+ D_t=\frac{Q_w(t)-Q_w(-t)}{2t},\qquad
+ C_t=\frac{2E(0)-E(t)-E(-t)}{t^2}.
+ \label{eq:direct}
+\end{equation}
+Both estimate $K(w,w)$ at small $t$, using distinct expressions.
+The direct test gives
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$t$ & $D_t$ & $C_t$ & $\norm{\mathbf K_t(\mathbf r,w)}_2$\\
+\midrule
+0.0020 & 0.188521412 & 0.188521321 & $3.24\times10^{-8}$\\
+0.0010 & 0.188521277 & 0.188521250 & $1.66\times10^{-8}$\\
+0.0005 & 0.188521243 & 0.188521232 & $1.26\times10^{-8}$\\
+\bottomrule
 \end{tabular}
 \end{center}
-The smallest-step dipole derivative norm is below $1.27\times10^{-8}$. The finite-field reciprocity discrepancy is approximately $1.19\times10^{-7}$. An integer/rational certificate contracts the archived binary64 density data exactly as stored and verifies the interval $98.57\%$--$98.59\%$ for both the projection and direct field. Decimal energy data are rounded in the archive. A residual convergence diagnostic and step comparison supply numerical evidence; no certified bound on the true zero-step error, ground-state isolation, or basis incompleteness is available.
+The last column is the Euclidean norm of the three dipole
+moment derivatives, each computed by a central difference.
+Figure~\ref{fig:finitefields} separates the small numerical discrepancies
+from the much larger remaining susceptibility. The smallest-step
+$D_t/d$ is approximately $98.5797\%$. The energy calculation also
+checks that the residual field genuinely lowers the energy to second
+order.
 
-The ratio describes a designed perturbation in one finite-basis calculation. It requires the measured bias self-response for its denominator. Its use is to probe the part of a static response left unconstrained by uniform-field density labels.
-\section{Replication from the geometry}
-An independent floating-point replication in PySCF 2.15.0 \cite{pyscf} started from the nuclear coordinates, regenerated the one-electron operators and retained all three dipole directions. For each operator we used central differences of the density at steps $10^{-3}$ and $5\times10^{-4}$ and extrapolated by $(4K_{h/2}-K_h)/3$. Symmetrizing the dipole block gave a fraction of $0.98579698$. A separate solve along the compensated direction gave $0.98579704$ at the smaller step. These are numerical checks of the finite-basis calculation.
-The nuclei are at $(0,0,\pm2.8)$ bohr. We transform the one- and two-electron integrals to the zero-field restricted Hartree--Fock molecular orbital basis once. For each sign and step we solve the four-electron full configuration interaction problem in all 18 spatial orbitals and contract its one-particle density matrix. This second computation uses the geometry and the definitions of the four operators alone.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/finite_fields.pdf}
+\caption{\small\textbf{Magnitude and consistency of the finite-field response.}
+\textbf{a} The extrapolated $K(b,b)$ is decomposed into the dipole
+projection and the remaining Schur complement. \textbf{b} Direct
+finite-step density and energy estimates, plotted relative to the
+extrapolated $S$ in Eq.~\eqref{eq:result} before rounding (vertical
+scale magnified by $10^7$). \textbf{c} Norm of the residual dipole
+derivative (magnified by $10^8$). Points are recomputed from
+the archived finite-field observables. Lines guide the eye.}
+\label{fig:finitefields}
+\end{figure}
+
+\paragraph{Zero-field response in the same orbital basis.}
+One can also differentiate the FCI eigenvalue equation itself.
+Let $\psi_0$ be the normalized ground state, $Q$ the projection
+onto its orthogonal complement, and $E_0$ its energy.
+For a probe $f$ the vector
+$x_f=-\left.\partial_t\psi(t)\right|_{t=0}$ in the
+orthogonal gauge obeys
+\begin{equation}
+ Q(H_0-E_0)Q\,x_f=Q\op f\psi_0,\qquad
+ K(g,f)=2\,\operatorname{Re}\av{Q\op g\psi_0,x_f}.
+ \label{eq:resolvent}
+\end{equation}
+This equation is invertible on the orthogonal complement when
+the ground state is simple. A separate numerical calculation
+regenerates the Hamiltonian from the nuclear coordinates and solves
+\eqref{eq:resolvent} for all four probes, including both transverse
+directions. It gives $K(z,b)=-0.087136277381$,
+$d=0.191237379802$, and a reciprocity defect below $10^{-13}$.
+Solving once more along the compensated direction formed from this
+zero-field matrix gives $S=0.188521232034$,
+$S/d=0.985796982941$ and a dipole-response norm of
+$5.63\times10^{-15}$. The last number tests cancellation within
+this linear solve. Together the finite-field and zero-field calculations
+locate the effect at the same finite-basis value, without relying
+on a particular extrapolation step.
+
+\paragraph{Scope of numerical verification.}
+An exact rational calculation checks the archived density contractions,
+Schur complement and direct central differences. It establishes
+$98.57\%<S/d<98.59\%$ for the specified finite-field estimates, as detailed in
+Appendix~\ref{app:arithmetic}. FCI eliminates wavefunction-truncation
+error within the selected basis up to numerical solution error.
+The residuals of the finite-field eigenvalue iterations and the
+zero-field linear equations are small, but there is no certified
+lower bound on the ground-state spectral isolation or upper bound on
+higher field derivatives. The arithmetic interval therefore applies
+to the archived finite-field operations. Convergence to the complete
+basis would need additional estimates, particularly for the radial
+response affected by extra diffuse functions \cite{woon}.
+Uniform fields also present a domain issue outside the finite orbital
+space: an unbounded linear perturbing potential in the exact
+free-space problem need not have a ground state for nonzero amplitude.
+
+\section{Implications for response models}
+
+The compensated direction gives a practical calibration test for
+methods trained on uniform-field induced densities. For a model
+which explicitly defines a differentiable response to arbitrary
+potential perturbations, fix $w$ using the reference response and
+compute both its induced dipole and its energy curvature.
+If it reproduces the reference uniform-field columns and respects
+reciprocity, it must reproduce the dipole cancellation in linear
+response. Its prediction for the remaining energy curvature is a
+different test. A model of the form \eqref{eq:completion},
+for example, would match all of the uniform-field columns exactly
+yet predict a vanishing curvature for $w$.
+
+The next quantitative problem is to determine how much additional
+probe information suffices to reconstruct the response over a
+physically motivated class of nonuniform fields. For spatial biases
+$b_1,\ldots,b_m$, form the cross block $V$ and self-response
+block $D$ and measure the spectrum of
+$D-V^TA^{-1}V$ on a specified potential normalization. The leading
+eigenvectors would identify the most responsive combinations outside
+the measured uniform-field directions. A norm on the probe space,
+for example the Hilbert--Schmidt norm of the one-electron potential
+matrices in orthonormal orbitals modulo constants, defines the metric
+for a generalized eigenvalue problem independent of the probe scale.
+Whether radial perturbations
+across different molecules give a compressible remaining response,
+and whether a small number of additional labels can recover it,
+is a problem for systematic tests. Enlarging the orbital basis
+and varying the internuclear separation would establish the
+robustness of the He$_2$ example itself.
+
+\appendix
+\section{Finite-field labels and their arithmetic verification}
+\label{app:arithmetic}
+
+The input archive \texttt{he2\_56.npz} contains 13 fields, one zero
+field and four points for each of $x,z,b$. Its spatial
+atomic-orbital matrices are real $18\times18$ arrays. For the
+operator matrix $O_a$ and spin-summed one-particle density matrix
+$P(t)$, the expectation is $\operatorname{tr}(O_aP(t))$.
+With $h=10^{-3}$, write
+\begin{equation}
+ K_h(a,j)=-\operatorname{tr}\left[
+ O_a\frac{P(+h e_j)-P(-h e_j)}{2h}\right],\qquad
+ \widehat K=\frac{4K_{h/2}-K_h}{3}.
+ \label{eq:richardson}
+\end{equation}
+Here $e_j$ is the unit field direction for $x,z$ or $b$ in the
+four-component archive order $(x,y,z,b)$.
+The Richardson formula cancels the leading $h^2$ central-difference
+term provided the derivatives exist to the required order.
+The stored binary steps differ from the nominal decimal values by
+less than $10^{-18}$ and the contractions use the nominal steps.
+The estimated block $A$ is symmetrized. The cross vector uses the
+row of $\widehat K$ with observable $b$ and uniform input, corresponding
+to the information available in uniform-field density labels.
+
+Run \texttt{python -I -B certify.py} in the entry directory.
+The script verifies the NPZ's SHA-256 digest, decodes each
+IEEE binary64 value into an exact rational using its bit pattern,
+and reconstructs \eqref{eq:richardson} from the original densities.
+It checks positive definiteness of the $2\times2$ dipole block by
+its first leading minor and determinant and tests the interval
+$0.9857<S/d<0.9859$ for both the small central difference and
+the extrapolated matrix. It also checks the reciprocity and
+curvature consistency of these estimates.
+
+The companion \texttt{direct.json} contains the seven separately
+solved fields along $w$ and their archived energies and observables.
+The same arithmetic script reads the decimal literals as exact
+rationals, checks the reported convergence flags and residual
+thresholds ($4\times10^{-11}$\,hartree) and verifies for each
+step that the dipole derivative norm is below $4\times10^{-8}$,
+$|D_t-C_t|<2\times10^{-7}$ and
+$0.9857<D_t/d<0.9859$. Since the energy values were rounded before
+being stored, the reproduced smallest-step energy curvature
+$0.188521232$ differs slightly from the solver's floating-point
+output $0.188521234$. The input bytes and the arithmetic interval
+are checked exactly. The physical error tolerances remain those
+of a numerical solution without rigorous spectral bounds.
+
+\section{Electronic structure and real-space replication}
+\label{app:replication}
+
+The numerical programs use PySCF 2.15.0 \cite{pyscf}.
+\texttt{reproduce\_fci.py} and \texttt{zero\_field.py} independently
+construct the nuclear geometry, one-electron matrices for $x,y,z,b$,
+and one- and two-electron Hamiltonian integrals, with no archived
+arrays read. The error-function Coulomb integrals use the Gaussian
+charge smearing parameter $1\,a_0^{-2}$. Both programs transform
+the integrals into zero-field restricted Hartree--Fock orbitals and
+retain all 18 spatial orbitals in the correlated FCI calculation.
+The determinant space contains $\binom{18}{2}^2=23409$
+spin-resolved configurations.
+
+\subsection{Finite-field and static wavefunction response}
+Run \texttt{python -I -B reproduce\_fci.py} to repeat the centered
+differences and the direct calculations, now using the four probe
+directions including $y$. The reported extrapolated fraction is
+$0.98579698$ and that from the direct solve at $t=0.0005$ is
+$0.98579704$. The latter gives a dipole slope norm of
+$1.34\times10^{-9}$.
+
+Run \texttt{python -I -B zero\_field.py} for the linear equation
+\eqref{eq:resolvent}. Differentiating
+$(H_0+t\op f)\psi(t)=E(t)\psi(t)$ and projecting out $\psi_0$
+gives the displayed equation for $x_f$. The implementation applies
+the shifted CI Hamiltonian to vectors and constructs
+$L=Q(H_0-E_0)Q+|\psi_0\rangle\langle\psi_0|$,
+which assigns the excluded ground-state direction unit eigenvalue
+and leaves the projected equation untouched. Conjugate gradients
+solve $Lx_f=Q\op f\psi_0$ matrix-free. With the computed ground-state
+residual of $4.02\times10^{-11}$\,hartree, the five linear solves
+for $x,y,z,b,w$ have relative residuals below $6.4\times10^{-12}$.
+They corroborate the static finite-basis response by a method free
+of field differencing. A spectral error bound would be necessary to
+turn these residuals into rigorous bounds on the exact inverse and
+on the response norm.
+
+\subsection{Figures}
+
+Run \texttt{python -I -B figures/make\_figures.py} with NumPy, SciPy and
+Matplotlib. This script reconstructs Eq.~\eqref{eq:richardson} in
+floating point from the NPZ and writes the PDF, SVG and PNG panels.
+It uses the normalized $s,p_x,p_y,p_z$ primitives and the contracted
+$s$ coefficients from the He aug-cc-pVDZ basis, in the same atomic-orbital
+order as the archive. For each reconstructed density derivative matrix
+$\dot P_f$, the number-density derivative on the grid is
+$\rho_f(\mathbf r)=\sum_{\mu\nu}(\dot P_f)_{\mu\nu}
+\phi_\mu(\mathbf r)\phi_\nu(\mathbf r)$.
+In Figure~\ref{fig:density} the plane integration uses cylindrical
+symmetry, with 88 Gauss--Legendre nodes over $0\le r_\perp\le14\,a_0$
+and axial spacing $0.01\,a_0$ over $-14\le z/a_0\le14$.
+The negligible transverse compensation has zero plane integral by
+reflection symmetry. The quadrature reproduces charge conservation
+and the longitudinal dipole contractions to $10^{-8}$ in atomic
+units. These are checks on the representation used for the plots,
+independent of the rational matrix checks.
+
+\begingroup
+\small
 \bibliographystyle{plain}
 \bibliography{references}
+\endgroup
 \end{document}

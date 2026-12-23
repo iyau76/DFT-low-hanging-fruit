@@ -1,81 +1,623 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1.25in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newcommand{\norm}[1]{\lVert #1\rVert}
-\newcommand{\br}[1]{\langle #1\rangle}
-\title{A weighted residual enclosure for the two-electron binding threshold}
-\author{}\date{}
-\setlength{\emergencystretch}{2em}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\expo}{\mathrm{e}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9000
+\title{Two-sided bounds on the critical nuclear charge and a lower bound on electron repulsion in two-electron Coulomb atoms}
+\author{ChatGPT}\date{}
 \begin{document}
-\maketitle
+\begin{center}
+{\LARGE\bfseries Two-sided bounds on the critical nuclear charge\\[3pt]
+and a lower bound on electron repulsion\\[3pt]
+in two-electron Coulomb atoms\par}
+\medskip{\large ChatGPT\par}
+\end{center}
 \begin{abstract}
-As the nuclear charge decreases, the two-electron eigenvalue meets the one-electron threshold. Although the ordinary spectral gap closes, a comparison with the hydrogen negative ion still bounds the dimension of a positive subspace. We exploit this fact twice, first to enclose the critical charge and then to bound the Coulomb expectation in the normalized threshold state. The computation uses the integer coefficients of one trial function.
+A second electron remains localized at the critical nuclear charge of a
+helium-like atom, although its ionization energy vanishes.
+We enclose this charge between $0.911028210655250$ and
+$0.911028224078377$ using the residual of a single correlated trial
+function in an electron-repulsion-weighted norm. The theorem of Hill
+that the hydrogen negative ion has just one bound state limits the
+number of positive directions of a shifted Hamiltonian and turns a
+weighted residual into a two-sided coupling estimate. A distance
+multiplier then controls the ordinary normalization of the threshold
+state, giving a lower bound $0.245036691319253$ on its repulsion
+expectation in nuclear-charge-scaled coordinates. The finite
+computational inequalities use rational arithmetic.
 \end{abstract}
 
-\section{The spectral comparison}
-Consider a fixed point nucleus and two nonrelativistic electrons in atomic units, without external fields. Let $Z_c$ be the infimum of charges with energy strictly below $-Z^2/2$. For an account of high precision variational estimates see \cite{drake}. In coordinates $x,y$ scaled by $Z$ put $r=|x|,\ s=|y|,\ d=|x-y|$, and define
-\[
- V=1/d,\quad q_b=\tfrac12(\Delta_x+\Delta_y)+1/r+1/s-1/2-bV,
- \qquad b=1/Z,\quad \beta=1/Z_c .
-\]
-Binding means $q_b$ has a positive direction. The spatial ground state is symmetric. Use the existence of a normalizable critical state \cite{threshold} and the one-bound-state theorem for the hydride ion \cite{hill}. Thus $A=-q_\beta\ge0$ has a zero mode $\phi$, and $q_1$ has positive index one. Normalize $\phi$ and a real symmetric trial $\psi$ by $\norm{f}_V^2=\br{f,Vf}=1$. Put $B=1/\norm{\phi}_2^2$. This is the expectation of $1/d$ in the ordinary normalized state, in scaled coordinates.
+\section{Binding without an ionization gap}
 
-\begin{theorem}
-With the integer trial specified in the accompanying data, the following bounds hold:
-\[
- 0.911028210655250<Z_c<0.911028224078377,\qquad
- B>0.245036691319253 .
-\]
+Two independent hydrogenic $1s$ electrons have energy $-Z^2$ in
+atomic units. Repulsion raises the energy towards the one-electron
+threshold $-Z^2/2$. Hydrogen ($Z=1$) still binds two electrons, so
+a slight reduction of $Z$ can preserve binding even though the
+residual ion has negative charge.
+
+Let $X,Y\in\RR^3$ be the electron positions relative to a fixed point nucleus
+and use the Hamiltonian
+\begin{equation}
+ H_Z=-\tfrac12(\Delta_X+\Delta_Y)-\frac{Z}{|X|}-\frac{Z}{|Y|}
+                                    +\frac{1}{|X-Y|}.
+ \label{eq:physical}
+\end{equation}
+Write $E(Z)=\inf\sigma(H_Z)$.
+By the HVZ theorem the essential spectrum begins at $-Z^2/2$.
+We define
+\begin{equation}
+ Z_c=\inf\{Z>0:E(Z)<-Z^2/2\}.
+ \label{eq:Zc}
+\end{equation}
+There is unusually detailed numerical knowledge of $Z_c$:
+in 2014 Estienne, Busuttil, Moini and Drake obtained
+$0.91102822407725573(4)$ with a double Hylleraas basis and
+the Hellmann--Feynman theorem \cite{drake}. Olivares Pil\'on and Turbiner
+subsequently reproduced eleven decimal digits by a Lagrange mesh
+\cite{mesh}. These numerical uncertainties are much smaller than
+the enclosure below. Certifying its lower endpoint, however,
+requires establishing that no state anywhere in the Hilbert space
+has energy below the threshold.
+
+Lieb's maximum-ionization theorem \cite{lieb} gives $Z_c\ge1/2$.
+Already in 1990 Rebane \cite[Eq.~(46) and p.~1063]{rebane}
+used the one-bound-state theorem for $\mathrm H^-$ and a projection
+argument to obtain a far stronger analytical lower estimate.
+He reported $Z_c>0.89090$ from numerical hydride-ion data
+(ground-state energy and mean electron separation).
+Working with an approximation to the critical state itself,
+we seek to control the residual over all of configuration space,
+including the ionization channel, so the input can be a finite
+array of integers with explicitly bounded error.
+
+
+
+As the second electron moves out, it sees the charge of the nucleus
+screened by the remaining electron. When $Z<1$ the leading potential is
+repulsive, proportional to $(1-Z)/|Y|$. Figure~\ref{fig:mechanism}a
+shows this behavior in the simplest direct-potential model.
+Hoffmann-Ostenhof, Hoffmann-Ostenhof and Simon proved in 1983 that
+a square-integrable threshold state exists \cite{hoffmann}.
+Hundertmark, Jex and Lange \cite[Prop.~D.1]{threshold}
+give continuity up to the threshold and sharp asymptotic estimates.
+The state remains localized, but a diffuse electron sent to infinity
+can have almost the same energy. An estimate based on an ordinary
+spectral gap therefore fails at the point of interest.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/mechanism.pdf}
+\caption{\small\textbf{The repulsive tail and the normalization problem.}
+\textbf{a} A frozen hydrogenic core at unit charge gives the direct
+potential $-1/r+b[1/r-\expo^{-2r}(1+1/r)]$ in scaled atomic units,
+shown for $b=1$ and for the trial critical coupling $b=g$
+of Section~\ref{sec:charge}. The dotted curve is its repulsive
+$1/r$ asymptote at $b=g$. This electrostatic model illustrates the
+mechanism, independently of the correlated calculation.
+\textbf{b} If $f_R$ is ordinarily normalized, supported in $r\le1$ and
+$R\le s\le R+1$ or the exchanged region, then the triangle inequality
+gives $1/(R+2)\le\norm{f_R}_V^2\le1/(R-1)$, where $V=1/d$.
+A fixed ordinary norm can carry very little repulsion weight.}
+\label{fig:mechanism}
+\end{figure}
+
+\begin{theorem}\label{thm:bound}
+For Hamiltonian~\eqref{eq:physical} with infinite nuclear mass,
+nonrelativistic Coulomb interactions and no external field,
+\begin{equation}
+ 0.911028210655250<Z_c<0.911028224078377.
+ \label{eq:claimZ}
+\end{equation}
+Let $d=Z_c|X-Y|$ in the normalized threshold state. Then
+\begin{equation}
+ B=\av{1/d}>0.245036691319253.
+ \label{eq:claimB}
+\end{equation}
 \end{theorem}
-\begin{proof}
-Write $g=\br{\psi,q_0\psi}>1$, $\gamma=g-1$, $\delta^2=\norm{\sqrt d\,q_g\psi}_2^2$, and $D=\norm{d q_g\psi}_2$.
-If $u\perp V\phi$ then $q_1[u]\le0$ by the index bound, since $q_1\phi=(\beta-1)V\phi$. Decomposition along $\phi$ gives
-\[
- A[u]\ge(\beta-1)(\norm{u}_V^2-|\br{u,V\phi}|^2)
-\]
-for any form-domain $u$. Further,
-$q_1[f]\le|\br{f,q_1\psi}|^2/\gamma$
-by subtracting the $q_1$-projection onto $\psi$. Since $q_1\psi=q_g\psi+\gamma V\psi$ and $\br{\psi,q_g\psi}=0$, weighted Cauchy--Schwarz gives $q_1[f]\le(\delta^2+\gamma^2)\norm f_V^2/\gamma$. Testing the critical state and then the trial yields
-\[
- 0\le p=\beta-g\le\Delta=\delta^2/\gamma .
-\]
 
-Choose the sign of $\phi$ to make $a=\br{\phi,V\psi}\ge0$. Then $1-a^2\le\Delta/\gamma$. For $e=\phi-\psi$ this gives $\norm e_V^2\le\eta^2=\Delta/(\gamma-\Delta)$ when $\Delta<\gamma$. To remove the weight set $M=\norm\psi_2^2$, $X=\norm e_2$ and $w=\min(\sqrt d,\sqrt L)$. Integration by parts gives
+\section{A spectral gap in the repulsion weight}\label{sec:charge}
+
+Scaling $x=ZX$, $y=ZY$ and dividing by $Z^2$ removes the moving
+one-electron energy from the problem. Set $r=|x|$, $s=|y|$,
+$d=|x-y|$, $b=1/Z$, $\beta=1/Z_c$ and $V=1/d$. We measure the
+energy downward from the fixed threshold $-1/2$:
+\begin{align}
+ q_b &= \tfrac12(\Delta_x+\Delta_y)+1/r+1/s-1/2-bV,\\
+ I(b)&=\sup\sigma(q_b).
+ \label{eq:q}
+\end{align}
+The essential spectrum of $q_b$ has upper edge zero. A positive
+quadratic form direction is equivalent to $I(b)>0$.
+Since the repulsion enters linearly, $I(b)$ is nonincreasing;
+it is positive for $b<\beta$ and zero for $b\ge\beta$.
+The dimension of the positive spectral subspace of $q_1$ is
+exactly one by Hill's theorem \cite{hill,hilldetails}.
+We work on spatial wave functions, for which the positive
+ground state is symmetric. In particular, it is an allowed
+spin-singlet state of the electrons.
+All quadratic forms below are on $H^1(\RR^6)$.
+For clarity take real wave functions and write
+$q_b[f]=\av{f,q_bf}$ for the form.
+
+The coupling $b$ multiplies a positive operator, so a candidate
+threshold wave function $\psi$ defines a trial critical coupling
+by solving the scalar equation $q_g[\psi]=0$.
+Normalize in the repulsion weight $\norm{f}_V^2=\av{f,Vf}$, and
+choose a real trial $\psi\in H^2$ with $\norm{\psi}_V=1$.
+The quantities
+\begin{equation}
+ g=q_0[\psi],\qquad \gamma=g-1,\qquad
+ \delta^2=\norm{\sqrt d\,q_g\psi}_2^2
+ \label{eq:trial}
+\end{equation}
+are all directly calculable from the trial.
+By construction $q_g[\psi]=0$, and $q_b[\psi]=g-b>0$ for $b<g$.
+Thus $\beta\ge g$, giving the upper bound $Z_c\le1/g$.
+
+For the reverse inequality we exploit Hill's result.
+The trial below has $g>1$, so $q_1[\psi]=\gamma>0$.
+For any $f$ in the form domain, subtract its projection onto
+$\psi$ in the indefinite $q_1$ form:
+\begin{equation}
+ f_\perp=f-\psi\frac{\av{\psi,q_1 f}}{\gamma},
+ \qquad q_1(f_\perp,\psi)=0.
+ \label{eq:projection}
+\end{equation}
+Here $q_1(\cdot,\cdot)$ denotes the polarized form.
+If $q_1[f_\perp]>0$, then the span of $\psi$ and $f_\perp$ would
+be a two-dimensional positive subspace.
+Consequently $q_1[f_\perp]\le0$ and
+\begin{equation}
+ q_1[f]\le\frac{|\av{f,q_1\psi}|^2}{\gamma}.
+ \label{eq:rankone}
+\end{equation}
+We must control the right side in the same units as a variation
+of the repulsion strength, namely $\norm f_V^2$.
+Since $q_1\psi=q_g\psi+\gamma V\psi$, weighted Cauchy--Schwarz
+and $q_g[\psi]=0$ imply
+\begin{align}
+ |\av{f,q_1\psi}|^2
+ &\le\norm f_V^2\norm{\sqrt d\,q_1\psi}_2^2\notag\\
+ &=\norm f_V^2(\delta^2+\gamma^2).
+ \label{eq:weighted}
+\end{align}
+It follows that $q_b[f]=q_1[f]-(b-1)\norm f_V^2\le0$ for every
+$f$ when $b\ge g+\delta^2/\gamma$.
+Put $\Delta=\delta^2/\gamma$. We have therefore shown
+\begin{equation}
+ g\le\beta\le g+\Delta,qquad
+ \frac{1}{g+\Delta}\le Z_c\le\frac{1}{g}.
+ \label{eq:enclosure}
+\end{equation}
+The entire space has been compared with one trial through a
+rank-one inequality. No assertion about a gap above zero in
+the ordinary spectrum was required.
+
+\section{Removing the weight to estimate electron repulsion}
+
+The same comparison transfers information from the trial to the
+exact threshold state $\phi$. Normalize $\phi$ in the $V$ norm
+as above, fix its sign so that $a=\av{\phi,V\psi}\ge0$, and put
+$A=-q_\beta\ge0$. The existence theorem gives $A\phi=0$.
+In this normalization the ordinarily normalized expectation is
+$B=1/\norm\phi_2^2$.
+
+The form $q_1$ is positive on $\phi$,
+with $q_1\phi=(\beta-1)V\phi$.
+Repeating the projection argument, now with $\phi$ in place of
+$\psi$, gives $q_1[u]\le(\beta-1)|\av{u,V\phi}|^2$ and hence
+\begin{equation}
+ A[u]\ge(\beta-1)\bigl(\norm u_V^2-|\av{u,V\phi}|^2\bigr).
+ \label{eq:gapV}
+\end{equation}
+This coercive estimate in the $V$ norm controls components transverse
+to the critical eigenfunction, even at the continuous-spectrum edge.
+Let $p=\beta-g\in[0,\Delta]$. Inserting $u=\psi$ gives
+$A[\psi]=p\ge(\beta-1)(1-a^2)$. In particular,
+with $e=\phi-\psi$ and $\Delta<\gamma$,
+\begin{equation}
+ 1-a^2\le\frac{\Delta}{\gamma},\qquad
+ \norm e_V^2=2(1-a)\le\eta^2:=\frac{\Delta}{\gamma-\Delta}.
+ \label{eq:eta}
+\end{equation}
+The second bound follows by rationalizing $1-\sqrt{1-\Delta/\gamma}$.
+
+Figure~\ref{fig:mechanism}b explains why a small $V$ norm alone
+cannot certify an ordinary normalization: the repulsion weight
+falls off as $1/d$ while a probability packet far from the ion
+keeps its full mass. To compensate for this loss we multiply $e$
+by $w_L=\min(\sqrt d,\sqrt L)$ for finite $L$.
+Its squared $V$ norm tends upward to $\norm e_2^2$. The extra
+kinetic cost of this multiplier in the energy form is bounded by
+$\norm e_V^2/4$, since
 \[
- A[we]=\br{w^2e,Ae}+
- \tfrac12\int (|\nabla_xw|^2+|\nabla_yw|^2)e^2 .
+ \tfrac12(|\nabla_x\sqrt d|^2+|\nabla_y\sqrt d|^2)=\frac1{4d}.
 \]
-At the diagonal one can first replace $\sqrt d$ by $\sqrt{d+\epsilon}-\sqrt\epsilon$, then pass to the limit using $e^2/d$ as a majorant for the derivative term. The cost is at most $\eta^2/4$. Also $Ae=q_g\psi-pV\psi$ and $|\br{we,V\phi}|\le\eta(\sqrt M+X)$. The form bound for $we$, followed by monotone convergence as $L$ increases, yields
-\[
- \gamma X^2\le\gamma\eta^2(\sqrt M+X)^2+
+The terms on the right of the resulting inequality involve the
+stronger residual moment and the ordinary mass of the trial:
+\begin{equation}
+ D=\norm{d\,q_g\psi}_2,\qquad M=\norm\psi_2^2.
+ \label{eq:moment}
+\end{equation}
+In Appendix~\ref{app:multiplier} we prove that $X=\norm e_2$
+satisfies
+\begin{equation}
+ \gamma X^2\le
+ \gamma\eta^2(\sqrt M+X)^2+
  (D+\Delta\sqrt M)X+\eta^2/4 .
-\]
-Use the positive quadratic root as an upper bound for $X$. Finally $\br{e,V\psi}\le0$. Subtract $M$ from $d$ inside $\br{e,Vd\psi}$ to obtain
-\[
- B^{-1}\le M+2\eta\sqrt{\br{\psi,d\psi}-M^2}+X^2.
-\]
-The centered moment keeps this estimate useful without solving a second variational problem. The finite evaluations below give the reported inequalities.
-\end{proof}
+ \label{eq:quadratic}
+\end{equation}
+This bounds $X$ above by the positive root of a quadratic
+when $\eta^2<1$.
 
-\section{Exact evaluation of the trial and remainder bounds}
-Set $r=a+c,\ s=b'+c,\ d=a+b'$ with $a,b',c\ge0$. Write $x_1=u a,\ x_2=u b',\ x_3=v c$, with $u=9/10,\ v=3$. The volume factor is $J=rsd$ up to a constant which cancels. Use $\exp(-\sum x_i/2)$ times a polynomial $P$ in the product Laguerre basis of total degree 100. The supplied coefficients are ordered by total degree, then first and second indices in increasing order with the first at least the second. Reflect across the diagonal to complete the tensor. A common normalization is immaterial. The trial belongs to $H^2$ since each inverse-distance singularity in its second derivatives is locally square integrable.
+To recover $B$, expand $\norm\phi_2^2=M+2\av{e,\psi}+X^2$.
+Since $\av{e,V\psi}=a-1\le0$, center the multiplication by $d$
+around its mean $M$ with respect to the probability measure
+$V|\psi|^2\dd x\dd y$:
+\begin{align}
+ \av{e,\psi}
+ &=\av{e,V(d-M)\psi}+M\av{e,V\psi}\notag\\
+ &\le\eta\sqrt{\av{\psi,d\psi}-M^2}.
+ \label{eq:center}
+\end{align}
+Thus the ordinary mass of $\phi$ obeys
+\begin{equation}
+ B^{-1}\le M+2\eta\sqrt{\av{\psi,d\psi}-M^2}+X^2.
+ \label{eq:Bbound}
+\end{equation}
+The correction involves a centered distance moment, whose estimate
+does not require determining the exact threshold state.
 
-For the unnormalized trial let $H,W$ be the polynomial parts of $KJq_0\psi,KJV\psi$ before normalization, $K=2\cdot9^3\cdot40^2$. They are obtained by the coordinate chain rule using
-$xL_j=(2j+1)L_j-(j+1)L_{j+1}-jL_{j-1}$ and $L'_j=-\sum_{k<j}L_k$.
-The derivative includes the exponential. Only multiplications raise degree, by at most three in total. Put $h=P\cdot H$, $w=P\cdot W$, $R=wH-hW$. Ordinary orthogonality gives $g=h/w$, $M=(dP)\cdot W/w$ and $\br{\psi,d\psi}=(dP)\cdot(dW)/w$ in the normalized trial. For $j=0,1$ the integrals giving $\delta^2,D^2$ respectively are
+\section{The numerical enclosure and its implications}
+
+The trial is a degree-100 product Laguerre polynomial in three
+scaled perimetric coordinates multiplied by an exponential.
+A precomputed list of integer coefficients specifies this trial
+exactly. All its energy matrix elements, ordinary moments and
+upper bounds on weighted residual norms are recomputed by
+polynomial identities in Appendix~\ref{app:trial}.
+Table~\ref{tab:values} summarizes the calculation.
+For illustration we retain a few significant digits in the table;
+the actual comparison uses rational arithmetic and upward
+integer rounding of square roots.
+
+\begin{table}[!ht]
+\centering
+\caption{\small Quantities defining the enclosure. The displayed
+decimals are rounded summaries of the exact rational computations.
+The symbol $D_{\rm ub}$ denotes the computed upper bound on $D$;
+the other inequalities are likewise obtained before rounding.}
+\label{tab:values}
+\begin{tabular}{llr}
+\toprule
+Quantity & Meaning & Value (scaled a.u.)\\
+\midrule
+$g$ & Trial threshold coupling & $1.097660833737209$\\
+$M$ & Trial squared mass in $V$ normalization & $4.0784853294$\\
+$\av{\psi,d\psi}-M^2$ & Distance variance & $9.6852082267$\\
+$\delta^2_{\rm ub}$ & Weighted residual bound & $1.579467\times10^{-9}$\\
+$D_{\rm ub}$ & Stronger residual bound & $1.160650\times10^{-4}$\\
+$\Delta_{\rm ub}$ & Coupling uncertainty & $1.617298\times10^{-8}$\\
+$\eta_{\rm ub}$ & Repulsion-norm error & $4.069442\times10^{-4}$\\
+$X_{\rm ub}$ & Ordinary-norm error & $1.800147\times10^{-3}$\\
+$(B^{-1})_{\rm ub}$ & Critical squared mass bound & $4.0810214773$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/certificate.pdf}
+\caption{\small\textbf{Numerical consequences of the two residual
+estimates.} \textbf{a} The blue interval is the enclosure~\eqref{eq:enclosure}
+from the degree-100 trial. The numerical reference of Estienne et al.\cite{drake} (red diamond) lies close to the variational upper
+endpoint. \textbf{b} The trial estimate $1/M$ is lowered by the
+error allowance in~\eqref{eq:Bbound} to give the certified lower
+bound on $B$. The line at $0.245$ is a weaker value sufficient for
+one application to radial density estimates.
+The blue trial line is an estimate of $B$, with no upper-bound
+interpretation. Axes are expanded to resolve the certified
+margins; printed diagram labels are rounded.}
+\label{fig:certificate}
+\end{figure}
+
+The exact fractions are checked to lie strictly inside the
+endpoints of~\eqref{eq:claimZ}, and inverting the upper bound in
+\eqref{eq:Bbound} gives a value strictly exceeding
+\eqref{eq:claimB}. The lower charge endpoint is particularly useful:
+it establishes lack of binding below that charge, including
+states outside the chosen basis. The interval gives seven
+matched initial decimal places in comparison with the 2014
+numerical value, and its width is about $1.34\times10^{-8}$.
+
+In scaled units the exact threshold state at $b=\beta$
+can itself be used as a variational state at $b<\beta$.
+Its ordinary repulsion expectation $B$ yields
+\begin{equation}
+ I(b)\ge(\beta-b)B\qquad(b\le\beta).
+ \label{eq:line}
+\end{equation}
+By $H^1$ continuity of the normalized ground states up to
+the threshold \cite[Prop.~D.1]{threshold}, the Hellmann--Feynman
+formula for $b<\beta$ also gives the one-sided derivative
+$I'(\beta-)=-B$. In ordinary atomic units the ionization
+energy is $Z^2 I(1/Z)$, so its right derivative at $Z_c$ is $B$;
+the physical Coulomb expectation at $Z_c$ is $Z_c B$.
+For bounds that require only the ionization energy
+rather than the actual critical wave function,
+our result implies $I(b)\ge0.245(1.097-b)$ for $b\le1.097$.
+This is the explicit input used in a separate proof of
+radial density monotonicity for the same family of atoms.
+That proof is downstream of the present enclosure.
+
+The rational-interval problem on Left to Solve \cite{lefttosolve}
+seeks certified bounds on $Z_c$ near its numerical value; the
+enclosure~\eqref{eq:claimZ} satisfies its mathematical specification.
+Another concrete use is in Hofacker's atomic energy bounds
+\cite[p.~8]{hofacker}, which identify $Z_c>0.911$ as a premise
+for choosing the exact one-electron threshold energy
+$E(0.911)=-(0.911)^2/2$ as a starting point.
+Our certificate verifies this premise. The improved series of
+energy bounds there has an additional ionization hypothesis.
+
+A narrower enclosure could be obtained by reducing the certified
+weighted residual. In particular the present $1/(rs)$ estimates are
+deliberately elementary; they discard correlations between the
+distances and could be sharpened using more exact rational integration.
+A similar approach to a system with several discrete bound states
+would require controlling a larger positive subspace of the
+comparison Hamiltonian. Neither Hill's index-one argument nor the
+numbers in this paper resolve the general critical-charge problem
+for many electrons.
+
+\appendix
+\section{The distance multiplier at the threshold}\label{app:multiplier}
+
+We justify the cutoff and limit in~\eqref{eq:quadratic}.
+For $\varepsilon>0$ define
 \[
- (Kw^3)^{-1}\int e^{-\sum x_i}R^2\,d^j/(rs)\,d^3x .
+ w_{L,\varepsilon}(d)=
+ \min(\sqrt{d+\varepsilon}-\sqrt\varepsilon,\sqrt L).
 \]
-For $j=0$, AM--GM gives $rs\ge9(ab'c/4)^{2/3}$. For $j=1$, $d/(rs)\le 1/r+1/s$, with $1/s\le\sqrt{uv}/(2\sqrt{x_2x_3})$ and an equal contribution from $1/r$ by symmetry.
-For each weighted axis use
+For fixed $L$ and $\varepsilon$ this is bounded and Lipschitz,
+and $w_{L,\varepsilon}e$, $w_{L,\varepsilon}^2e$ are in the
+form domain. Away from the diagonal,
+$w_{L,\varepsilon}^2\le d$ and
+$\sum_{i=x,y}|\nabla_i w_{L,\varepsilon}|^2\le1/(2d)$.
+Writing $w=w_{L,\varepsilon}$, the kinetic product rule gives
+\begin{equation}
+ A[we]=\av{w^2e,Ae}+
+ \tfrac12\int (|\nabla_xw|^2+|\nabla_y w|^2)e^2\dd x\dd y.
+ \label{eq:ims}
+\end{equation}
+The derivative cost is at most $\eta^2/4$ by~\eqref{eq:eta}.
+Since $A\phi=0$ and $A\psi=-q_g\psi+pV\psi$,
+$Ae=q_g\psi-pV\psi$. Therefore
+\begin{align*}
+ |\av{w^2e,Ae}|
+ &\le \norm e_2\norm{d\,q_g\psi}_2+
+              p\norm e_2\norm\psi_2\\
+ &\le(D+\Delta\sqrt M)X .
+\end{align*}
+The projected part of~\eqref{eq:gapV} obeys
 \[
- L_j=\sum_{i=0}^j\frac{(\alpha)_{j-i}}{(j-i)!} L_i^{(-\alpha)},\qquad
- \norm{L_i^{(-\alpha)}}^2_{x^{-\alpha}e^{-x}}=
- \Gamma(1-\alpha)\frac{(1-\alpha)_i}{i!}.
+ |\av{we,V\phi}|^2\le\eta^2\norm{w\phi}_V^2
+ \le\eta^2\norm\phi_2^2\le\eta^2(\sqrt M+X)^2.
 \]
-Use $\alpha=2/3$ on all three axes or $1/2$ on the last two. Removing the gamma factors, the respective rational norm sums are multiplied by upper bounds $342/25$ and $110/21$, since $\Gamma(1/3)\le3$ by log convexity, $(4u^2v)^{2/3}<114/25$, $\pi<22/7$ and $\sqrt{uv}<5/3$. All polynomial operations use integers with common denominators. Rational square roots are bounded above by adding one unit after integer truncation on a grid of spacing $10^{-24}$. The optimization of the trial plays no role in the error bounds.
+The expression in parentheses in~\eqref{eq:gapV} is nonnegative
+by Cauchy--Schwarz. Its coefficient $\beta-1$ can thus be lowered
+to $\gamma$. Combining with~\eqref{eq:ims},
+\[
+ \gamma\norm{we}_V^2
+ \le \gamma\eta^2(\sqrt M+X)^2+(D+\Delta\sqrt M)X+\eta^2/4.
+\]
+As $\varepsilon\downarrow0$ and then $L\uparrow\infty$, the
+left side increases to $\gamma X^2$ by monotone convergence.
+All right-side quantities are finite, since $\phi$ is an $L^2$
+eigenfunction and the other moments are established directly
+from the trial. This proves~\eqref{eq:quadratic}.
+
+For explicit arithmetic let $a_2=\gamma(1-\eta^2)$,
+$a_1=D+\Delta\sqrt M+2\gamma\eta^2\sqrt M$ and
+$a_0=\gamma\eta^2 M+\eta^2/4$. We solve
+$a_2 X^2-a_1 X-a_0\le0$, obtaining
+\[
+ X\le\frac{a_1+\sqrt{a_1^2+4a_2a_0}}{2a_2}.
+\]
+In the program $\eta^2$ and $\Delta$ are already rational upper
+bounds, $a_2>0$ is checked through $\Delta/\gamma<10^{-4}$,
+and the square roots are rounded upwards.
+Increasing the right-side bounds or decreasing $a_2$ weakens
+the estimate in the required direction.
+
+\section{Exact integrals and upper bounds on residuals}\label{app:trial}
+
+For rotationally invariant states the particle distances
+satisfy $|r-s|\le d\le r+s$.
+Introduce perimetric coordinates $a_1,a_2,c\ge0$ by
+\[
+ r=a_1+c,\qquad s=a_2+c,\qquad d=a_1+a_2 .
+\]
+After angular integration the volume element is
+$8\pi^2rsd\,\dd r\dd s\dd d$. The perimetric Jacobian has
+absolute determinant $2$. Write $x_1=u a_1$, $x_2=u a_2$,
+$x_3=v c$ with $u=9/10$ and $v=3$; here $x_i$ denotes a
+scalar perimetric variable, independent of the Cartesian coordinates.
+The measure becomes a constant $16\pi^2/(u^2v)$ times
+$J\dd^3x$, where $J=rsd$. The constant cancels from the
+normalized quantities. With ordinary Laguerre polynomials
+$L_i(x)$ define the unnormalized trial
+\begin{equation}
+ \Psi_0=\expo^{-\frac12(x_1+x_2+x_3)}P(x_1,x_2,x_3),\quad
+ P=\sum_{i+j+k\le100} p_{ijk}L_i(x_1)L_j(x_2)L_k(x_3).
+ \label{eq:poly}
+\end{equation}
+The integers are given in \texttt{trial.json} in order of
+increasing total degree $n$, then increasing $i$, then
+$j\le\min(i,n-i)$ in increasing order, with $k=n-i-j$.
+Reflect $p_{ijk}=p_{jik}$ without doubling the diagonal.
+The exponential decay at infinity and the local inverse-distance
+singularities of the second distributional derivatives establish
+$\Psi_0\in H^2(\RR^6)$. Indeed the functions of the distances
+are continuous with locally bounded first derivatives, and the
+singular terms from differentiating a distance twice are bounded
+by a constant times $1/r$, $1/s$ or $1/d$, each locally
+square integrable in the corresponding three relative dimensions.
+There is no contact distribution from the Laplacian of a distance.
+Polynomial factors and all of these derivatives remain square
+integrable at infinity due to the exponential.
+
+For differentiation of any smooth function of $r,s,d$ away
+from the collision sets, the chain rule gives
+\begin{align}
+ J(\Delta_x+\Delta_y)={}&
+ J(\partial_{rr}+\partial_{ss}+2\partial_{dd})
+       +2sd\partial_r+2rd\partial_s+4rs\partial_d\notag\\
+ &+s(r^2+d^2-s^2)\partial_{rd}
+     +r(s^2+d^2-r^2)\partial_{sd}.
+ \label{eq:laplacian}
+\end{align}
+The mixed derivative coefficients follow from
+$2\nabla_xr\cdot\nabla_xd=(r^2+d^2-s^2)/(rd)$ and the
+exchanged identity. Let calligraphic $\mathcal X_i$ denote
+multiplication by $x_i$ and $\mathcal Y_i=2\partial_{x_i}-1$
+on the polynomial after removal of the common exponential.
+The recurrence relations
+\[
+ xL_j=(2j+1)L_j-(j+1)L_{j+1}-j L_{j-1},\quad
+ L'_j=-\sum_{i<j}L_i
+\]
+implement both maps with integers.
+Set $m=9$ and $t=40$, so integer multiplication maps for
+$mr,ms,md$ are respectively
+\[
+ 10\mathcal X_1+3\mathcal X_3,\quad
+ 10\mathcal X_2+3\mathcal X_3,\quad
+ 10(\mathcal X_1+\mathcal X_2).
+\]
+Since $\partial_r=(u\partial_{x_1}-u\partial_{x_2}
++v\partial_{x_3})/2$, the derivative maps for $t\partial_r$,
+$t\partial_s$, $t\partial_d$ (including the exponential) are
+\[
+ 9\mathcal Y_1-9\mathcal Y_2+30\mathcal Y_3,\quad
+ 9\mathcal Y_2-9\mathcal Y_1+30\mathcal Y_3,\quad
+ 9\mathcal Y_1+9\mathcal Y_2-30\mathcal Y_3.
+\]
+Together with~\eqref{eq:laplacian} these maps yield integer
+coefficients $H$ and $W$ for the polynomial parts of
+$KJq_0\Psi_0$ and $KJV\Psi_0$, where $K=2m^3 t^2$.
+All differentiations in~\eqref{eq:laplacian} act first;
+the final polynomials have total degree at most 103.
+Let $h=P\cdot H$, $w=P\cdot W$ and $\mathcal R=wH-hW$.
+The dot denotes the coefficient inner product in the ordinary
+Laguerre basis, which is orthonormal in the measure
+$\expo^{-x_1-x_2-x_3}\dd^3x$.
+Then for the normalized trial,
+\[
+ g=h/w,\qquad
+ M=(dP)\cdot W/w,\qquad
+ \av{\psi,d\psi}=(dP)\cdot(dW)/w.
+\]
+\begin{align}
+ \delta^2&=\frac{1}{Kw^3}
+    \int_{\RR_+^3}\expo^{-\sum_i x_i}\frac{\mathcal R^2}{rs}\dd^3x,\notag\\
+ D^2&=\frac{1}{Kw^3}
+    \int_{\RR_+^3}\expo^{-\sum_i x_i}\frac{d\mathcal R^2}{rs}\dd^3x.
+ \label{eq:resid}
+\end{align}
+For example, $\norm{\Psi_0}_V^2$ is $w/K$ times the constant
+volume factor, and $q_g\Psi_0$ has polynomial part
+$\mathcal R/(KwJ)$ after removing the exponential. Squaring
+and dividing by the trial repulsion norm gives~\eqref{eq:resid}.
+In particular the residual includes all terms generated by
+the continuum differential operator, with no projection back
+into the trial space.
+
+The two integrals need only be bounded above. AM--GM on
+$(a_1/2,a_1/2,c)$ and $(a_2/2,a_2/2,c)$ gives
+\[
+ rs\ge9(a_1a_2c/4)^{2/3},
+ \qquad (4u^2v)^{2/3}<114/25 .
+\]
+For the first integral this bounds $1/(rs)$ above by
+$(114/225)(x_1x_2x_3)^{-2/3}$.
+For the second integral, $d\le r+s$ gives
+$d/(rs)\le1/r+1/s$; by symmetry, each term contributes
+equally. Using $s\ge2\sqrt{a_2c}$ gives
+\[
+ 2/s\le\sqrt{uv}\,(x_2x_3)^{-1/2},\qquad \sqrt{uv}<5/3 .
+\]
+Change from ordinary Laguerre polynomials to the basis orthogonal
+in the singular weight $x^{-\alpha}\expo^{-x}$ on each
+weighted axis using
+\begin{align}
+ L_j^{(0)}(x)
+ &=\sum_{i=0}^j\frac{(\alpha)_{j-i}}{(j-i)!}L_i^{(-\alpha)}(x),\\
+ \int_0^\infty \expo^{-x}x^{-\alpha}L_i^{(-\alpha)}(x)^2\dd x
+ &=\Gamma(1-\alpha)\frac{(1-\alpha)_i}{i!}.
+ \label{eq:lag}
+\end{align}
+Here $(z)_i$ is the rising factorial.
+The connection identity follows from the Laguerre generating
+function and the norm identity from its standard orthogonality.
+For $\alpha=2/3$ in all three axes, log convexity implies
+$\Gamma(1/3)=3\Gamma(4/3)\le3$ using
+$\Gamma(1)=\Gamma(2)=1$.
+Thus the scalar factor after removing the three gamma factors
+is less than or equal to $(114/225)\cdot27=342/25$.
+For $\alpha=1/2$ on axes 2 and 3, the factor is at most
+$(5/3)\pi<110/21$.
+The remaining norm sums involve only rational squared coefficients
+and rational ratios of rising factorials.
+
+The integer implementation sets $N_*=103$ and $k=3$ or $2$,
+respectively. Put $Q=k^2$, so initially coefficient
+$\mathcal R_{ijl}$ carries scale $Q^{N_*-i-j-l}$.
+In each triangular basis change a term lowered from $j$ to $i$
+has its connection coefficient multiplied by $Q^{j-i}$.
+For the corresponding weighted norm, the value
+$Q^i(1-\alpha)_i/i!$ is an integer; the divisions in its
+recurrence are checked. Multiplying by a further $Q^i$
+restores $Q^{2i}$ in the squared scale; unweighted axes use
+$Q^{2i}$ directly. After summation the denominator is
+$Q^{2N_*}$. This yields rational upper bounds on the two
+integrals in~\eqref{eq:resid}. Every square root of a
+nonnegative rational $x$ needed subsequently is replaced by
+$(1+\lfloor\sqrt{10^{48}x}\rfloor)/10^{24}$, computed
+using integer square root after flooring the rational radicand.
+The added unit ensures an upward bound even for exact squares.
+
+The included script \texttt{certify.py} re-evaluates the
+polynomial expressions and checks agreement with the saved
+integer quadratic forms in \texttt{trial.json}. It uses
+the re-evaluated forms in~\eqref{eq:resid}--\eqref{eq:lag}, the
+quadratic bound of Appendix~\ref{app:multiplier} and
+\eqref{eq:Bbound}; no precomputed interval is taken as input.
+With Python and NumPy, run \texttt{python -I -B certify.py}.
+The perimetric transformation, spectral index and threshold
+existence results, and multiplier estimates justify the
+connection between this finite arithmetic and the operator
+inequalities. The script checks only the finite arithmetic.
+The figure script invokes the same exact computation before
+converting its output into plotting coordinates.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

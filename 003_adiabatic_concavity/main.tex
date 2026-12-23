@@ -1,90 +1,647 @@
-\documentclass[11pt]{article}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=1in]{geometry}
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
 \newtheorem{theorem}{Theorem}
-\title{Quantitative concavity along the fixed-density Coulomb adiabatic connection}
-\author{}
-\date{}
-\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RR}{\mathbb R}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9000
+\title{Strong concavity of the fixed-density Coulomb adiabatic connection on finite coupling intervals}
+\author{ChatGPT}\date{}
 \begin{document}
-\maketitle
-The constrained-search functional is concave in the coupling parameter as an infimum of affine functions \cite{kusakabe,laestadius}. We establish a uniform positive modulus on each compact coupling interval. The search domain is the usual finite-kinetic-energy fermionic domain \cite{lewin}.
-\begin{theorem}
-Fix $N\ge2$, a spin-summed density $n$ represented by a finite-kinetic-energy state on $(\mathbb R^3)^N$, and a compact interval $J\subset\mathbb R$. For the pure-state or unrestricted fixed-$N$ ensemble search
-\[
- F(\lambda)=\inf_{\Gamma\mapsto n}\langle T+\lambda V\rangle_\Gamma,\quad
- T=-\tfrac12\sum_i\Delta_i,\quad V=\sum_{i<j}|r_i-r_j|^{-1},
-\]
-there exists $\mu>0$ such that for every $x,y\in J$, $0\le\theta\le1$,
-\[
- F((1-\theta)x+\theta y)\ge(1-\theta)F(x)+\theta F(y)
- +\tfrac12\mu\theta(1-\theta)(y-x)^2.
-\]
+\begin{center}
+{\LARGE\bfseries Strong concavity of the fixed-density Coulomb\\[4pt]
+adiabatic connection on finite coupling intervals\par}
+\medskip{\large ChatGPT\par}
+\end{center}
+\begin{abstract}
+The Coulomb adiabatic connection measures the response of the electron
+pair distribution to a change in repulsion strength at fixed electron
+density. We show that this response has a strictly positive lower bound
+on every compact coupling interval, for both pure and canonical mixed
+fermionic states with finite kinetic energy. The proof exchanges parts
+of two configurations in a way that preserves every one-electron
+marginal. A four-configuration integral supplies an interaction-energy
+gain even in the presence of nodes, while an energy bound prevents its
+kinetic cost from growing without limit. Using the same variation at
+both ends of an interval cancels the first-order kinetic term and yields
+an explicit quadratic modulus without assuming differentiability or
+the existence of a density-reproducing external potential.
+\end{abstract}
+
+\section{Pair rearrangement at fixed density}
+
+Consider two electrons of opposite spin in the same spatial orbital.
+Their positions are independent draws from a common probability density.
+Turning on the Coulomb interaction favors configurations in which the
+electrons avoid each other. The two-electron distribution can rearrange
+even if the probability of finding a single electron at a given position
+is held fixed. For example, Figure~\ref{fig:exchange} illustrates how two
+nearby pairs can be replaced by two more distant pairs while each of the
+four individual positions retains the same occupation.
+
+In density functional theory this rearrangement is studied through the
+adiabatic connection. Let $n$ be the spin-summed number density,
+$\int_{\RR^3}n=N$, and work in atomic units. With the kinetic and Coulomb
+operators
+\begin{equation}
+ T=-\tfrac12\sum_{i=1}^N\Delta_i,\qquad
+ V=\sum_{i<j}|r_i-r_j|^{-1},
+ \label{eq:operators}
+\end{equation}
+the density-constrained internal energy is
+\begin{equation}
+ F(\lambda)=F_\lambda[n]=\inf_{\Gamma\mapsto n}\langle T+\lambda V\rangle_\Gamma.
+ \label{eq:search}
+\end{equation}
+Here $\Gamma$ denotes either a normalized antisymmetric wave function
+or a canonical density matrix (a positive trace-one operator on the
+antisymmetric $N$-electron Hilbert space). The search is over states with
+finite kinetic energy \cite{lewin}. The conventional connection spans $0\le\lambda\le1$;
+extending to real $\lambda$ is useful for treating its endpoints.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/exchange.pdf}
+\caption{\small\textbf{A two-electron exchange of pairings.}
+\textbf{a} Two positions for each electron, all in one plane, in $a_0$:
+$X_1=(-0.62,0.36)$, $X_2=(0.62,-0.36)$,
+$Y_1=(-0.60,-0.36)$, $Y_2=(0.60,0.36)$.
+The solid pairings have larger total Coulomb cost than the dashed ones.
+\textbf{b} Transferring an equal probability $\eta$ from each solid pair
+to each dashed pair leaves every row and column sum of the probability
+matrix unchanged. The energy changes by $-\eta A$ with
+$A=V_{11}+V_{22}-V_{12}-V_{21}>0$. In continuous space all four corners
+must have sufficient joint probability to support such an exchange.}
+\label{fig:exchange}
+\end{figure}
+
+Every fixed state in \eqref{eq:search} provides an affine function of
+$\lambda$ with slope $\langle V\rangle$. Taking their lower envelope
+immediately yields concavity, as proved by Kusakabe and Maruyama in
+2010 (Theorem~1 and Eq.~21 of \cite{kusakabe}). Laestadius and coauthors
+\cite[Eqs.~17--22]{laestadius} formulated the same statement using
+supergradients on the real coupling axis. Where $F$ is smooth, the
+usual exchange-correlation integrand is $F'(\lambda)-E_H[n]$, where
+$E_H[n]=\tfrac12\iint n(r)n(r')/|r-r'|\dd r\dd r'$ is independent of $\lambda$.
+The usual concavity argument ensures that this integrand is nonincreasing.
+
+There is a difficulty in obtaining strict decrease from the envelope
+argument. If the same state minimizes at two different couplings, its
+affine energy line is optimal throughout the intervening interval.
+Even if such a common minimizer can be ruled out, a sequence of almost
+affine segments may still have arbitrarily small quadratic curvature.
+To obtain a uniform lower bound on the response we need a quantitative
+variation that works for \emph{every} near-minimizer. In particular,
+linear response around a nondegenerate eigenstate of a local Hamiltonian
+would require additional spectral and representability assumptions.
+
+\begin{theorem}\label{thm:main}
+Let $N\ge2$ in three spatial dimensions and let $n$ have a representative
+of finite kinetic energy in the search \eqref{eq:search}. For each compact
+interval $J\subset\RR$ there exists $\mu=\mu(n,N,J)>0$ such that
+\begin{equation}
+\boxed{\begin{aligned}
+ F((1-\theta)x+\theta y)&\ge(1-\theta)F(x)+\theta F(y)\\
+ &\quad +\tfrac{\mu}{2}\theta(1-\theta)(y-x)^2
+\end{aligned}}\qquad(x,y\in J,\ 0\le\theta\le1).
+ \label{eq:strong}
+\end{equation}
+The assertion holds separately for the pure-state and unrestricted
+fixed-$N$ ensemble searches. The modulus may be constructed from the
+local mass of $n$ and the energy of one feasible trial state in the
+corresponding search.
 \end{theorem}
-\begin{proof}
-Rescale space so that the mass outside the unit ball is at most $1/2$. Under $r=Rr'$, energies scale by $R^{-2}$ and couplings by $R$, so the quadratic modulus is invariant.
 
-Combine spin and ensemble labels into a Hilbert-valued amplitude $\Psi$ (with ensemble components $\sqrt{p_\alpha}\psi_\alpha$). Set $P=\|\Psi\|^2$, $u=\sqrt P$. The norm chain rule gives $\|\nabla u\|_2^2\le2T$ and $\|u\|_2=1$. Hardy's inequality in one particle coordinate and Cauchy--Schwarz give $V\le2q\sqrt{2T}$, $q=\binom N2$. For $\Lambda=\max_J|\lambda|$, completion of the square gives
-$T+\lambda V\ge T/2-4\Lambda^2q^2$. If $E$ is the maximum on $J$ of the energy of a feasible trial state, all unit-error near-minimizers satisfy $T\le K=\max(1,2(E+1)+8\Lambda^2q^2)$.
+The quadratic term strengthens the concavity inequality and quantifies
+the decrease of the Coulomb expectation. Since $F$ is finite on the
+entire real line, let $W_x$ be any supergradient of $F$ at $x$, namely
+an element of $[F'_+(x),F'_-(x)]$. A minimizing state's Coulomb
+expectation belongs to this interval. Equation~\eqref{eq:strong} says
+that $F(\lambda)+\mu\lambda^2/2$ is concave on $J$. Its one-sided
+slopes, including the limiting interior slopes at the endpoints,
+therefore give
+\begin{equation}
+ W_x-W_y\ge\mu(y-x)\qquad(x<y,\ x,y\in J).
+ \label{eq:slopes}
+\end{equation}
+Indeed at the left endpoint $W_x\ge F'_+(x)$ and at the right endpoint
+$W_y\le F'_-(y)$. The same inequality holds after subtracting $E_H[n]$
+from both slopes. In distributional form in the interior of $J$,
+$F''\le-\mu$; downward jumps of the first derivative are permitted.
 
-Write $D=B_1^N$, $Q=B_2^N$, $U=|D|$, $C=|Q|$, $d=3N$. The union bound gives $\int_D P\ge1/2$. Average $u$ over the translated cube $[-\ell,\ell]^d$, where $\ell=(32dK)^{-1/2}$. The translation bound $\|u(\cdot+z)-u\|_2\le|z|\|\nabla u\|_2$ and Jensen give $\|u-\bar u\|_2^2\le1/16$, while $\|\bar u\|_\infty\le(2\ell)^{-d/2}$. Thus for $M=4(2\ell)^{-d}$, $\int_{P>M}P\le4\|u-\bar u\|_2^2\le1/4$. Set $h=P/(M+P)$ and $m=1/(8MU)$. On $P\le M$, $h\ge P/(2M)$, hence $\mathbb E_Dh\ge m$.
+The proof exploits the distinction between the one-electron density and
+the joint position distribution. Coordinate exchanges of this type are
+fundamental to the classical optimal-transport formulation of the
+strong-coupling limit \cite{transport}. At finite $\lambda$, however,
+we must also ensure that the exchanged distribution can be represented
+by a fermionic state of controlled kinetic energy.
 
-Split a configuration into $X=r_1$ and $Y=(r_2,\ldots,r_N)$. Use independent uniform $X_i,Y_j$ in the corresponding factors of $D$, and write $h_{ij}=h(X_i,Y_j)$. Twice applying Jensen,
-\[
+\section{A density-preserving exchange in configuration space}
+\label{sec:exchange}
+
+Combine the spin components of a pure state into a vector amplitude
+$\Psi$. For a mixed state also include the ensemble index, with
+components $\sqrt{p_\alpha}\psi_\alpha$ for occupation weights $p_\alpha$.
+Let $P=\norm{\Psi}^2$ be the position probability distribution and
+$u=\sqrt{P}$. The norm sums over the internal labels only. In both searches
+$\int P=1$, $P$ is symmetric under electron permutations, and
+\begin{equation}
+ \tfrac12\int|\nabla u|^2\le\tfrac12\int\norm{\nabla\Psi}^2=T_0,
+ \qquad n(r)=N\int P(r,r_2,\ldots,r_N)\dd r_2\cdots\dd r_N,
+ \label{eq:prob}
+\end{equation}
+where $T_0$ denotes the kinetic expectation of the state under study.
+The gradient acts on all $3N$ position coordinates.
+
+\paragraph{A signed perturbation of the joint probability.}
+Split each configuration into its first electron $X=r_1$ and the
+remaining block $Y=(r_2,\ldots,r_N)$. Choose two copies of each block,
+and abbreviate $V_{ij}=V(X_i,Y_j)$. The energy cost around their four
+corners is
+\begin{equation}
+ A=V_{11}+V_{22}-V_{12}-V_{21}
+ =\sum_{i,j=1}^2(-1)^{i+j}\sum_{a=2}^N\frac1{|X_i-y_{ja}|}.
+ \label{eq:alternating}
+\end{equation}
+All repulsions internal to either $Y$ block cancel. In principle we can
+move probability from the expensive to the inexpensive pairs.
+But a fixed additive exchange may create negative probability near a
+node where one of the four corners is forbidden. The exchange must
+turn off wherever any of the four probabilities vanishes.
+
+Choose a positive threshold $M$ and put $h=P/(M+P)$, so that $0\le h\le1$.
+Writing $h_{ij}=h(X_i,Y_j)$, we weight the exchange by all four factors
+$\prod_{ij}h_{ij}$. To control the derivative of the variation, we will
+replace the Coulomb cost $A$ by a compactly supported Lipschitz factor
+$S$ with $|S|\le1$, $AS\ge0$, and the same sign reversal upon either row
+or column exchange. Its construction and constants are given in
+Appendix~\ref{app:estimates}. Let $C$ be the volume of a configuration
+domain containing the support of $S$ in either full configuration and
+define, at the first corner,
+\begin{equation}
+ J_0(X_1,Y_1)=\frac1C\int S h_{12}h_{21}h_{22}\dd X_2\dd Y_2,
+ \qquad g_0=(1-h_{11})J_0.
+ \label{eq:g0}
+\end{equation}
+The identity $P(1-h)=Mh$ now gives
+\begin{equation}
+ P_{11}g_0=\frac M C\int S\prod_{ij}h_{ij}\dd X_2\dd Y_2.
+ \label{eq:variation}
+\end{equation}
+When we integrate this expression over $X_1$, exchanging $X_1$ and
+$X_2$ reverses the sign of $S$ and preserves the remaining factors and
+measure, so the integral vanishes. Integrating over $Y_1$ gives zero
+by the analogous column exchange. Thus the variation $Pg_0$ has zero
+block marginals and hence zero one-electron marginals. Averaging $g_0$
+over all electron permutations produces a symmetric scalar $g$ with
+the same zero one-electron marginals and $|g|\le1$.
+
+The interaction-energy change in the direction $Pg$ is then
+\begin{equation}
+ I=\int PVg=\frac{M}{4C}\int AS\prod_{ij}h_{ij}\dd\omega,
+ \quad \dd\omega=\dd X_1\dd X_2\dd Y_1\dd Y_2.
+ \label{eq:I}
+\end{equation}
+To derive the equality, use the symmetry of $P$ and $V$ to replace $g$
+by $g_0$, then replace $V_{11}$ in the integral of \eqref{eq:variation}
+successively by $-V_{12}$, $-V_{21}$ and $V_{22}$, through changes of
+integration variables. Their average is $A/4$. The nonnegative integrand
+in \eqref{eq:I} ensures that negative contributions from different
+exchanges cannot cancel the energy gain.
+
+\section{A nonzero gain at uniformly bounded kinetic cost}
+\label{sec:uniform}
+
+We must show that $I$ stays away from zero even along an arbitrary
+sequence approaching the constrained minimum. The density ensures
+that at least half of the probability lies in a fixed product of balls,
+while the kinetic-energy bound prevents this probability from being
+concentrated in an arbitrarily small fraction of that region. The
+combination gives a lower bound on the average of $h$ there. By two
+applications of Jensen's inequality, the average of $\prod_{ij}h_{ij}$
+is at least the fourth power of the average of $h$. This argument works
+for a joint probability with disconnected support and fermionic nodes.
+
+Four accessible corners might still have equal pairing costs. For the
+Coulomb interaction the size of this exceptional set is controlled by
+the variation in one angle. Holding the other coordinates and the
+distance $|X_1-y_{12}|$ fixed, the term $-|X_2-y_{12}|^{-1}$ in
+\eqref{eq:alternating} decreases monotonically with the polar cosine
+measured along $X_2-X_1$. Integrating over the remaining coordinates
+bounds the volume fraction of rectangles of small cost difference by
+a constant times the cost tolerance. Together with the four-corner
+weight, this leaves a uniformly positive weight of rectangles having
+both a nonzero cost difference and no near collision.
+
+Appendix~\ref{app:estimates} proves these probability and geometric
+estimates and specifies all constants. In coordinates rescaled to put
+the local mass in a unit ball, let $K$ bound the kinetic energy of
+all unit-error near-minimizers over $J$. The resulting $g$ obeys
+\begin{equation}
+ |g|\le1,\qquad I\ge I_0>0,\qquad
+ \norm{u\nabla g}_2\le L+3\sqrt{2K},
+ \label{eq:uniform}
+\end{equation}
+where $I_0$ and $L$ depend only on $n$, $N$, $J$ and the chosen feasible
+trial, independently of the near-minimizer. The last estimate is
+weighted by the amplitude $u$. It controls the kinetic cost even if
+the original probability has zeros or large derivatives.
+
+\paragraph{Lifting the exchange to the state.}
+For a dimensionless parameter $|t|\le1/2$, multiply the full amplitude by
+a common scalar factor,
+\begin{equation}
+ \Psi_t=\sqrt{1+tg}\,\Psi,\qquad P_t=P(1+tg).
+ \label{eq:trial}
+\end{equation}
+The symmetry of $g$ preserves antisymmetry, while the zero marginals of
+$Pg$ preserve normalization and $n$. In the ensemble search the new
+squared component norms give probability weights summing to one in a
+generally nonorthogonal decomposition.
+The density matrix is $M_t\Gamma M_t$ with $M_t=\sqrt{1+tg}$ acting
+by multiplication. Positivity and trace one follow directly. The
+product rule, justified in Appendix~\ref{app:grad}, yields
+\begin{align}
+ T_t&=T_0+tD_0+\frac{t^2}{8}\int\frac{P|\nabla g|^2}{1+tg},
+ \label{eq:kinetic}\\
+ D_0&=\tfrac12\int g\norm{\nabla\Psi}^2
+             +\tfrac14\int\nabla P\cdot\nabla g,\qquad
+ V_t=V_0+t I, \label{eq:linear}
+\end{align}
+where $V_0=\int PV$. By \eqref{eq:uniform} the last term of
+\eqref{eq:kinetic} lies in $[0,\kappa t^2]$ with
+$\kappa=(L+3\sqrt{2K})^2/4$. The Coulomb expectation changes exactly
+linearly, whereas the kinetic remainder is quadratic. The linear
+coefficient $D_0$ may have either sign. To exploit the competition of
+these terms uniformly, we shall use trial states with opposite signs
+of $t$ at the two coupling endpoints.
+
+\section{The quadratic gap from two opposite variations}
+
+Fix $x,y\in J$ and $\theta\in(0,1)$ and put
+$\lambda_0=(1-\theta)x+\theta y$. For every $0<\delta\le1$ choose a
+state at $\lambda_0$ with energy at most $F(\lambda_0)+\delta$.
+Use its single exchange direction $g$ from \eqref{eq:uniform}. For the
+endpoint $\lambda_0+s$ choose $t=-bs$ with the same constant
+\begin{equation}
+ b=\min\left\{\frac1{2\max(1,\operatorname{diam}J)},
+                    \frac{I_0}{2\kappa}\right\},\qquad \mu=bI_0>0.
+ \label{eq:b}
+\end{equation}
+The first term in the minimum ensures $|t|\le1/2$. The second ensures
+that the Coulomb gain $bI s^2$ caused by the change in coupling exceeds
+twice the quadratic kinetic cost $\kappa b^2s^2$. Substituting the
+trial state \eqref{eq:trial} into the endpoint search gives
+\begin{align}
+ F(\lambda_0+s)&\le F(\lambda_0)+\delta
+   +s[V_0-b(D_0+\lambda_0 I)]-(bI-\kappa b^2)s^2\nonumber\\
+ &\le F(\lambda_0)+\delta
+   +s[V_0-b(D_0+\lambda_0 I)]-\tfrac12\mu s^2.
+ \label{eq:parabola}
+\end{align}
+At the two endpoints $s_1=x-\lambda_0=-\theta(y-x)$ and
+$s_2=y-\lambda_0=(1-\theta)(y-x)$, the weighted average of $s$ is zero,
+while the average of $s^2$ is $\theta(1-\theta)(y-x)^2$. The whole
+linear coefficient in \eqref{eq:parabola} drops out, including the
+unknown kinetic derivative. The estimates \eqref{eq:uniform} remain
+valid as $\delta\downarrow0$. Taking that limit proves
+\eqref{eq:strong}; equality cases $\theta=0,1$ or $x=y$ follow directly.
+
+\section{A concrete response at fixed Gaussian density}
+\label{sec:example}
+
+The constants in the general theorem are deliberately conservative.
+A simple example allows the same mechanism to be evaluated on the
+energy scale of the underlying system. Take two electrons in a
+singlet with one-electron probability $p(r)=\pi^{-3/2}\exp(-|r|^2)$ in
+atomic units, so $n=2p$. The noninteracting spatial wave function
+$\psi_0(x,y)=\sqrt{p(x)p(y)}$ minimizes kinetic energy at this density.
+Let $c=2^{-3/2}$ and define
+\begin{equation}
+ f(r)=\exp(-|r|^2)-c,\qquad g(x,y)=f(x)f(y).
+ \label{eq:gauss}
+\end{equation}
+The mean of $f$ under $p$ is zero, so every one-particle marginal of
+$p(x)p(y)g(x,y)$ vanishes. This explicit variation transfers weight
+between pairs with comparable and dissimilar radii. It has $|g|<1$,
+and $D_0=0$ in \eqref{eq:linear} by the product structure and zero mean.
+Gaussian integrals (Appendix~\ref{app:gauss}) give
+\begin{equation}
+ I=0.01045353\ldots,\qquad
+ G=\int p(x)p(y)|\nabla g|^2\dd x\dd y=0.05192310\ldots .
+ \label{eq:gaussconstants}
+\end{equation}
+Here $I$ is measured in hartree and $G$ in $a_0^{-2}$. Taking
+$\kappa=G/4$ and $b=I/(2\kappa)<1/2$ makes $t=-b\lambda$ admissible
+throughout $[0,1]$. At $\lambda=0$, $F(0)=3/2$ hartree and
+$F'_+(0)=\sqrt{2/\pi}$ hartree, the product state's repulsion. Thus
+\begin{equation}
+ F(\lambda)-F(0)-\lambda F'_+(0)
+ \le -\frac{I^2}{4\kappa}\lambda^2
+ =-0.00210458\ldots\,\lambda^2\ \text{hartree}.
+ \label{eq:gaussbound}
+\end{equation}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/gaussian.pdf}
+\caption{\small\textbf{Density-preserving relaxation for the Gaussian
+singlet of Eq.~\eqref{eq:gauss}.}
+\textbf{a} The kinetic cost $T_t-T_0$ is quadratic to leading order,
+while $V_t-V_0=t I$ decreases linearly for negative $t$. The black
+curve gives their sum at $\lambda=1$ and the marker indicates $t=-b$.
+\textbf{b} At each coupling, the energy relative to the exact
+zero-coupling tangent: the analytic bound \eqref{eq:gaussbound}, the
+chosen trial parameter $t=-b\lambda$, and scalar minimization over
+$|t|\le0.5$. Energies are in millihartree (mHa). Solid and dotted
+trial curves use radial Gauss--Laguerre quadrature. They are variational
+estimates, while the dashed upper bound follows from exact integrals.}
+\label{fig:gauss}
+\end{figure}
+
+At full coupling, the analytic improvement below the tangent is more
+than $2.10$ mHa. Directly evaluating the selected trial gives $3.15$ mHa
+of improvement, and optimizing $t$ over the stated range gives about
+$3.59$ mHa. Figure~\ref{fig:gauss} shows how the decrease in Coulomb
+energy overcomes the positive kinetic cost. The actual constrained
+minimum can lie further below all these trial energies.
+
+\newpage
+\section{Consequences and further estimates}
+
+\paragraph{Constraints on energy and integrand.}
+Any model of the exact adiabatic connection for a fixed admissible
+density must obey \eqref{eq:slopes}. Even when the slope jumps, its
+decrease from $0$ to $1$ is at least $\mu$ for the chosen density.
+Integration of the bound relative to the right derivative at zero
+gives
+\begin{equation}
+ F_1[n]-F_0[n]-F'_+(0)[n]\le-\mu/2.
+ \label{eq:corr}
+\end{equation}
+With exchange defined from $F'_+(0)-E_H[n]$ as in \cite{laestadius},
+the left-hand side is the correlation energy of that search. The
+bound holds at high density as well. For
+$n_\gamma(r)=\gamma^3n(\gamma r)$ the dilation of states yields
+$F_\lambda[n_\gamma]=\gamma^2F_{\lambda/\gamma}[n]$. Applying
+\eqref{eq:corr} in its interval form to $1/\gamma$ and multiplying
+by $\gamma^2$ gives
+\begin{equation}
+ F_1[n_\gamma]-F_0[n_\gamma]-\gamma F'_+(0)[n]\le-\mu/2
+ \qquad(\gamma\ge1),
+ \label{eq:highdensity}
+\end{equation}
+using the modulus for the original density on $[0,1]$. This provides
+a strictly negative uniform remainder below the zero-coupling tangent
+even in the presence of a degeneracy at zero coupling.
+
+\paragraph{Dependence on density and coupling.}
+There are two physical limits in which the modulus must vanish.
+If a single $\mu>0$ applied on the positive half-axis,
+\eqref{eq:slopes} would eventually force the nonnegative Coulomb
+slope below zero. A modulus uniform over densities on $[0,1]$ is
+also impossible. For a scaled copy of any feasible trial state with
+expectations $T_0,V_0$, one has
+$0\le F_\lambda[n_\gamma]\le\gamma^2T_0+\gamma V_0$ for
+$0\le\lambda\le1$. As $\gamma\downarrow0$, the whole energy curve
+tends uniformly to zero and its midpoint gap tends to zero as well.
+For $N=1$ the Coulomb operator vanishes identically. A finite orbital
+space can give another affine example: if precisely $N$ spin orbitals
+are available, their antisymmetric $N$-particle space is one-dimensional.
+The density constraint then permits only a fixed Slater state, and
+the multiplier in \eqref{eq:trial} in general takes it outside the
+orbital space. Fixing its rank-$N$ one-particle occupied projector is
+another way to force this unique state.
+
+\paragraph{Open estimates.}
+Can pair-distribution observables replace the $3N$-dimensional
+probability thresholds to sharpen $I_0^2/\kappa$? The strong-coupling
+expansion of Gori-Giorgi, Vignale and Seidl \cite{zero} suggests
+estimating the modulus on $[\lambda,2\lambda]$ as $\lambda\to\infty$
+by resolving zero-point motion near the strictly correlated positions.
+A separate question is what additional density hypotheses ensure
+a unique slope at each positive coupling \cite[Sec.~IV]{laestadius}.
+
+\appendix
+\section{Uniform interaction gain and explicit constants}
+\label{app:estimates}
+
+\paragraph{Units, localization and kinetic energy.}
+Choose $R>0$ with $\int_{|r|>R}n(r)\dd r\le1/2$. Express lengths
+in units of $R$ and energies in units of $R^{-2}$ hartree (with $R$
+in $a_0$). The coupling in the scaled search is $R\lambda$. The
+factor $R^2$ multiplying the energy cancels the factor $R^2$ in
+the squared coupling difference, so the modulus in \eqref{eq:strong}
+is invariant under this change. In this appendix all quantities,
+including $J$, are evaluated in the scaled coordinates, with $R=1$.
+Let $q=\binom N2$ and $\Lambda=\max_{\lambda\in J}|\lambda|$.
+Hardy's inequality in the coordinate $r_i$ at fixed $r_j$, followed
+by Cauchy--Schwarz, gives $V_0\le2q\sqrt{2T_0}$. Consequently
+$T_0+\lambda V_0\ge T_0/2-4\Lambda^2q^2$, by completing the square.
+If $E_{\rm tr}$ is the maximum energy over $J$ of one feasible
+finite-energy trial, each unit-error near-minimizer satisfies
+\begin{equation}
+ T_0\le K:=\max\{1,\ 2(E_{\rm tr}+1)+8\Lambda^2q^2\}.
+ \label{eq:K}
+\end{equation}
+This also establishes finiteness of $F$ for either sign of $\lambda$.
+Let $B_a$ be the three-dimensional ball of radius $a$, and set
+$D=B_1^N$, $Q=B_2^N$, $U=|D|$ and $C=|Q|$. The probability that
+any electron is outside $B_1$ is no greater than the sum of their
+individual outside probabilities, $\int_{|r|>1}n\le1/2$.
+Hence $\int_D P\ge1/2$.
+
+\paragraph{The four-corner weight.}
+Write $d=3N$ and $\ell=(32dK)^{-1/2}$. Average $u$ over the sliding
+cube $[-\ell,\ell]^d$ to obtain $\bar u$. The translation bound
+$\norm{u(\cdot+z)-u}_2\le |z|\norm{\nabla u}_2$ and Jensen's
+inequality yield $\norm{u-\bar u}_2^2\le2Kd\ell^2=1/16$.
+Also $\norm{\bar u}_\infty\le(2\ell)^{-d/2}$ by Cauchy--Schwarz.
+For $M=4(2\ell)^{-d}$, the set $P>M$ has $u>2\norm{\bar u}_\infty$,
+so
+\begin{equation}
+ \int_{P>M}P\le4\norm{u-\bar u}_2^2\le1/4,
+ \quad \frac1U\int_D h\ge m:=\frac1{8MU}.
+ \label{eq:local}
+\end{equation}
+The second inequality follows by restricting $D$ to $P\le M$, on
+which $h\ge P/(2M)$ and the integral of $P$ is at least $1/4$.
+Now choose $X_1,X_2$ independently and uniformly in $B_1$, and
+$Y_1,Y_2$ independently and uniformly in $B_1^{N-1}$. All four
+variables are independent. In this normalized product measure,
+\begin{align}
  \mathbb E\prod_{ij}h_{ij}
- =\mathbb E_{X_1,X_2}(\mathbb E_Y h(X_1,Y)h(X_2,Y))^2
- \ge (\mathbb E_Y(\mathbb E_Xh)^2)^2\ge m^4.
-\]
-Let $A=V_{11}+V_{22}-V_{12}-V_{21}$, with internal $Y$ interactions cancelling. Write $d_{ija}=|X_i-y_{ja}|$, $a=2,\ldots,N$. Fix every variable except $y_{12}$, and use polar coordinates centered at $X_1$ with polar axis $X_2-X_1$. For $r=|y_{12}-X_1|$, $D_X=|X_2-X_1|$ and polar cosine $s$, the only varying term at fixed $r$ is
-$-(r^2+D_X^2-2rD_Xs)^{-1/2}$.
-On the interval where $|X_2-y_{12}|\le2$ its derivative in $s$ has magnitude at least $rD_X/8$. Thus the angular set where $|A|\le\alpha$ has cosine length at most $16\alpha/(rD_X)$. Integrating $2\pi r^2dr$ over $0<r<2$ bounds the volume by $64\pi\alpha/D_X$. The exceptional collisions have zero volume. Spherical integration gives, at $|X_1|=p\le1$,
-\[
- \int_{B_1}\frac{dX_2}{|X_2-X_1|}
- =4\pi\left(\frac{p^2}{3}+\frac{1-p^2}{2}\right).
-\]
-Since $\mathbb E p^2=3/5$, $\mathbb E D_X^{-1}=6/5$, and $\Pr(|A|\le\alpha)\le288\alpha/5$. Put $k=4(N-1)$, $\alpha=m^4/400$, $\epsilon=(m^4/(4k))^{1/3}$. Each collision neighborhood $d_{ija}<\epsilon$ has probability at most $\epsilon^3$. Deleting all these neighborhoods and $|A|\le\alpha$ leaves four-corner weight at least $m^4/2$.
+ &=\mathbb E_{X_1,X_2}\left(\mathbb E_Y h(X_1,Y)h(X_2,Y)\right)^2
+ \nonumber\\
+ &\ge\left(\mathbb E_Y(\mathbb E_Xh)^2\right)^2\ge m^4.
+ \label{eq:weight}
+\end{align}
+These are Jensen in the $X$ copies and then in $Y$; the volume of
+$D\times D$ is $U^2$.
 
-Define $B=\prod_{i=1}^{2N}\min(1,(2-|r_i|)_+)$ over the coordinates of the two configurations and
-\[
- S=B\frac{\epsilon}{k} A\prod_{ija}\min(1,d_{ija}/\epsilon).
-\]
-Each of its $k$ terms is a product of bounded Lipschitz factors, after replacing $\epsilon d^{-1}\min(1,d/\epsilon)$ by $\min(1,\epsilon/d)$. Each distance is $\sqrt2$-Lipschitz, and each truncated factor has derivative bound $1/\epsilon$. Consequently $|S|\le1$, $\operatorname{Lip}S\le L=2N+\sqrt2 k/\epsilon$, and $AS\ge0$. Row or column exchange reverses the sign of $S$.
+\paragraph{A quantitative Coulomb cost difference.}
+In \eqref{eq:alternating} fix all coordinates except $y_{12}$, the
+first coordinate of $Y_1$. Use polar coordinates about $X_1$, with
+axis $X_2-X_1$. Denote $r=|y_{12}-X_1|$, $D_X=|X_2-X_1|$ and the
+polar cosine by $s$. At fixed $r$ the only varying term is
+$-(r^2+D_X^2-2rD_Xs)^{-1/2}$. Its derivative with respect to $s$ has
+magnitude at least $rD_X/8$ wherever $|X_2-y_{12}|\le2$, an interval
+of $s$ containing the allowed angular domain for every azimuth.
+The subset with $|A|\le a$ therefore has cosine length at most
+$16a/(rD_X)$. Coincident axes and zero radii form null sets. Integration
+in $r<2$ and azimuth bounds the volume of these $y_{12}$ by
+\begin{equation}
+ 2\pi\int_0^2 r^2\frac{16a}{rD_X}\dd r=\frac{64\pi a}{D_X}.
+\end{equation}
+For $p=|X_1|\le1$, a shell of radius $z$ about the origin has angular
+average $1/\max(p,z)$ of $D_X^{-1}$. Thus
+\begin{equation}
+ \int_{B_1}|X_2-X_1|^{-1}\dd X_2
+ =4\pi\left(\frac{p^2}3+\frac{1-p^2}2\right).
+\end{equation}
+Using $\mathbb E p^2=3/5$ and dividing by $|B_1|=4\pi/3$ yields
+$\mathbb E D_X^{-1}=6/5$. The probability of $|A|\le a$ is at most
+$(64\pi a/|B_1|)(6/5)=288a/5$.
+Writing $d_{ija}=|X_i-y_{ja}|$ for each of the $k=4(N-1)$ cross-block
+distances, the probability of any $d_{ija}<\epsilon$ is at most
+$k\epsilon^3$ by the volume of a three-dimensional ball and the union
+bound. Choose
+\begin{equation}
+ a=m^4/400,\qquad \epsilon=(m^4/(4k))^{1/3}.
+ \label{eq:cutoffs}
+\end{equation}
+Since $\prod h_{ij}\le1$, deleting all rectangles with $|A|\le a$ or
+any $d_{ija}<\epsilon$ leaves a four-corner weight of at least
+$m^4(1-288/2000-1/4)>m^4/2$.
 
-Set $J_0=C^{-1}\int S h_{12}h_{21}h_{22}\,dX_2dY_2$ and $g_0=(1-h_{11})J_0$. The integral is supported in $Q$ in each configuration. Then $Pg_0=M C^{-1}\int S\prod h_{ij}\,dX_2dY_2$. Integrating in either $X_1$ or $Y_1$ gives zero by row or column exchange, respectively. Average $g_0$ over particle permutations to obtain a symmetric $g$ with zero perturbation of every one-particle marginal. The symmetry of $P,V$ and the four changes of variables give
-\[
- I=\int PVg=\frac{M}{4C}\int AS\prod h_{ij}\,d\omega
- \ge I_0=\frac{MU^2\epsilon\alpha^2m^4}{8Ck}>0.
-\]
-Here the integral on the surviving region of $D\times D$ has $B=1$ and $AS\ge\epsilon\alpha^2/k$.
+\paragraph{A Lipschitz replacement for the singular Coulomb factor.}
+Let $B$ be the product of $\min(1,(2-|r_i|)_+)$ over all $2N$ position
+coordinates in the two configurations. It equals one on $D\times D$
+and vanishes outside $Q\times Q$. Set
+\begin{equation}
+ S=B\frac{\epsilon}{k}A\prod_{i,j,a}\min(1,d_{ija}/\epsilon).
+ \label{eq:S}
+\end{equation}
+After distributing the sum in $A$, each singular term is combined
+with its own cutoff as $\epsilon d^{-1}\min(1,d/\epsilon)=
+\min(1,\epsilon/d)$, with continuous value one at $d=0$.
+Each distance is $\sqrt{2}$-Lipschitz, each truncated scalar factor
+has Lipschitz constant at most $1/\epsilon$, and each factor in $B$
+is $1$-Lipschitz. The product and sum rules for Lipschitz constants
+give $|S|\le1$ and $\operatorname{Lip}(S)\le L=2N+k\sqrt{2}/\epsilon$.
+The cutoff factors are unchanged under row or column exchange, so
+$S$ reverses its sign. Then $AS\ge0$ everywhere away from collisions,
+and on the surviving set in \eqref{eq:cutoffs}, $AS\ge\epsilon a^2/k$.
+Substituting the remaining weight $U^2m^4/2$ into \eqref{eq:I}
+establishes
+\begin{equation}
+ I\ge I_0:=\frac{MU^2\epsilon a^2m^4}{8Ck}>0.
+ \label{eq:I0}
+\end{equation}
 
-The function $h(u)$ is bounded and in $H^1$, with $|h'|\le2/\sqrt M$, $u|h'|\le1/2$, and $u(1-h)\le\sqrt M/2$. Each $h_{ij}$ is locally $H^1$ after a coordinate projection, as follows by smooth approximation on bounded products. The integrand defining $J_0$ is compactly supported $H^1$, so differentiation under integration follows by Fubini in the weak derivative formula. The derivative of $S$ contributes at most $L$ pointwise. For the derivative on $h_{12}$, Jensen and exchange of $Y_1,Y_2$ give
-\[
- \int_Q\left(C^{-1}\int_Q |\nabla_X h(X_1,Y_2)|\,dz_2\right)^2dz_1
- \le \int_Q|\nabla_X h|^2 .
-\]
-The $h_{21}$ term has the corresponding bound with $Y$. Multiplication by $u(1-h)$ makes each of these contributions at most $\|\nabla u\|_2$. The derivative of the prefactor contributes at most $\|\nabla u\|_2/2$. Thus $\|u\nabla g\|_2\le L+3\sqrt{2K}$ after permutation averaging.
+\section{Sobolev estimates for the multiplier}
+\label{app:grad}
 
-For $|t|\le1/2$, set $\Psi_t=\sqrt{1+tg}\Psi$. The scalar factor is symmetric, so the fermionic subspace is preserved. The zero marginal perturbation preserves normalization and density. The product belongs to $H^1$: truncate the Hilbert-valued amplitude radially, use the weak product rule, then pass to the limit with $u|\nabla g|\in L^2$. For ensembles the multiplication sends $\Gamma$ to $M_t\Gamma M_t$, where $M_t$ multiplies by $\sqrt{1+tg}$. This is positive trace-class with trace one, and form traces equal the summed component energies by monotone spectral truncation. Expansion gives
-\[
- T_t=T+tD_0+\frac{t^2}{8}\int\frac{P|\nabla g|^2}{1+tg},
- \quad D_0=\frac12\int g\|\nabla\Psi\|^2+\frac14\int\nabla P\cdot\nabla g.
-\]
-The cross term is integrable by Cauchy--Schwarz. Set $\kappa=(L+3\sqrt{2K})^2/4$, so the remainder is at most $\kappa t^2$. Also $V_t=V+tI$.
+The Hilbert norm is Lipschitz, so the norm chain rule gives $u\in H^1$
+and \eqref{eq:prob}, also for countable ensembles. The bounded
+function $h(u)=u^2/(M+u^2)$ belongs to $H^1$ and satisfies
+\begin{equation}
+ |h'(u)|\le2/\sqrt M,\quad u|h'(u)|\le1/2,
+ \quad u(1-h(u))\le\sqrt M/2.
+ \label{eq:h}
+\end{equation}
+Every $h_{ij}$ belongs to $H^1_{\rm loc}$ on the product space by
+coordinate projection and smooth approximation on bounded domains.
+The integrand defining $J_0$ is bounded, compactly supported and
+$H^1$. Differentiation under the integral is valid in the weak sense
+by testing against smooth functions and applying Fubini. In particular
+$J_0$ is supported in $Q$, with absolute value bounded by one. By the
+product rule $g_0\in H^1$.
 
-At $\lambda_0=(1-\theta)x+\theta y$, take a $\delta$-near-minimizer ($0<\delta\le1$) with its direction $g$ above. For either endpoint $\lambda_0+s$, use $t=-bs$ where
-\[
- b=\min\left(\frac1{2\max(1,\operatorname{diam} J)},\,\frac{I_0}{2\kappa}\right)>0.
-\]
-Then
-\[
- F(\lambda_0+s)\le F(\lambda_0)+\delta
- +s[V-b(D_0+\lambda_0 I)]-\tfrac12 bI_0s^2 .
-\]
-The weighted average of the two endpoint estimates cancels the linear term. The weighted average of $s^2$ is $\theta(1-\theta)(y-x)^2$. Let $\delta\to0$ to obtain the conclusion with $\mu=bI_0$.
-\end{proof}
-Any supergradients $W_x,W_y$ satisfy $W_x-W_y\ge\mu(y-x)$ for interior $x<y$ of the interval (use a slightly larger compact interval when needed at endpoints). Uniform scaling $n_\gamma(r)=\gamma^3 n(\gamma r)$ gives $F_\lambda[n_\gamma]=\gamma^2 F_{\lambda/\gamma}[n]$. Taking the right derivative at zero, the theorem on $[0,1]$ gives $F_1[n_\gamma]-F_0[n_\gamma]-\gamma F'_+(0)[n]\le-\mu/2$ for $\gamma\ge1$.
+In $u\nabla g_0=-u(\nabla h_{11})J_0+u(1-h_{11})\nabla J_0$, the
+first term has $L^2$ norm bounded by $\norm{\nabla u}_2/2$ by
+\eqref{eq:h}. In the second term the derivative landing on $S$
+contributes at most $L\norm u_2=L$. For the derivative landing on
+$h_{12}$, Jensen's inequality and exchange of $Y$ variables give,
+using $z_i=(X_i,Y_i)$,
+\begin{equation}
+ \int_Q\left(\frac1C\int_Q|\nabla_X h(X_1,Y_2)|\dd z_2\right)^2\dd z_1
+ \le\int_Q|\nabla_X h|^2.
+ \label{eq:grad}
+\end{equation}
+The corresponding estimate for $h_{21}$ uses $\nabla_Y$. Multiplying by
+$u(1-h_{11})$ bounds each of these terms by $\norm{\nabla u}_2$, from
+\eqref{eq:h}. The factor $h_{22}$ is independent of $z_1$.
+Adding the terms gives $\norm{u\nabla g_0}_2\le L+3\sqrt{2K}$.
+The bound is preserved under permutation averaging by the symmetry
+of $u$ and the triangle inequality. This proves \eqref{eq:uniform}.
 
-On the whole positive half-axis a fixed positive modulus would force the nonnegative Coulomb slope below zero. A modulus uniform in densities is also impossible: as $\gamma\downarrow0$, any fixed feasible trial state gives $0\le F_\lambda[n_\gamma]\le\gamma^2T+\gamma V$ on $[0,1]$. The one-electron case is affine, as is a search restricted to exactly $N$ one-particle spin orbitals. Fixing a rank-$N$ one-particle occupied projector likewise uniquely fixes the Slater determinant and yields an affine curve.
+To justify the product rule in \eqref{eq:kinetic}, first truncate the
+Hilbert-valued amplitude $\Psi$ radially in its internal norm, so the
+bounded amplitude and bounded $H^1_{\rm loc}$ multiplier admit the
+ordinary Sobolev product rule. Remove the truncation in $H^1$ using
+the norm-chain-rule estimate and $u|\nabla g|\in L^2$ to dominate
+the differentiated-factor term. Expanding the resulting squared
+gradient gives \eqref{eq:kinetic}; the mixed integral is finite by
+Cauchy--Schwarz with $\nabla P=2\operatorname{Re}\langle\Psi,\nabla\Psi\rangle$.
+For the ensemble this computation is the sum of the component
+quadratic forms and defines the finite kinetic form trace of the
+new density matrix. The search needs unrestricted weights because
+the multiplication can change their spectrum.
+
+\section{Gaussian evaluation and the tangent at zero}
+\label{app:gauss}
+
+Add the oscillator potential $\tfrac12(|x|^2+|y|^2)$, whose expectation
+is fixed by $n=2p$ and equals $3/2$. The oscillator has energy $3$
+in its unique singlet ground state $\psi_0$, which has the required
+density. Consequently $F(0)=3/2$. As $\lambda\downarrow0$, comparing
+$o(\lambda)$-near-minimizers with $\psi_0$ and using $V\ge0$ gives
+$T\to3/2$. The oscillator gap forces the ground-state projection
+weight to tend to one. Its orthogonal remainder has vanishing norm
+and bounded kinetic energy because the oscillator form decomposes
+into the two projected parts. Hardy and Cauchy--Schwarz force the
+remainder's Coulomb expectation and cross term to vanish. For
+ensembles these estimates apply to the vector of components
+$\sqrt{p_\alpha}\psi_\alpha$. Thus $V\to V_0$, and comparison with
+the product state's affine upper bound gives $F'_+(0)=V_0$.
+
+For Gaussian densities $p_a(r)=(a/\pi)^{3/2}\exp(-a|r|^2)$, convolution
+gives $\iint p_a(x)p_b(y)|x-y|^{-1}\dd x\dd y=J(a,b)$ with
+$J(a,b)=2\sqrt{ab/(a+b)}/\sqrt\pi$. Hence $V_0=J(1,1)$ and the
+product variation \eqref{eq:gauss} has
+\begin{equation}
+ I=c^2[J(2,2)-2J(2,1)+J(1,1)],\qquad
+ G=2(3^{-3/2}-c^2)6\,3^{-5/2}.
+\end{equation}
+The first expression uses $p(r)e^{-|r|^2}=c p_2(r)$; the second uses
+$\mathbb E_p f^2=3^{-3/2}-c^2$ and
+$\mathbb E_p|\nabla f|^2=6\,3^{-5/2}$. With $D_0=0$, the exact kinetic
+increment is $t^2/8$ times the integral of
+$p(x)p(y)|\nabla g|^2/(1+tg)$. The substitution $z=|r|^2$ in each
+radial integral gives normalized weight $z^{1/2}e^{-z}/\Gamma(3/2)$.
+The figure script evaluates the two radial integrals by generalized
+Gauss--Laguerre quadrature of order 64, cross-checked against order 96
+at 151 trial parameters. The analytic bound uses only the displayed
+exact Gaussian integrals and $1+tg\ge1/2$.
+
+\begingroup
+\raggedright
 \bibliographystyle{plain}
 \bibliography{references}
+\endgroup
 \end{document}

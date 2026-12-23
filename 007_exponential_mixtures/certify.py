@@ -42,4 +42,11 @@ poly = Poly((x-z)*(z-y)**2,z)
 zero(poly.as_expr()-(x*y*y-(2*x*y+y*y)*z+(x+2*y)*z*z-z**3))
 expr=sum(poly.nth(k).subs({x:expo(b),y:expo(Z)})*dens(k) for k in range(4))
 zero(expand(expr - h**3*avg).as_poly(h).rem(Poly(h**4,h)).as_expr())
-print("CERTIFIED: three cusp identities, Coulomb moment, gap for Z >= 3/2 and cubic test coefficient")
+# For c <= a <= u <= 1 the deficit is at most (1-a)(1-c)^2.
+# Here x=a, y=c, z=u. Both terms on the right are nonnegative.
+zero((1-x)*(1-y)**2 - (z-x)*(z-y)**2
+     - (1-z)*((1-y)**2+(z-x)*(1+z-2*y)))
+from pathlib import Path
+from runpy import run_path
+run_path(str(Path(__file__).with_name("trial_check.py")), run_name="__main__")
+print("CERTIFIED: cusp identities, Coulomb moment, gap, five-point polynomial and degree-20 trial violation")

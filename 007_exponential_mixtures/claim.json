@@ -9,8 +9,8 @@
     "正权重纯指数，含核点的逐点收敛"
   ],
   "requires": [],
-  "check": "核处矩恒等式、能隙和五点判据首项",
-  "manual": "核处导数定理、指数可积性和 Bernstein 表示定理",
-  "output": "CERTIFIED: three cusp identities, Coulomb moment, gap for Z >= 3/2 and cubic test coefficient",
+  "check": "核处矩、能隙、五点判据及氦试探态的区间验算",
+  "manual": "核处导数定理、指数可积性和 Bernstein 表示定理。具体五点的区间证书仅适用于给定试探态。",
+  "output": "CERTIFIED: cusp identities, Coulomb moment, gap, five-point polynomial and degree-20 trial violation",
   "formalized": false
 }

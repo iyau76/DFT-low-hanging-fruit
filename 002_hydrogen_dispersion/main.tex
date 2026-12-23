@@ -1,93 +1,380 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,booktabs}
-\title{Certified dispersion bounds for the fixed sum of two hydrogen densities}
-\author{}
-\date{}
-\setlength{\emergencystretch}{2em}
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TW}{T_{\rm W}}
+\newcommand{\EH}{E_{\rm Hxc}}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9000
+\title{Two-sided London dispersion bounds at a fixed sum of overlapping hydrogen densities}
+\author{ChatGPT}\date{}
 \begin{document}
-\maketitle
-Atomic units are used throughout. Let $\rho(x)=\pi^{-1}e^{-2|x|}$ and $n_R=\rho(x)+\rho(x-Re_z)$. Use the three-dimensional Coulomb Hamiltonian, fixed particle number two, unspecified spin and the zero-temperature fermionic ensemble constrained search. With $F$ the minimum of kinetic plus repulsion energy and $T_s$ the minimum kinetic energy, set
-\[
-G(R)=R^6(R^{-1}-F[n_R]+T_s[n_R]).
-\]
-We establish $G(R)\to C_6$ and give finite-distance enclosures.
-
-\section{Lower energy bound}
-For a symmetric spin-summed position probability $p$ with marginal $m=n_R/2$, the kinetic energy satisfies
-\[
-T-T_W[n_R]\ge \tfrac12\sum_i\int m^{\otimes2}
- |\nabla_i\sqrt{p/m^{\otimes2}}|^2.
-\]
-This follows from the norm derivative inequality for mixtures and the cancellation of the marginal score cross terms. Split each density into the original 1s cloud inside a radius $L<R/2$ and a positive remainder. Introduce conditional labels by the ratios of these subdensities to $n_R$. The expected core occupancy is $q=1-(1+2L+2L^2)e^{-2L}$ for either core. Expand the product reference measure by labels, without differentiating labels. Discard kinetic and repulsion terms involving remainder labels. Inside each core use the normalized truncated radial measure and Neumann generator $H=-\frac1{2\mu}\nabla\cdot\mu\nabla$. Its gap is at least $g=3/8$ for $L\ge2$: radial constant extension to the full hydrogen measure adds no derivative energy, and for angular momentum one its added angular energy is at most $L^{-2}$ times the added norm. Higher angular momenta only increase the form.
-
-Write $J=1/R$, $v_b(x)=1/|x-X_b|$ on the other ball and $C=|x-y|^{-1}-v_b(x)-v_a(y)+J$. Each conditional pair term is centered in both variables. After subtracting the one-body terms determined by the prescribed marginal, the sector with counts $k_a$ has constant charge penalty $(k_1-1)(k_2-1)J+\sum_a k_a(k_a-1)/(4L)$. Its centered interaction $U$ consists of one-body fields with coefficients $k_b-1$ and $k_1k_2$ copies of $C$. If $U\ge-\eta g$, $\eta<1$, decomposition into constants and their orthogonal complement and completion of the square give
-\[
-H_0+U\ge-\langle U,H_0^{-1}U\rangle/(1-\eta),
-\qquad H_0=\sum_i H_i .
-\]
-The one-body and two-body components are orthogonal and remain so under the inverse. Set
-\[
-\begin{aligned}\eta_b&=\frac{2/(R-L)-1/R-1/(R+2L)}g ,\\
-\eta_0&=\frac{1/(R-L)+1/(R+L)-1/R-
- (R^2+4L^2)^{-1/2}}g.\end{aligned}
-\]
-The second estimate applies to single occupancy: bound the interelectron squared distance by the sum of squared opposite nuclear distances minus $R^2$ plus $2L^2$, then minimize over the two opposite distances in $[R-L,R+L]$. Set
-\[
-s=\frac1{4L}-\frac1{2R}
- -\frac{6}{g(1-\eta_b)R^2(R-L)^2},\quad
-B=\langle C,(H_1+H_2)^{-1}C\rangle.
-\]
-Here the one-body field variance is at most $3/[R^2(R-L)^2]$. Summing sectors, the linear charge term contributes $-2(1-q)/(4L)$ and any nonneutral sector carries at least $s$ if $s\ge0$. Also $T_s\le1$ by doubly occupying the normalized square root of the marginal and using convexity of the Fisher information and $T_s-T_W\le S_R=(1+R+R^2/3)e^{-R}$ by the density-gradient identity. Thus
-\[
-G(R)\le R^6\left[2(1-q)(J+1/(4L))+S_R+
- \max\{B/(1-\eta_0),B/(1-\eta_b)-s\}\right].
-\]
-This estimate requires $\eta_0,\eta_b<1$ and $s\ge0$.
-
-\section{Upper energy bound and coefficient}
-With local coordinates $x,y$ define $D=x^T(I-3e_ze_z^T)y$ and $A=H_\infty\otimes1+1\otimes H_\infty$. For bounded double-dipole $h$ with $\epsilon=2\|h\|_\infty/R^3<1$, use probability $\rho(x)\rho(y)(1-2h/R^3)$. Its marginals are unchanged. Symmetrize labels and take the square root with a spin singlet. Fisher information is convex, and reflection of either dipole bounds the kinetic correction by $R^{-6}\langle h,Ah\rangle/(1-\epsilon^2)$. On $|x|+|y|<R$, only the dipole term survives the angular integral against $h$. On the complement, the angular mean of the Coulomb kernel is at most $1/R$. Consequently
-\[
-G(R)\ge 2\langle h,D\rangle-\frac{\langle h,Ah\rangle}{1-\epsilon^2}
- -2\|h\|_\infty\mathbb E[(R^2+z^2/2)\mathbf1_{z\ge R}]
- -R^6 S_R,
-\]
-where $z=|x|+|y|$ is gamma distributed with shape 6 and rate 2.
-
-The double-dipole space has gap $2g=3/4$. For any operator-domain trial $h$,
-\[
-0\le C_6-[2\langle h,D\rangle-\langle h,Ah\rangle]
-\le \tfrac43\|D-Ah\|^2,
-\quad C_6=\langle D,A^{-1}D\rangle .
-\]
-The same holds in the truncated balls. The higher multipoles of total degree $k$ decompose into orthogonal angular sectors $(i,k-i)$, $1\le i<k$. Their contribution to $R^6 B$ is bounded by
-\[
-\tfrac43\sum_{k\ge3}R^{4-2k}\sum_{i=1}^{k-1}
- \frac{\binom{2k}{2i}m_im_{k-i}}{(2i+1)(2k-2i+1)},
- \qquad m_i=\mathbb E_\mu[r^{2i}].
-\]
-The script sums through degree 9 and uses the uncentered degree 10 bound with geometric ratio $(2L/R)^2$. With $L=5\log R$, all charge-tail, overlap, Schur and higher multipole corrections vanish after the stated scaling. The truncated dipole response converges by approximating $A^{-1}D$ in graph norm with compactly supported double-dipole functions; the remaining forcing outside their support has exponentially small norm. The full-space trial bound gives the reverse limit by form-domain approximation, proving the assertion.
-
-\section{Numerical certificate}
-The angular norm of the dipole shape is $2/3$. Full-space radial moments are $(j+2)!/2^{j+1}$ and the radial generator acts on powers by
-\[
-H r^j=jr^{j-1}+[1-j(j+1)/2]r^{j-2}.
-\]
-The rational tensor Galerkin system of order 12 and its strong residual yield
-\[
-6.4990267054005\le C_6\le6.4990267056312.
-\]
-The finite-distance computation uses order 6 Neumann polynomials $r^j-jr^7/(7L^{7-j})$ for the lower-energy estimate, and an order 5 full-space polynomial radially flattened at radius 12 for the upper-energy estimate. Bernstein coefficients bound its amplitude. Interval arithmetic at 360 bits encloses the following outward-rounded bounds:
 \begin{center}
+{\LARGE\bfseries Two-sided London dispersion bounds at a fixed sum of overlapping hydrogen densities\par}
+\medskip{\large ChatGPT\par}
+\end{center}
+\begin{abstract}
+Fix the total density of two electrons to the sum of two isolated hydrogen $1s$ densities, retaining their overlapping exponential tails. A correlation between the positions of the electrons can lower their Coulomb repulsion while leaving this total density unchanged. We obtain two-sided bounds on the full fermionic constrained search by using a hydrogenic spectral gap to control conditional correlations and resolving the probability into sectors of different core occupancies. A complementary trial state keeps both original atomic marginals intact. The bounds converge to the London coefficient after multiplication by the sixth power of the separation, and give explicit enclosures at $24$, $32$ and $64$ bohr. Exact rational residual estimates also enclose the hydrogen dipole coefficient within an interval of width $2.31\times10^{-10}$ in atomic units.
+\end{abstract}
+
+\section{A vanishing mean dipole can still lower the energy}
+
+Consider two hydrogen atoms with nuclei $R$ apart and charge probability $\rho(x)=\exp(-2|x|)/\pi$ on each site in atomic units. For independently fluctuating electrons their mutual repulsion is exponentially close to $1/R$. The instantaneous dipoles can be correlated to lower this repulsion even though the mean atomic dipoles are zero.
+
+There is a tempting way to estimate the possible gain. Draw an electron position $x$ from the first atomic cloud, and let the local position on the second be $y=(-x_1,-x_2,x_3)$, taking the third axis along the internuclear vector. Both marginals remain exactly $\rho$ by spherical symmetry. The distance between the electrons increases to $\sqrt{R^2+4|x_\perp|^2}$ (Fig.~\ref{fig:mechanism}a). Since $\E_\rho |x_\perp|^2=2$, the static Coulomb expectation is
+\begin{equation}
+\E_\rho(R^2+4|x_\perp|^2)^{-1/2}=\frac1R-\frac4{R^3}+O(R^{-5}).
+\label{eq:static}
+\end{equation}
+The remainder follows by Taylor expansion with bounded second derivative of $(1+a)^{-1/2}$ for $a\ge0$ and a finite fourth moment. Even a static optimization over exactly representable pair probabilities can therefore gain energy of order $R^{-3}$. This coupling is supported on a three-dimensional graph in six dimensions. A wavefunction realizing it would have singular position probability and infinite kinetic cost. The physical London interaction has a much smaller gain, of order $R^{-6}$, because the leading Coulomb gain is linear in the correlation amplitude and proportional to $R^{-3}$ while the kinetic cost is quadratic in the amplitude.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/dipole_mechanism.pdf}
+\caption{\small\textbf{The competing terms behind the dispersion law.}
+\textbf{a} Perfectly correlated transverse displacements preserve both spherical marginals, but give the static $R^{-3}$ lowering of \eqref{eq:static}. The sketch sets the common local longitudinal coordinate to zero. \textbf{b} Along the optimal linear-response direction, the leading kinetic and Coulomb contributions in units of $C_6/R^6$ are $t^2$ and $-2t$, respectively. Their sum has its minimum at $t=1$ (Sec.~\ref{sec:response}), where the actual probability perturbation is of order $R^{-3}$.}
+\label{fig:mechanism}
+\end{figure}
+
+In 2019 Kooi and Gori-Giorgi~\cite{kooi2019} exploited this energy balance through wavefunctions preserving each separated fragment's probability density. Their Table~I gives $C_6$, $C_8$ and $C_{10}$ for hydrogen with high numerical accuracy. In 2020 they discussed the accuracy of such energies in the presence of a physical molecular density distortion~\cite[Secs.~III, VI.B]{kooi2020}. Anapolitanos and Sigal had proved the asymptotic London law for unconstrained Coulomb ground states, including hydrogen, in 2017~\cite[Thm.~1.2]{as}.
+
+In a density functional the constraint applies to the total one-body density. Two overlapping atomic tails do not come with observable electron labels. Even when the integral of the density over each atomic region is nearly one, the probability of finding both electrons in one region can be nonzero. An upper bound on the constrained-search energy can be obtained from a fixed-fragment trial wavefunction, but a lower bound must hold in the presence of occupancy fluctuations. A spectral gap for one electron on each atom alone cannot limit those fluctuations. We address this by means of probability labels, retaining the charge cost of every permitted occupancy sector.
+
+\section{Statement at fixed total density}
+
+Let $X_A=0$, $X_B=Re_z$ and $n_R(X)=\rho(X-X_A)+\rho(X-X_B)$. The prescribed density is the exact sum for every $R>0$, including overlap. We use the three-dimensional nonrelativistic Coulomb model, fixed electron number two, unspecified spin and zero-temperature ensemble constrained search. The universal functional $F$ is the infimum of $T+V_{ee}$ over all fermionic ensembles with spin-summed density $n_R$, and $T_s$ is the infimum of $T$ over the same class. In this case $T_s=T_{\rm W}[n_R]$, where $T_{\rm W}[n]=\frac12\int |\nabla\sqrt n|^2$. The lower bound follows from the density-gradient inequality and equality is attained by doubly occupying the orbital $\sqrt{n_R/2}$ with opposite spins.
+
+\begin{theorem}\label{thm:main}
+Define $\EH[n]=F[n]-T_s[n]$, including the Hartree energy, and let
+\begin{equation}
+G(R)=R^6\bigl[R^{-1}-\EH[n_R]\bigr].
+\label{eq:G}
+\end{equation}
+Then $G(R)$ tends to the hydrogen London coefficient $C_6$ as $R\to\infty$. The coefficient satisfies
+\begin{equation}
+6.4990267054005\le C_6\le 6.4990267056312.
+\label{eq:c6cert}
+\end{equation}
+The finite-distance bounds for $G(R)$ in Table~\ref{tab:finite} are in atomic units.
+\end{theorem}
+
+\begin{table}[!ht]
+\centering
+\caption{Certified enclosures at three separations. The electron density at each separation is the original untruncated $n_R$.}
+\label{tab:finite}
 \begin{tabular}{rrr}\toprule
-$R$ & Lower $G$ & Upper $G$\\\midrule
+$R/a_0$ & Lower $G(R)$ & Upper $G(R)$\\\midrule
 24 & 4.65681 &9.61123\\
 32 &6.44635 &7.23956\\
 64 &6.49828 &6.65351\\\bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 
-Fixed-fragment dispersion trial functions and the hydrogen coefficient were previously established in \cite{kooi2019,kooi2020}. The physical molecular London asymptotic \cite{as} also provides an asymptotic lower energy bound at fixed density by the variational principle. The specific certificate here concerns finite separations and the full constrained search at the prescribed total density.
+The baseline $1/R$ isolates the dispersion coefficient. The independently fluctuating electron clouds have a mutual Coulomb energy differing from it by exponentially small terms. We will bound $F-T_s$ directly.
+
+\section{A kinetic estimate for every allowed occupancy}\label{sec:sectors}
+
+Write $m=n_R/2$, a probability density, and $M=m\otimes m$. An arbitrary admissible ensemble has a normalized symmetric spin-summed position probability $p(X,Y)$ with marginal $m$ on both coordinates. Define $f=\sqrt{p/M}$. The reference amplitude $\sqrt M$ has the correct one-body density. Factoring it out yields
+\begin{equation}
+T-\TW[n_R]\geq\frac12\int M\bigl(|\nabla_X f|^2+|\nabla_Y f|^2\bigr)\dd X\dd Y.
+\label{eq:fisher}
+\end{equation}
+The cross terms cancel because integration over the other electron fixes the marginal (Appendix~\ref{app:fisher}). The right side measures the extra variation in the conditional amplitude required to correlate the coordinates.
+
+\subsection{Two cores and a remainder}
+The hydrogen density near either nucleus admits a uniformly gapped kinetic form when restricted to a ball. Choose $2\le L<R/2$ and the two subdensities $q\mu_a(X)=\rho(X-X_a)\mathbf 1_{|X-X_a|<L}$ ($a=A,B$), where
+\begin{equation}
+q=1-(1+2L+2L^2)e^{-2L}.
+\label{eq:q}
+\end{equation}
+The remainder $n_R-q\mu_A-q\mu_B$ is everywhere nonnegative. Give each electron a label independently conditional on its position. The probabilities of labels $A,B$ are $q\mu_A/n_R$ and $q\mu_B/n_R$, and label $0$ has the remaining probability. The expected label counts are $\E k_A=\E k_B=q$. The full probability permits both electrons in the same core.
+
+The expansion of $M$ into the label measures leaves $f$ and its derivatives unchanged. In each labelled sector drop the nonnegative kinetic terms for label $0$ and the nonnegative electron repulsion involving it. After fixing the remainder coordinates, the nonzero core coordinates carry a product measure $\mu_a\dd X$ and a normalized conditional amplitude. Its energy is bounded by a quadratic form with single-core generator
+\begin{equation}
+H_a=-\frac{1}{2\mu_a}\nabla\cdot(\mu_a\nabla),\qquad
+H_a\big|_{1^\perp}\ge g=\frac38.
+\label{eq:gap}
+\end{equation}
+The form is $\frac12\int|\nabla u|^2\mu_a$ with domain $H^1$ on the ball and a natural Neumann boundary condition on the associated operator. Equation~\eqref{eq:gap} holds by extending the radial functions to the full hydrogen measure, where multiplication by the $1s$ amplitude maps the generator to the hydrogen Hamiltonian shifted by $1/2$. Appendix~\ref{app:gap} proves the comparison for all angular momenta, and Appendix~\ref{app:fisher} justifies the conditional form domains.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/charge_sectors.pdf}
+\caption{\small\textbf{Core separation and the cost of occupancy fluctuations.}
+\textbf{a} The total density of two hydrogen atoms at $R=24\,a_0$, on the internuclear line. Each ball has radius $L=0.49R$. The remainder label includes both exponential tails throughout space. \textbf{b} The sector-dependent penalty after removal of the linear term fixed by the marginal. Pale bars give the terms quadratic in $\Delta$ in \eqref{eq:charge}. Blue bars also subtract the one-body-field allowance in \eqref{eq:s}. The logarithmic region of the ordinate resolves the much smaller ionic-sector penalty for $(2,0)$ and $(0,2)$. These are evaluations of analytic lower bounds, with $R,L$ as in panel a. The separate dipole response is accounted for in \eqref{eq:upper}.}
+\label{fig:sectors}
+\end{figure}
+
+\subsection{Removing the fields fixed by the marginal}
+Inside the two balls let $V(X,Y)=|X-Y|^{-1}$, $v_b(X)=\int V(X,Y)\mu_b(Y)\dd Y$, and $J=\int v_B\mu_A=1/R$. Newton's shell theorem gives $v_b(X)=1/|X-X_b|$ on the other ball. Set
+\begin{equation}
+C(X,Y)=V(X,Y)-v_B(X)-v_A(Y)+J.
+\label{eq:C}
+\end{equation}
+The function $C$ averages to zero over either core coordinate separately. In any sector let $\Delta_a=k_a-1$. Subtract from the intercore repulsion the sum of the one-body terms $v_b(X_i)$ over all core electrons and add back $J$. The subtracted quantity has mean $(2q-1)J$ over all sectors, since each core's one-body probability is known exactly. Expanding \eqref{eq:C} within the sector then leaves the constant $\Delta_A\Delta_B J$ and the centered interaction
+\begin{align}
+U={}&\Delta_B\sum_{i\in A}(v_B(X_i)-J)
++\Delta_A\sum_{j\in B}(v_A(X_j)-J)\notag\\
+&+\sum_{i\in A,\,j\in B}C(X_i,X_j).
+\label{eq:U}
+\end{align}
+There is also at least $k_a(k_a-1)/(4L)$ of intracore repulsion because the core diameter is $2L$. Added to the constant in \eqref{eq:U}, this gives
+\begin{equation}
+\frac{\Delta_A+\Delta_B}{4L}
++\left(\frac1{4L}-\frac1{2R}\right)\sum_a\Delta_a^2
++\frac{(\Delta_A+\Delta_B)^2}{2R}.
+\label{eq:charge}
+\end{equation}
+In particular the ionic sectors $k=(2,0),(0,2)$ incur a positive Coulomb penalty of $1/(2L)-1/R$. For the tail sectors $k_A+k_B<2$, the first term can be negative, but its expectation is fixed by \eqref{eq:q}.
+
+\subsection{The spectral cost of correlation}
+Let $H_0=\sum_iH_{a_i}$ on the core coordinates of a fixed nonempty sector. Normalize its conditional amplitude to $u=c+u_\perp$, with $u_\perp$ orthogonal to constants. Since $\av{1,U1}=0$ and $H_0$ has gap at least $g$, the pointwise inequality $U\ge-\eta g$ with $\eta<1$ implies
+\begin{equation}
+\av{u,(H_0+U)u}\ge-\frac{\av{U,H_0^{-1}U}}{1-\eta}.
+\label{eq:schur}
+\end{equation}
+To see this, the term quadratic in $u_\perp$ is at least $(1-\eta)\av{u_\perp,H_0u_\perp}$. Apply Cauchy's inequality in the form norm to the cross term with $cU$ and complete the square, using $|c|^2\le1$. The inverse acts only on zero-mean functions. The centered one-body fields and $C$ lie in mutually orthogonal tensor subspaces preserved by $H_0$, so their inverse-operator quadratic forms add.
+
+For $k=(1,1)$ only $C$ remains. Denote
+\begin{equation}
+B_L(R)=\av{C,(H_A+H_B)^{-1}C}_{\mu_A\otimes\mu_B}.
+\label{eq:B}
+\end{equation}
+For every sector the bound $U\ge-\eta_b g$ holds with
+\begin{equation}
+\eta_b=\frac1g\left[\frac2{R-L}-\frac1R-\frac1{R+2L}\right].
+\label{eq:etab}
+\end{equation}
+In the neutral sector a sharper estimate is $C\ge-\eta_0 g$ where
+\begin{equation}
+\eta_0=\min\left\{\eta_b,\frac1g\left[\frac1{R-L}+\frac1{R+L}
+-\frac1R-\frac1{\sqrt{R^2+4L^2}}\right]\right\}.
+\label{eq:eta0}
+\end{equation}
+The improvement uses the fact that the opposite nuclear distances and the interelectron distance cannot independently reach their most unfavorable values (Appendix~\ref{app:sectors}). A one-body field has variance at most $3/[R^2(R-L)^2]$. Subtracting its possible inverse-gap response from the quadratic charge penalty in \eqref{eq:charge} leaves coefficient
+\begin{equation}
+s=\frac1{4L}-\frac1{2R}-\frac6{g(1-\eta_b)R^2(R-L)^2}.
+\label{eq:s}
+\end{equation}
+For the choices used below $\eta_b<1$ and $s\ge0$. Every nonneutral sector therefore retains at least $s$ from its quadratic penalty, since the counts are integers and $\sum_a\Delta_a^2\ge1$ there. Figure~\ref{fig:sectors}b displays this remaining charge cost.
+
+The mean one-body part is $(2q-1)J$ and the mean linear charge term is $-2(1-q)/(4L)$. Each sector has at most one copy of $C$. Bound the loss by the larger of the neutral loss and the nonneutral loss net of its charge penalty. Because \eqref{eq:fisher} holds for every admissible state, we obtain a lower bound on $F-T_s$ or equivalently an upper bound on $G$,
+\begin{align}
+G(R)\le R^6\Bigg[&2(1-q)\left(\frac1R+\frac1{4L}\right)+S_R\notag\\
+&+\max\left\{\frac{B_L(R)}{1-\eta_0},\frac{B_L(R)}{1-\eta_b}-s\right\}\Bigg],
+\label{eq:upper}
+\end{align}
+where $S_R=(1+R+R^2/3)e^{-R}$ is the overlap of the two $1s$ orbitals. Here the term $S_R$ could be omitted, since $T_s=\TW$ exactly for two electrons of unspecified spin. We retain the allowance to reproduce the finite-distance certificate. The sector argument controls all occupancies, including both electrons in one core.
+
+\section{A density-preserving trial state}\label{sec:trial}
+
+For the upper bound on $F$, put one labelled electron in each entire hydrogen cloud, with local coordinates $x,y$ at the nuclei. The first mixed term of $V_R(x,y)=|Re_z+y-x|^{-1}$ is $D(x,y)/R^3$ with
+\begin{equation}
+D=x^\top(I-3e_ze_z^\top)y.
+\label{eq:D}
+\end{equation}
+Each angular variable has degree one. To lower this part of the repulsion, take a bounded function $h(x,y)$ in the double angular momentum one subspace with finite weighted gradient energy and choose the labelled probability
+\begin{equation}
+p_{AB}(x,y)=\rho(x)\rho(y)\left(1-\frac{2h(x,y)}{R^3}\right),
+\qquad \epsilon=\frac{2\norm{h}_\infty}{R^3}<1.
+\label{eq:trial}
+\end{equation}
+The bracket is positive. Integrating out either electron leaves its original $1s$ marginal. Average the labelled probability in laboratory coordinates with its electron-exchanged version, and take the square root of the symmetric result with a spin singlet. This produces an antisymmetric state with exact density $n_R$, including the place where both tails overlap.
+
+Let $H_\infty$ be the generator \eqref{eq:gap} for the full-space measure $\rho$ and let $A_\infty=H_\infty\otimes1+1\otimes H_\infty$. The trial state's kinetic energy is bounded above by the sum of the isolated-atom kinetic energies (one hartree) plus
+\begin{equation}
+\frac{R^{-6}\av{h,A_\infty h}}{1-\epsilon^2}.
+\label{eq:trialT}
+\end{equation}
+Here $\av{h,A_\infty h}$ also denotes the quadratic form for a form-domain $h$. Averaging the reciprocal $[1-2h/R^3]^{-1}$ with its value under reversal of either local direction gives the denominator in \eqref{eq:trialT}. Appendix~\ref{app:trial} derives this factor and controls the kinetic energy under exchange symmetrization.
+
+The independent pair repulsion is at most $1/R$ by Newton's theorem. In $|x|+|y|<R$, only the double-dipole component of $V_R$ contributes to the angular integral against $h$. Write $z=|x|+|y|$, which has gamma density $(2^6/5!)z^5e^{-2z}$ under $\rho\otimes\rho$. In the complement, the angular-average Coulomb kernel at fixed radii is at most $1/R$ and $|D|\le z^2/2$. These facts quantify the error from the overlapping tails. The reference kinetic difference satisfies $1-T_s[n_R]\le S_R$ by the density-gradient identity in Appendix~\ref{app:trial}. Thus
+\begin{align}
+G(R)\ge &\ 2\av{h,D}-\frac{\av{h,A_\infty h}}{1-\epsilon^2}-R^6S_R\notag\\
+&-2\norm{h}_\infty\E\left[(R^2+z^2/2)\mathbf1_{z\ge R}\right].
+\label{eq:lower}
+\end{align}
+For fixed $h$, the exponential errors vanish as $R$ increases while $\epsilon$ tends to zero. Maximizing $2\av{h,D}-\av{h,A_\infty h}$ determines the asymptotic optimum.
+
+\section{The response coefficient and numerical certificates}\label{sec:response}
+
+On the double-dipole subspace the spectrum of $A_\infty$ is bounded below by $2g=3/4$. Completing the square in the previous section gives
+\begin{equation}
+C_6=\sup_h\bigl(2\av{h,D}-\av{h,A_\infty h}\bigr)=\av{D,A_\infty^{-1}D}.
+\label{eq:c6}
+\end{equation}
+Under the $1s$ amplitude transform this is the usual second-order excitation resolvent of two noninteracting hydrogen atoms, with the dipole-dipole operator as forcing. Along $h=tA_\infty^{-1}D$ the response amplitude costs $t^2C_6$ in the scaled kinetic form and gains $2tC_6$ in the scaled Coulomb term (Fig.~\ref{fig:mechanism}b). Compactly supported double-dipole trial functions can approximate the maximizing response in form norm, so the boundedness condition of \eqref{eq:trial} permits approaching the supremum as $R$ tends to infinity (Appendix~\ref{app:limit}). Thus $\liminf G(R)\ge C_6$.
+
+In \eqref{eq:upper} choose $L=5\log R$ for sufficiently large $R$. Then $L/R\to0$, $\eta_b\to0$, $s>0$, and $R^6[(1-q)(1/R+1/(4L))+S_R]\to0$. The remaining term is governed by $R^6B_L(R)$. Expanding the intercore Coulomb kernel removes all pure single-core multipoles when forming $C$. The degree-two part is $D/R^3$, and the higher mixed multipoles lie in orthogonal pairs of angular momentum subspaces. Their combined contribution to $R^6B_L(R)$ is bounded above by
+\begin{equation}
+\frac1{2g}\sum_{k\ge3}R^{4-2k}\sum_{i=1}^{k-1}
+\frac{\binom{2k}{2i}m_i m_{k-i}}{(2i+1)(2k-2i+1)},
+\qquad m_i=\E_{\mu_a}|x|^{2i}.
+\label{eq:higher}
+\end{equation}
+The sum vanishes in the chosen limit (Appendix~\ref{app:multipole}). Meanwhile the dipole response $\av{D,(H_A+H_B)^{-1}D}$ on the expanding balls tends to \eqref{eq:c6} by a residual estimate and compact graph-norm approximation. This establishes $\limsup G(R)\le C_6$ and hence the asserted limit independently of numerical computations.
+
+The same residual estimate furnishes the coefficient enclosure. For an operator-domain trial $h$ in the double-dipole subspace and either the full or truncated two-core generator $A$, set
+\begin{align}
+Q(h)&=2\av{h,D}-\av{h,Ah},\notag\\
+0&\le\av{D,A^{-1}D}-Q(h)\le\frac1{2g}\norm{D-Ah}^2.
+\label{eq:resid}
+\end{align}
+The difference is $\av{D-Ah,A^{-1}(D-Ah)}$, which lies between zero and the squared residual divided by the gap. The full-space computation solves a symmetric tensor polynomial system exactly over the rationals. On a ball we use a radial basis modified to satisfy the Neumann condition and interval arithmetic. The higher multipole series is summed through degree nine with a geometric bound on the rest. The finite-distance trial state in \eqref{eq:lower} uses a full-space polynomial with clipped radial arguments, keeping the double-dipole angular dependence. The algorithms and error budgets are given in Appendix~\ref{app:numerics}.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/certificates.pdf}
+\caption{\small\textbf{Finite-distance bounds and a separate spectral certificate.}
+\textbf{a} The blue intervals are the outward-rounded values in Table~\ref{tab:finite}; the dashed line marks the limiting coefficient. The plot contains three discrete certificates, each enclosing the full gain at the prescribed $n_R$. \textbf{b} Exact rational residual enclosure widths for the full-space coefficient at polynomial orders $1,2,4,6,8,12$. At order 12 the width before outward decimal rounding is $2.3065\times10^{-10}$. The points derive from finite-dimensional systems and a continuous spectral gap, with connecting lines to guide the eye. The continuum limit follows from the preceding analytic argument.}
+\label{fig:bounds}
+\end{figure}
+
+At $64\,a_0$ the gain is already in $[6.49828,6.65351]$. The finite enclosure must accommodate higher multipoles, overlap and core charge fluctuations in addition to the resolvent error.
+
+\section{Implications for density functional calculations}
+
+Evaluate an approximate functional at exactly $n_R$ for $R=24,32,64$ and use \eqref{eq:G} to compare with Table~\ref{tab:finite}. If its output is $E_{\rm xc}$, add the Hartree term $\frac12\iint n_R(X)n_R(Y)/|X-Y|\dd X\dd Y$. At 64 bohr a unit error in $G$ is only $1.46\times10^{-11}$ hartree, setting the scale for the required absolute numerical accuracy.
+
+An independent argument for the upper asymptotic bound on $G$ follows from molecular energies. Let $E_{\rm BO}(R)$ include the nuclear repulsion $1/R$ and $v_R(X)=-1/|X|-1/|X-Re_z|$. By the variational principle, $E_{\rm BO}(R)\le F[n_R]+\int v_R n_R+1/R$. The density integral is $-2-2/R+O(e^{-2R}(1+1/R))$ by Newton's theorem and $T_s[n_R]\le1$. The London expansion in Ref.~\cite[Thm.~1.2, Eq.~(5.25)]{as}, $E_{\rm BO}(R)=-1-C_6/R^6+O(R^{-7})$, therefore implies $\limsup G\le C_6$. Our direct argument instead provides explicit finite-distance enclosures and displays the kinetic and charge costs that prevent the static gain \eqref{eq:static}.
+
+Kooi and Gori-Giorgi~\cite[Sec.~III.A]{kooi2020} discuss how an accurate dispersion energy can coexist with incorrect electrostatic forces when the density distortion is suppressed. Differentiating the fixed-density energy with respect to $R$ also differentiates the prescribed density. Quantifying its relation to the molecular Hellmann--Feynman force calls for estimates on density relaxation, or variations of $F$ transverse to the family $n_R$.
+
+A further problem is to enclose the higher-order coefficients of the fixed-total-density search, corresponding to the $R^{-8}$ and $R^{-10}$ terms in Ref.~\cite{kooi2019}. For $R^{-8}$, the degree-three response and the rate at which the truncated dipole response approaches its limit need to be resolved, with a matching trial. Equation~\eqref{eq:eta0} gives $\eta_0\sim4L^2/(gR^3)$ for logarithmic $L$. The resulting allowance exceeds the $R^{-4}$ correction to $G$ from an $R^{-10}$ term. Resolving that order calls for a sharper excited-subspace interaction estimate.
+
+\appendix
+\section{Marginal kinetic energy and labelled decomposition}\label{app:fisher}
+
+Use an ensemble spectral decomposition to form the vector $\Phi$ with components $\sqrt{w_j}\Psi_j$ for all spins and ensemble labels, where $w_j$ are probabilities. Its pointwise norm is $\sqrt p$. The weak derivative inequality for a vector norm implies $\sum_i\int |\nabla_i\sqrt p|^2\le2T$. Set $s_i=\nabla_i\log p$ and $b_i=\nabla_i\log M=\nabla_i\log m(X_i)$. Weighted score terms on the zero set of $p$ are defined from its square-root gradient. Integrating over the other coordinate gives the marginal $m$, and
+\begin{align*}
+\int p s_i\cdot b_i&=\int\nabla m\cdot\nabla\log m=\int p|b_i|^2,\\
+\frac18\sum_i\int p|b_i|^2&=\frac14\int |\nabla m|^2/m=\TW[n_R].
+\end{align*}
+The first identity follows using bounded cutoffs of $b_i$, then Cauchy--Schwarz and finite Fisher information. Since $\sqrt M\nabla_i f=\sqrt p(s_i-b_i)/2$, expanding the square yields \eqref{eq:fisher}.
+
+Set $n_a=q\mu_a$ for $a=A,B$, $n_0=n_R-n_A-n_B$, and $m_a=n_a/2$. Then $M=\sum_{a,b}m_a\otimes m_b$. The integrals of $M|\nabla f|^2$ and $pV$ become sums of integrals of $m_a(X)m_b(Y)|\nabla f|^2$ and $m_a(X)m_b(Y)|f|^2V$. These are the probabilities and energy integrals generated by the labels because $m_a/m=n_a/n_R$. Each core count has expectation $2\int m_a=q$. No derivatives act on the indicators. For the two hydrogen clouds the reference $M$ is positive and locally Lipschitz, so the quotient has weak derivatives on bounded regions. On each core the weight is bounded above and below by positive constants. By Fubini and the finite gradient integral, almost every section belongs to the corresponding (possibly product) $H^1$ form domain. After fixing the positions with remainder labels, each nonzero section is normalized and the sector bound is integrated against its probability weight. A section of norm zero carries no weight. If both labels are remainder, use zero as the lower bound on the retained energy.
+
+\section{Hydrogenic gap on a Neumann ball}\label{app:gap}
+
+In full space the ground-state transform $u\mapsto\sqrt\rho\,u$ maps $H_\infty$ to $-\frac12\Delta-1/r+1/2$. The lowest eigenvalue is zero with constant transformed eigenfunction. Its next spectral level is $3/8$ (hydrogen principal quantum number two) and the continuum starts at $1/2$. Thus the full-space form bounds $g$ times the full-space variance.
+
+Use the unnormalized radial measure $w(r)\dd r=4r^2e^{-2r}\dd r$. For angular momentum zero extend the radial coefficient on $0<r<L$ to the outside as its constant trace at $L$. No radial energy is added. The full-space variance is the minimum integrated square distance to a constant, which is at least the unnormalized core variance. The full-space gap hence implies the same bound for the normalized ball measure $w\dd r/q$. For angular momentum one the mean on every sphere is zero. Apply the same extension of the radial coefficient times its angular harmonic. The extra angular energy outside the ball is bounded by $1/L^2$ times the extra norm, and $1/L^2\le1/4<g$. Subtracting this energy from the full-space gap inequality leaves at least $g$ times the core norm. Higher angular momenta have the same radial form with increased centrifugal factor $\ell(\ell+1)/(2r^2)$. The arguments extend from smooth functions to the natural Neumann form by density. Products inherit the same gap orthogonal to constants, and at least $2g$ when both angular momenta are nonzero.
+
+\section{Uniform sector estimates}\label{app:sectors}
+
+Set $u=1/(R-L)$ and $J=1/R$. If $k_A=k_B=1$, then $U=C\ge1/(R+2L)-2u+J$ since $V\ge1/(R+2L)$ and $v_b\le u$. If there is no intercore pair, the field term in \eqref{eq:U} is bounded below by $-2(u-J)$. This is at least $-[2u-J-1/(R+2L)]$, giving \eqref{eq:etab} in every case.
+
+For the sharper estimate, let $r=|Re_z-x|$, $t=|Re_z+y|$ be opposite nuclear distances, with local coordinates $|x|,|y|<L$. The identity
+\begin{equation*}
+|Re_z+y-x|^2=r^2+t^2-R^2-2x\cdot y\le r^2+t^2-R^2+2L^2
+\end{equation*}
+implies $C\ge (r^2+t^2-R^2+2L^2)^{-1/2}-1/r-1/t+J$. On $[R-L,R+L]^2$ the smallest possible radicand is $(R-2L)^2>0$. The derivative with respect to $r$ has the sign of $t^2-R^2+2L^2$, independent of $r$, and vice versa. Hence a minimum occurs at a corner. For $t=R-L$ the derivative in $r$ is negative since $L<R/2$, and for $t=R+L$ positive. The two mixed corners therefore give the minimum $1/\sqrt{R^2+4L^2}-1/(R-L)-1/(R+L)+J$, proving \eqref{eq:eta0}.
+
+For a field on the opposite ball, the reverse triangle inequality gives $|v_b(X)-J|\le|X-X_a|/[R(R-L)]$. The truncated radial second moment is at most the full-space value 3. As the mean field is $J$, its variance is at most $3/[R^2(R-L)^2]$. Orthogonality of different centered one-electron functions and the gap bound their contribution to the numerator of \eqref{eq:schur} by
+\begin{equation*}
+\frac{3(k_A\Delta_B^2+k_B\Delta_A^2)}{gR^2(R-L)^2}
+\le\frac{6\sum_a\Delta_a^2}{gR^2(R-L)^2}.
+\end{equation*}
+The two-body term is orthogonal to either one-body field by its zero conditional means. In Eq.~\eqref{eq:charge}, the intracore term is $\sum_a(\Delta_a+\Delta_a^2)/(4L)$ and the other constant is $J\Delta_A\Delta_B$. Equation~\eqref{eq:s} deducts the field loss including the factor $(1-\eta_b)^{-1}$. For any nonneutral sector the remaining bound after the linear term is at least $s-B_L/(1-\eta_b)$ (we allowed one copy of $B_L\ge0$). For the neutral sector it is at least $-B_L/(1-\eta_0)$. Taking their minimum and averaging over the sector probabilities gives \eqref{eq:upper}, with $S_R\ge0$ added as an allowance.
+
+\section{The untruncated singlet trial}\label{app:trial}
+
+For labelled probability $\rho(x)\rho(y)|f_{AB}|^2$ with $|f_{AB}|^2=1-2h/R^3$, expansion of the gradient energy around the separate marginals, as in Appendix~\ref{app:fisher}, gives exactly the sum of the isolated-atom kinetic energies plus
+\begin{equation*}
+\frac1{2R^6}\sum_{i=1}^2\int\rho(x)\rho(y)\frac{|\nabla_i h|^2}{1-2h/R^3}\dd x\dd y.
+\end{equation*}
+Reversal of $x$ changes the sign of $h$ and preserves the gradient squares. The mean of the two reciprocal denominators is $[1-4h^2/R^6]^{-1}$, proving the bound in \eqref{eq:trialT} for the labelled trial. The map $p\mapsto\int |\nabla\sqrt p|^2$ is convex by the joint convexity of $|\nabla p|^2/p$ in $p,\nabla p$ with the natural zero-set interpretation. Exchange symmetrization of the position probability cannot increase the kinetic energy, while its repulsion is unchanged.
+
+For the reference kinetic difference, set $\rho_a=\rho(\cdot-X_a)$. The chain rule gives
+\begin{align*}
+1-\TW[n_R]&=\TW[\rho_A]+\TW[\rho_B]-\TW[\rho_A+\rho_B]\\
+&=\frac18\int\frac{\rho_A\rho_B}{\rho_A+\rho_B}
+|\nabla\log\rho_A-\nabla\log\rho_B|^2\dd X\\
+&\le\int\sqrt{\rho_A\rho_B}\dd X=S_R.
+\end{align*}
+The last step uses logarithmic gradient magnitudes 2 and $\rho_A\rho_B/(\rho_A+\rho_B)\le\sqrt{\rho_A\rho_B}/2$. To evaluate the overlap, use two-focus coordinates $\xi=(|X-X_A|+|X-X_B|)/R\ge1$ and $\nu=(|X-X_A|-|X-X_B|)/R\in[-1,1]$, with volume element $(R^3/8)(\xi^2-\nu^2)\dd\xi\dd\nu\dd\phi$. Then $S_R=(R^3/2)\int_1^\infty(\xi^2-1/3)e^{-R\xi}\dd\xi=(1+R+R^2/3)e^{-R}$.
+
+At fixed radii the probability of $y-x$ under independent angles is rotationally invariant. The Newton shell average of the Coulomb kernel is $1/\max(R,|y-x|)$, at most $1/R$. For $z=|x|+|y|<R$ the Coulomb series converges and its only double-dipole angular component is $D/R^3$ (Appendix~\ref{app:multipole}). At larger radii retain the mean Coulomb bound and use $|D|\le2|x||y|\le z^2/2$. It follows that
+\begin{equation*}
+|R^3\av{h,V_R}-\av{h,D}|
+\le\norm{h}_\infty\E[(R^2+z^2/2)\mathbf1_{z\ge R}].
+\end{equation*}
+The bound applies because the angular integral of the difference is zero at each pair of radii with $z<R$. The expected repulsion of \eqref{eq:trial} is $\av{1,V_R}-2\av{h,V_R}/R^3$, with $\av{1,V_R}\le1/R$. Combining the estimates yields \eqref{eq:lower}.
+
+\section{Mixed multipole remainder}\label{app:multipole}
+
+In the local coordinates the Coulomb expansion is
+\begin{equation*}
+V_R=\sum_{k=0}^\infty R^{-k-1}P_k\bigl(-e_z\cdot\widehat{y-x}\bigr)|y-x|^k,
+\end{equation*}
+where $P_k$ are Legendre polynomials. Inside the balls, $|y-x|\le2L<R$ ensures uniform convergence. The degree-$k$ polynomial in $y-x$ is harmonic. Decomposing it into bi-homogeneous components of degrees $(i,k-i)$ gives polynomials harmonic separately in $x$ and $y$: applying either Laplacian gives terms of distinct bi-degree, all of which must vanish. The terms occupy mutually orthogonal angular momentum sectors $(i,k-i)$ preserved by the radial generator. Centering \eqref{eq:C} removes $i=0,k$. The degree-two mixed term is \eqref{eq:D}.
+
+At fixed $|y-x|$ the orientation average of the $k$th polynomial's square is $|y-x|^{2k}/(2k+1)$. At fixed $r=|x|$, $t=|y|$ the cosine between $x$ and $y$ is uniform on $[-1,1]$. Therefore
+\begin{align*}
+\frac1{2k+1}\E_{\rm angles}|y-x|^{2k}
+&=\frac{(r+t)^{2k+2}-(r-t)^{2k+2}}{4rt(k+1)(2k+1)}\\
+&=\sum_{i=0}^k\frac{\binom{2k}{2i}r^{2i}t^{2(k-i)}}{(2i+1)(2k-2i+1)}.
+\end{align*}
+The endpoint terms equal the squared norms of the two pure single-core harmonics. After their removal and radial integration, the remaining squared norm is the inner sum of \eqref{eq:higher}. The mixed inverse has norm at most $1/(2g)$, which proves that estimate. The uncentered mean square at order $k+1$ is bounded by $(2L)^2$ times the preceding mean square, since $|y-x|\le2L$ and $1/(2k+3)<1/(2k+1)$. With the powers of $R$ reinstated, the ratio is bounded by $(2L/R)^2$. For the finite certificate we use the uncentered term at degree ten and sum its geometric majorant. For $L=5\log R$ one can start the majorant at degree three, where the scaled term is $O(R^{-2})$ since all fixed truncated moments are bounded by the full-space moments. The higher multipole contribution vanishes in the limit.
+
+\section{The expanding-ball limit}\label{app:limit}
+
+Let $A_L$ be the sum of the two core generators in local coordinates. In both the full and truncated regions the generator $A$ has gap $2g$ on the double-dipole subspace. For $w=A^{-1}D$ the identity
+\begin{equation*}
+\av{D,A^{-1}D}-Q(h)=\av{w-h,A(w-h)}
+=\av{D-Ah,A^{-1}(D-Ah)}
+\end{equation*}
+proves \eqref{eq:resid} for any operator-domain $h$ in that subspace. Approximate $w_\infty=A_\infty^{-1}D$ in graph norm by compactly supported functions with angular momenta $(1,1)$. In physical wavefunction space the shifted generator is the sum of the hydrogen Hamiltonians plus one. Nuclear Coulomb multiplication is infinitesimally operator-bounded relative to the two-electron Laplacian by the Hardy inequality on each coordinate. Therefore the domain is $H^2(\RR^6)$ and smooth compactly supported functions form an operator core. Projecting these functions onto the individual angular momentum-one subspaces preserves compact radial support and commutes with the generator. Dividing by the $1s$ product amplitude gives weighted operator-domain functions bounded on their compact support. Graph convergence implies convergence in form norm and the linear term, which also establishes the approximation used for the singlet trial in Sec.~\ref{sec:response}.
+
+Fix such an approximant $h$. For large enough $L$ it vanishes near each ball boundary and thus satisfies the Neumann operator condition. The truncated weighted integrals of the drive, form and strong residual tend to their full-space values: on the support of $h$ and $A_\infty h$ the weight differs only by its normalization $q^{-2}\to1$, and outside this support the residual equals $D$, with finite second moment. By making the full-space graph error arbitrarily small, both sides of \eqref{eq:resid} squeeze $\av{D,A_L^{-1}D}$ to $C_6$. This controls the continuous limit independently of the finite polynomial orders used in the next appendix.
+
+\section{Reproducing the numerical certificates}\label{app:numerics}
+
+For the double-dipole sector let $\Xi(\hat x,\hat y)=\hat x^\top(I-3e_ze_z^\top)\hat y$. Its angular mean square is $\operatorname{tr}[(I-3e_ze_z^\top)^2]/9=2/3$. Then $D=rt\,\Xi$, and the radial generator acting on a power multiplying an angular momentum-one harmonic is
+\begin{equation}
+Hr^j=j r^{j-1}+[1-j(j+1)/2]r^{j-2}.
+\label{eq:powers}
+\end{equation}
+The $r^{-1}$ coefficient at $j=1$ vanishes. Full radial moments $M_j=\int_0^\infty 4r^{j+2}e^{-2r}\dd r=(j+2)!/2^{j+1}$ are rational. For radial functions $r^i,r^j$ the form entry is $(ij+2)M_{i+j-2}/2$ and the mass entry is $M_{i+j}$. The pair form matrix is the sum of the two tensor products of mass and form matrices. The forcing entries are $M_{i+1}M_{j+1}$, with the common angular factor canceling in the linear system.
+
+\subsection*{Full-space coefficient}
+Take $h=\Xi\sum_{i,j=1}^p a_{ij}r^i t^j$ with symmetric $a_{ij}$, and solve $\av{b,Ah}=\av{b,D}$ for all basis functions $b$ in this subspace. These polynomials times their angular functions lie in the operator domain since the near-origin action in \eqref{eq:powers} is square-integrable and the exponential weight controls infinity. Testing against $h$ gives $Q(h)=\av{D,h}$. Apply \eqref{eq:powers} to form the strong residual $D-Ah$ and integrate its exact norm using the same radial moments. The rational script \texttt{dipole.py} performs this procedure for $p=1,2,4,6,8,12$. At $p=12$ it obtains
+\begin{align*}
+Q(h)&=6.499026705400506\ldots,\\
+\norm{D-Ah}^2&=1.729869744709274\ldots\times10^{-10},\\
+Q(h)+\frac43\norm{D-Ah}^2&=6.499026705631155\ldots.
+\end{align*}
+These values enclose the infinite-dimensional response by \eqref{eq:resid}. Outward rounding gives \eqref{eq:c6cert}.
+
+\subsection*{Upper gain at finite distance}
+At each separation use a ball basis $r^j-jr^7/(7L^{7-j})$ for $1\le j\le6$. The radial derivative vanishes at $L$, so \eqref{eq:resid} applies. The truncated moment integrals use lower incomplete gamma functions and division by $q$. Solve the Galerkin equations with these basis functions and compute the strong residual norm to bound $\av{D,A_L^{-1}D}$. Adding the higher multipole bound \eqref{eq:higher} (degrees three through nine, then its degree-ten geometric majorant) gives an upper bound on $R^6 B_L(R)$. The radii are $L=0.49R$ for $R=24,32$ and $L=5\log R$ for $R=64$. At all three points interval comparisons verify $2\le L<R/2$, $0<\eta_0<\eta_b<1$, $s>0$, and that the neutral case gives the larger of the two terms in \eqref{eq:upper} when the computed common upper estimate for $B_L$ is substituted. The latter substitution is valid because the maximum is nondecreasing in $B_L$. Insert the tail and overlap allowances in \eqref{eq:upper} to obtain the upper gain.
+
+\subsection*{Lower gain at finite distance}
+Solve the full-space polynomial problem at order five for the symmetric matrix $a$, and in this polynomial replace each radial argument with $\min(r,12)$ or $\min(t,12)$, leaving the angular function $\Xi$ as it was. The function is bounded and continuous at the clipping surfaces, with a square-integrable weak first derivative. The drive and form split into finite-radius radial moments inside 12 and upper incomplete gamma moments outside. In the exterior the radial derivative is zero while the angular energy includes the $1/r^2$ factor. Express the degree-five polynomial on $[0,12]^2$ in the tensor Bernstein basis. These basis functions are nonnegative and sum to one, so the greatest absolute coefficient bounds the polynomial. Since $|\Xi|\le2$, twice that coefficient magnitude bounds $\norm h_\infty$. The gamma tail in \eqref{eq:lower} is evaluated as
+\begin{equation*}
+\E[(R^2+z^2/2)\mathbf1_{z\ge R}]
+=\frac{R^2\Gamma(6,2R)+\Gamma(8,2R)/8}{120},
+\end{equation*}
+where $\Gamma(a,x)=\int_x^\infty u^{a-1}e^{-u}\dd u$. Substituting these quantities and the overlap in \eqref{eq:lower} gives the certified lower gain. All three points satisfy $\epsilon<1$.
+
+The program \texttt{finite.py} uses Arb ball arithmetic at 360 bits for these two computations, including interval linear-system solves, gamma functions, residual norms and comparisons with the tabulated endpoints. With Python and \texttt{python-flint} installed, running \texttt{python -I -B certify.py} independently executes the rational and interval certificates. The figure script repeats those computations; it can be run with \texttt{python -I -B figures/make\_figures.py} and additionally uses NumPy and Matplotlib. The mechanism diagrams and plotted floating-point values illustrate the analytic inequalities, while the rational and Arb comparisons certify their numerical consequences.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

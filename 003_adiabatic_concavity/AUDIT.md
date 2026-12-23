@@ -7,3 +7,14 @@
 - 重复性：Kusakabe–Maruyama（arXiv:1012.2964）已给出普通凹性，Laestadius 等（arXiv:2310.19144）讨论上梯度、非增积分函数及实轴延拓。Lewin–Lieb–Seiringer（arXiv:1912.10424）给出标准搜索框架。经典库仑运输中的坐标交换具有明确先例；此处的增量是量子动能约束下的统一正曲率模量。旧审稿已经做过文献检索，未发现同范围定理；优先权尚未确立。
 - 低密度缩放可使正耦合区间能量一致趋零，直接排除跨密度模量。固定占据投影的一阶约化密度矩阵唯一确定 Slater 态，能量仿射。全半轴模量会迫使非负库仑斜率变负。
 - 可执行证书仅核查显式有限代数，不替代完整连续分析。证书所覆盖的常数与推导见正文。
+
+## 2026-12-23 英文定稿复核
+
+- 从原始预印本核对 [Kusakabe–Maruyama（2010）](https://arxiv.org/pdf/1012.2964#page=7) 定理 1、式 (21)，以及 [Laestadius 等（2024）](https://doi.org/10.1063/5.0184934) 式 (17)–(22)、§IV。他们给出普通凹性、非增积分函数、超梯度框架，尚没有在这些论证中看到正的统一二次模量。
+- 核对 [Lewin–Lieb–Seiringer（2022，v4）](https://arxiv.org/abs/1912.10424) 的纯态和 canonical ensemble 搜索框架，以及 [Buttazzo–De Pascale–Gori-Giorgi（2012）](https://doi.org/10.1103/PhysRevA.85.062502) 的强耦合库仑最优运输框架。后者说明边际约束下重新配对的思想已有先例；有限动能费米乘子及其统一曲率估计需额外论证。
+- 以 “fixed density Coulomb adiabatic connection strictly concave coupling parameter”、“strict concavity coupling constant density functional Coulomb”、“strongly concave density functional coupling constant electron Coulomb” 等关键词反向检索，尚未发现同范围定量强凹结果。这是一轮针对性查重，优先权仍未建立。核对 [Gori-Giorgi–Vignale–Seidl（2009）](https://arxiv.org/abs/0812.0742) 的强耦合零点振动展开：正文提出比较局部模量随耦合变大的衰减，无额外渐近定理。
+- 强凹不等式在紧区间端点也成立。超梯度用全实轴的 $[F'_+,F'_-]$；左端使用右导数、右端使用左导数即可得到同一模量，无须扩大区间或可微性。对退化零耦合使用 $F'_+(0)$ 定义零耦合切线。
+- 系综新振幅通常不再正交。新的分量模方是非正交分解的概率权重，而非密度矩阵的占据本征值；算子形式 $M_t\Gamma M_t$ 直接保证正性、迹一、可行性和有限动能。纯态搜索独立成立。显式常数使用所选搜索中任一可行态的能量界，区间缩放使用真实单位的耦合 $R\lambda$，二次模量保持不变。
+- 新增固定高斯密度单态实例。零耦合切线的导数由固定谐振子势、唯一单态基态谱隙及 Hardy 型估计推出。高斯积分解析给出 $I=0.0104535330064$ Ha、梯度积分 $G=0.0519231032832$，在单位耦合处解析上界比切线至少低 $2.10458053$ mHa。阶数 64 和 96 的广义 Gauss–Laguerre 求积在 151 个试探参数上相差小于 $2\times10^{-12}$ Ha；指定变分与一维试探优化分别低 $3.14750219$、$3.58544399$ mHa。后两值为浮点试探能量，解析不等式才是严格界。此实例不进入一般强凹常数的证明。
+- 在 manimce 中独立执行证书与绘图脚本。两幅图各含两面板，绘图输入全为脚本中的公式与几何坐标，输出 PDF/SVG/PNG。图中的两电子配对为几何示意，高斯曲线为定量实例。
+- 最终 9 页 PDF 从只含 main.tex、references.bib 和两幅 PDF 图的全新临时目录独立编译（pdflatex、BibTeX、pdflatex 两遍），无警告、未定义引用及 over/underfull box，PDF 标题与作者元数据正确。最终复建 PDF 与交付 PDF 的 SHA-256 相同；两幅图的六种格式重生成前后哈希一致。已实际渲染并逐页审查图注、分页、版面和文献。

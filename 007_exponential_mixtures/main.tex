@@ -1,80 +1,679 @@
-\documentclass[11pt]{article}
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
 \usepackage[T1]{fontenc}
-\usepackage[margin=1.25in]{geometry}
-\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
 \newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
 \newcommand{\E}{\mathbb E}
-\title{A five-radius obstruction to positive exponential mixtures for helium-like ground-state densities}
-\author{}\date{}
-\setlength{\emergencystretch}{2em}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9000
+\title{Obstruction to positive exponential mixtures and a five-radius criterion for helium-like ground-state densities}
+\author{ChatGPT}\date{}
 \begin{document}
-\maketitle
+\begin{center}
+{\LARGE\bfseries Obstruction to positive exponential mixtures\\[2pt]
+and a five-radius criterion for\\[2pt]
+helium-like ground-state densities\par}
+\medskip{\large ChatGPT\par}
+\end{center}
 \begin{abstract}
-The hydrogenic $1s$ density is a single exponential. We ask whether an arbitrary distribution of screening exponents can reproduce a correlated two-electron density. A cubic moment condition at the nucleus conflicts with exponential integrability at infinity. We derive a separating inequality involving only five finite radii, which excludes even pointwise approximation by positive exponential mixtures for $Z\ge 3/2$.
+The hydrogenic $1s$ density is a pure exponential. A distribution of
+positive exponential weights would allow one to introduce a continuum of
+screening lengths while preserving density positivity.
+We prove that this representation fails for the exact two-electron
+Coulomb ground state at every nuclear charge $Z\ge3/2$. The nuclear cusp
+identifies the first three moments of the proposed rate distribution.
+The skewness required by the third derivative would force weight on
+slow rates that are incompatible with the ionization energy. A
+discrete version of the same argument separates the density from every
+positive exponential mixture using five finite radii, even if the
+number of exponents is allowed to grow without bound.
 \end{abstract}
 
-\section{Why test a positive mixture?}
-A positive sum of exponentials is decreasing and log convex. It also satisfies all higher alternating derivative inequalities. These properties have been investigated in approximate atomic densities \cite{angulo}. Here the input is the interacting ground state itself. Throughout, density means density per unit volume, without a radial Jacobian.
+\section{A distribution of screening lengths}
 
-Use the units of \cite{fhs}. For an infinitely heavy point nucleus, two electrons and no applied field, let
-\[
- H=-\Delta_x-\Delta_y-Z/|x|-Z/|y|+1/|x-y|,
- \qquad f(r)=n(r)/n(0),\qquad r=|x|.
-\]
-These coordinates are twice the usual atomic-unit coordinates. The energy $E$ is half the numerical energy in Hartrees. Let $I=-Z^2/4-E$ be the ionization energy in these units.
+In conventional atomic units two noninteracting $1s$ electrons have
+number density $n(r)=2Z^3e^{-2Zr}/\pi$. Repulsion introduces a second
+length scale: one electron can move far outside the core occupied by
+the other. A natural approximation to the density is a weighted
+superposition of hydrogenic profiles, with a different decay rate for
+each profile. At the level of the density such a model makes charge
+redistribution possible while imposing a hierarchy of derivative
+inequalities. If the weights are nonnegative, each derivative
+alternates in sign and the logarithm is convex.
 
-\begin{theorem}
-If $I>Z^2/16$, the normalized ground-state density is not a pointwise limit on $[0,\infty)$ of positive mixtures of $e^{-tr}$ with $t\ge0$. This applies for every $Z\ge3/2$. In particular $f$ is not completely monotone.
+Angulo and Dehesa studied the implications of this hierarchy for bounds
+on the contact density and radial expectation values in 1991
+\cite{angulo91}. Their 1996 review \cite[p.~13]{angulo96} reports that
+the near-Hartree--Fock densities of neutral atoms other than hydrogen
+fail complete monotonicity, although helium retains logarithmic convexity
+in those calculations. Complete monotonicity is a precise representation
+question by Bernstein's theorem \cite[Theorem~1.4]{bernstein}. An
+approximation at finite order or in a finite orbital basis does not
+settle the question for the interacting density.
+
+There is a difficulty with direct cusp and tail comparisons. A pure
+exponential has one rate. A positive mixture can have a steep slope
+at the nucleus and a much shallower one at large radius simply by
+placing a small mass at a slow rate. Even fixing the first two
+derivatives at the nucleus only determines the rate's mean and
+variance. This leaves room to vary its skewness. The third derivative
+of the exact atomic density is now available from a theorem of
+Fournais, Hoffmann-Ostenhof and S\o rensen \cite{fhs}. Its relation to
+both the first and second derivatives and to electron repulsion is what
+allows us to test whether the required rate distribution exists.
+
+\paragraph{Conventions.}
+We use the length and energy conventions of \cite{fhs}. Write the
+dimensionless positions as $x,y\in\RR^3$, each corresponding to twice
+the numerical position in conventional atomic units (a unit of length
+$a_0/2$). The Hamiltonian and normalized radial volume density are
+\begin{equation}
+ H=-\Delta_x-\Delta_y-\frac Z{|x|}-\frac Z{|y|}+\frac1{|x-y|},
+ \qquad f(r)=\frac{n(r)}{n(0)},\quad
+ n(r)=2\int_{\RR^3}\psi(r\omega,y)^2\dd y .
+ \label{eq:model}
+\end{equation}
+Here $\psi$ is the real positive, normalized spatial ground state,
+$\omega$ is any unit vector and $r\ge0$. The unique ground state is
+symmetric under particle exchange and simultaneous spatial rotations.
+The energy $E$ is half the numerical energy in Hartrees, and the
+one-electron dissociation threshold is $-Z^2/4$. Thus the ionization energy
+in these conventions is $I=-Z^2/4-E$. We study the volume density in
+\eqref{eq:model}; the probability in a spherical shell also contains
+the geometric factor $4\pi r^2$. The applicability of exponential
+mixtures is invariant under a positive rescaling of the radius and of
+the density.
+
+\begin{theorem}\label{thm:main}
+For the fixed-nucleus nonrelativistic two-electron Coulomb Hamiltonian
+\eqref{eq:model}, suppose $I>Z^2/16$. Then the normalized ground-state
+density is not a pointwise limit on $[0,\infty)$ of functions of the form
+\begin{equation}
+ g(r)=\int_{[0,\infty)} e^{-tr}\dd\mu(t),\qquad \mu\ge0,\quad
+ \mu([0,\infty))<\infty .
+ \label{eq:mixture}
+\end{equation}
+The energy condition holds for every $Z\ge3/2$. In particular, the density
+is not completely monotone on $(0,\infty)$ at these charges.
 \end{theorem}
 
-\section{Information at the two ends}
-Let $\psi$ denote the real positive spatial ground state and set $u(y)=\psi(0,y)$. Define
-\[
- A=\frac{\int|\nabla_x(e^{Z|x|/2}\psi)(0,y)|^2\,dy}{\|u\|^2},\qquad
- B=\frac{\langle u,[-\Delta_y-(Z-1)/|y|-E]u\rangle}{\|u\|^2}.
-\]
-At the nucleus the other electron sees the screened charge $Z-1$.
-Below threshold the exponential decay hypothesis of \cite{fhs} holds.
-Equations (1.12), (1.19), (1.24) and (1.30) there, with the common factors from spherical averaging and exchange symmetry canceled, give
-\[
- f'(0)=-Z,\quad f''(0)=5Z^2/6+2(A+B)/3,\quad
- f'''(0)=-7Z^3/12-ZA-5ZB/3 .
-\]
-Hence the right derivatives $C=(\log f)''(0)$ and $T=(\log f)'''(0)$ obey
+\section{Nuclear derivatives as rate moments}
+\label{sec:cusp}
+
+Suppose $f$ itself admits \eqref{eq:mixture}. Because $f(0)=1$, $\mu$ is a
+probability distribution of decay rates $t$. At positive radii,
+differentiating under the integral is valid because $t^k e^{-tr}$ is
+bounded for fixed $k$ and $r>0$. The regularity theorem of
+\cite[Theorem~1.2]{fhs} ensures that $f\in C^3([0,\infty))$ for the
+strictly bound atom. Therefore monotone convergence as $r\downarrow0$
+makes the first three moments finite and identifies them as
+$\E t^k=(-1)^k f^{(k)}(0)$ for $1\le k\le3$. The derivatives at zero
+are radial right derivatives.
+
+The nuclear cusp fixes the mean to be $Z$. Introduce the two higher
+logarithmic derivatives at contact
 \begin{equation}
- C=\tfrac23(A+B-Z^2/4),\qquad T=\tfrac Z2 C+\tfrac{2Z}3 A .
- \label{eq:cusp}
+ C=(\log f)''(0),\qquad T=(\log f)'''(0).
+ \label{eq:log}
 \end{equation}
-In fact $C>0$ for any strictly bound ground state. For $Z\le1$, $B\ge-E>Z^2/4$. For $Z>1$, use a product of normalized $1s$ orbitals with charges $Z$ and $Z-1$ in the unrestricted spatial variational principle. Its infimum agrees with the singlet energy by positivity and permutation symmetry. Newton's theorem gives a repulsive potential strictly smaller than $1/|y|$, since the inner orbital has positive mass outside every finite ball. Thus $E<-Z^2/4-(Z-1)^2/4$, and the one-electron lower bound yields $B>Z^2/4$.
+Taking logarithmic derivatives of the integral converts these to the
+variance and the negative of the third central moment of the rate,
+\begin{equation}
+ \E t=Z,\qquad
+ \E(t-Z)^2=C,\qquad
+ \E(t-Z)^3=-T.
+ \label{eq:moments}
+\end{equation}
 
-For the explicit charge range take the product proportional to $e^{-a(|x|+|y|)}$. Angular averaging replaces the repulsion by $1/\max(|x|,|y|)$. Its expectation is $5a/8$, so minimizing $2a^2-2Za+5a/8$ gives $E\le-(Z-5/16)^2/2$. Consequently $I>Z^2/16$ for $Z\ge3/2$.
+To determine how the corresponding moments of the true density are
+related, fix one electron at the nucleus and write
+$u(y)=\psi(0,y)$. At this configuration the other electron experiences
+the combined Coulomb field of charge $Z-1$. Its slice $u$ need not
+minimize the corresponding screened one-electron Hamiltonian. Define
+two quantities
+\begin{align}
+ A&=\frac{\int_{\RR^3}|\nabla_x(e^{Z|x|/2}\psi)(0,y)|^2\dd y}
+ {\norm{u}^2},\label{eq:A}\\
+ B&=\frac{\langle u,[-\Delta_y-(Z-1)/|y|-E]u\rangle}
+ {\norm{u}^2}.\label{eq:B}
+\end{align}
+The first measures residual motion after removing the bare nuclear
+cusp. It is nonnegative. The second measures the energy of the
+conditional electron relative to the total ground-state energy and is
+understood in the quadratic-form sense. The origin formulae in
+\cite[Eqs.~(1.12), (1.19), (1.24), (1.30)]{fhs} give
+\begin{equation}
+ \begin{aligned}
+ f'(0)&=-Z,\\
+ f''(0)&=\tfrac56 Z^2+\tfrac23(A+B),\\
+ f'''(0)&=-\tfrac7{12}Z^3-ZA-\tfrac53 ZB .
+ \end{aligned}
+ \label{eq:derivatives}
+\end{equation}
+Appendix~\ref{app:cusp} details the normalization and the regularity
+assumptions of this step. Substituting into \eqref{eq:log} yields
+\begin{equation}
+ \boxed{\quad C=\tfrac23(A+B-Z^2/4),\qquad
+ T=\tfrac Z2 C+\tfrac{2Z}{3}A.\quad}
+ \label{eq:identity}
+\end{equation}
+The second relation fixes a minimum negative skewness of the candidate
+rate distribution in proportion to its variance.
 
-Choose $Z/2<b<2\sqrt I$. For $w=\exp[(b/2)\min(|x|,L)]$, test the eigenvalue equation with $w^2\psi$. The localization identity gives
+For a strictly bound two-electron ground state $C>0$. Indeed, if
+$Z\le1$, the screened operator $-\Delta_y-(Z-1)/|y|$ is nonnegative,
+hence $B\ge-E>Z^2/4$. For $Z>1$, the lower bound on this operator is
+$-(Z-1)^2/4$. A product of two hydrogenic $1s$ orbitals with
+charges $Z$ and $Z-1$ proves the strict upper bound
+$E<-Z^2/4-(Z-1)^2/4$. Its repulsive energy is strictly below the
+point-charge screening estimate. The proof is given in
+Appendix~\ref{app:energy}. Consequently $B>Z^2/4$, and
+\eqref{eq:identity} implies $C>0$. In particular, the true density is
+strictly log convex on a neighborhood of the nucleus. A local
+log-convexity test therefore cannot detect the obstruction.
+
+\section{Ionization removes slow rates}
+\label{sec:tail}
+
+Far from the nucleus an electron must propagate against the positive
+ionization gap. This restricts the slowest rate that a positive
+mixture could contain. More precisely, for any $0<b<2\sqrt I$,
+\begin{equation}
+ \int_0^\infty e^{br} f(r)r^2\dd r <\infty .
+ \label{eq:weighted}
+\end{equation}
+A direct localization argument proves this estimate with the
+required factor of two. Test the ground-state equation with
+$w^2\psi$, where
+$w=e^{(b/2)\min(|x|,L)}$, and use the second electron's hydrogenic
+energy as a lower bound. One obtains
+\begin{equation}
+ \int_{\RR^6}\left(I-\frac{b^2}{4}-\frac Z{|x|}\right)
+                     w^2\psi^2\dd x\dd y\le0 .
+ \label{eq:loc}
+\end{equation}
+Outside a fixed sphere in $x$, the coefficient is positive, while
+the possible negative contribution inside the sphere is uniformly
+bounded in $L$. Taking $L\to\infty$ gives \eqref{eq:weighted}.
+Appendix~\ref{app:tail} supplies the form-domain justification.
+This derivation uses exponential integrability and avoids assuming a
+differentiable asymptotic expansion of the density.
+
+If a representation \eqref{eq:mixture} exists, Tonelli's theorem turns
+the integral in \eqref{eq:weighted} into
 \[
- \langle w\psi,(H-E)w\psi\rangle=\|\,|\nabla w|\psi\|^2\le(b^2/4)\|w\psi\|^2 .
+ \int_{[0,\infty)}\left[\int_0^\infty r^2 e^{-(t-b)r}\dd r\right]
+ \dd\mu(t).
 \]
-Bounding the second electron by its hydrogenic energy and discarding two nonnegative terms gives
-$\int(I-b^2/4-Z/|x|)w^2|\psi|^2\le0$.
-Outside a fixed ball in $x$ the coefficient is bounded below by a positive number. Inside, the negative part has an integrable majorant independent of $L$. Letting $L$ increase proves $\int_0^\infty e^{br} f(r)r^2\,dr<\infty$.
+For each rate $t\le b$ the inner integral is infinite. Therefore
+$\mu([0,b])=0$. Positivity of the weights is decisive here, since
+otherwise a slow component could cancel against another one.
 
-\section{The obstruction}
-If $f(r)=\int e^{-tr}\,d\mu(t)$, the measure is a probability. Tonelli's theorem gives $t>b$ almost surely. Differentiation at positive radius and monotone convergence to zero recover the first three moments. Thus $\E t=Z$, $\mathrm{Var}(t)=C$, and $\E(t-Z)^3=-T$. Since $C>0$, equation \eqref{eq:cusp} contradicts
-\[
- 0<\E[(t-Z/2)(t-Z)^2]=ZC/2-T=-2ZA/3\le0 .
-\]
-Bernstein's characterization \cite{bernstein} gives the assertion about complete monotonicity.
+For the explicit charge range in Theorem~\ref{thm:main},
+a product proportional to $e^{-a(|x|+|y|)}$ gives the elementary
+variational estimate
+\begin{equation}
+ E\le-\tfrac12(Z-5/16)^2,\qquad
+ I\ge I_{\rm tr}:=\tfrac12(Z-5/16)^2-Z^2/4
+                    > Z^2/16\quad (Z\ge3/2).
+ \label{eq:trial}
+\end{equation}
+Appendix~\ref{app:energy} derives this bound and checks the strict
+inequality. We can thus choose a rate $b$ in the interval
+\begin{equation}
+ \frac{Z}{2}<b<2\sqrt I .
+ \label{eq:b}
+\end{equation}
+The independent-electron lower bound $E\ge -Z^2/2$, obtained by discarding
+the nonnegative repulsion, also gives $2\sqrt I\le Z$. Hence $b<Z$.
+Figure~\ref{fig:rates}a shows the interval of choices already available
+from the product estimate.
 
-For the stronger separation statement set $a=e^{-bh}$ and $c=e^{-Zh}$, $h>0$, and write
-\[
- D_h(f)=ac^2 f(0)-(2ac+c^2)f(h)+(a+2c)f(2h)-f(3h).
-\]
-Every finite positive mixture, including a continuous mixture of finite mass, satisfies
-\[
- D_h(f)+(1-a)e^{bR}f(R)\ge0\qquad(R>0).
-\]
-Indeed the polynomial $(a-z)(z-c)^2$ at $z=e^{-th}$ is negative only for $t<b$, with negative part at most $1-a$. That part of the mass is at most $e^{bR}f(R)$. For the physical density the Taylor expansion gives $D_h(f)/h^3\to(Z-b)C-T<0$. Fix a sufficiently small $h$. Integrability guarantees arbitrarily large finite $R$ with $e^{bR}f(R)$ arbitrarily small. These five radii strictly reverse the inequality, which is closed under pointwise convergence. This proves the theorem.
+\begin{figure}[!ht]
+ \centering
+ \includegraphics[width=\linewidth]{figures/rate_gap.pdf}
+ \caption{\small\textbf{The ionization gap and the sign of the cubic
+ moment test.} \textbf{a} The continuous curve is $2\sqrt{I_{\rm tr}}/Z$,
+ a lower bound on $2\sqrt I/Z$, from \eqref{eq:trial}. The shaded
+ interval gives choices of the dimensionless rate $b/Z$ with
+ $1/2<b/Z<2\sqrt{I_{\rm tr}}/Z$ for $Z\ge3/2$.
+ \textbf{b} The dimensionless polynomial
+ $(t/Z-1/2)(t/Z-1)^2$ is negative at low rates only. The dashed
+ line shows one admissible cutoff, $b/Z=0.575$ for helium ($Z=2$).
+ Every remaining rate gives a nonnegative contribution to this moment,
+ vanishing only at $t=Z$. Both panels use analytic formulae.}
+ \label{fig:rates}
+\end{figure}
 
-The argument gives no numerical lower bound on a practical fitting tolerance without explicit radii. It leaves open global log convexity and allows signed expansions, polynomial prefactors and sums at the orbital level.
+\section{Incompatibility of the two requirements}
+
+We now have a distribution whose mass lies entirely on $t>b>Z/2$
+and whose mean and variance are those in \eqref{eq:moments}. Which
+nonnegative polynomial of $t$ can test the third central moment?
+The centered square $(t-Z)^2$ measures spread without regard to sign.
+Multiplying it by $t-Z/2$ retains nonnegativity throughout the allowed
+support and brings in the third power of $t$. By $C>0$, the mass away
+from $Z$ is nonzero, so
+\begin{equation}
+ \begin{split}
+ 0&<\E[(t-Z/2)(t-Z)^2]\\
+  &=\E(t-Z)^3+\tfrac Z2\E(t-Z)^2
+    =-T+\tfrac Z2 C.
+ \end{split}
+ \label{eq:positive}
+\end{equation}
+But the cusp identity \eqref{eq:identity} gives
+\begin{equation}
+ -T+\tfrac Z2 C=-\tfrac{2Z}{3}A\le0 .
+ \label{eq:negative}
+\end{equation}
+The two inequalities contradict each other.
+The strictness in \eqref{eq:positive} persists even if $A=0$, because
+$C>0$ and $b>Z/2$. In the independent-electron limit a single
+exponential is possible because the rate variance then vanishes.
+
+This cubic test is one necessary condition for a measure supported on
+the positive half-line $t>b$. Appendix~\ref{app:moments} provides the
+necessary and sufficient conditions through degree three. Higher
+moments, or the full function, would have to be tested for any
+candidate representation that passes such a truncated condition.
+Here the cubic polynomial alone rules out the representation.
+Bernstein's theorem equates complete monotonicity on the open
+half-line with a positive Laplace representation. Continuity at zero
+forces finite mass, so the above proof also rules out complete
+monotonicity.
+
+\section{A separation using five finite radii}
+\label{sec:five}
+
+Differentiation and asymptotic analysis are natural when deriving
+properties of the exact density. A fit to numerical data, however,
+supplies only density values. Derivatives at contact need not converge
+along a pointwise convergent sequence. We can avoid differentiating
+a fit by constructing a linear inequality that every positive mixture
+must satisfy for arbitrary positive spacings.
+
+Let $h>0$, keep the cutoff $b$ of \eqref{eq:b}, and put
+$a=e^{-bh}$, $c=e^{-Zh}$. For a decay rate $t$, the variable
+$q=e^{-th}$ lies in $(0,1]$. The sign of $t-b$ is the sign of
+$a-q$, and the square $(q-c)^2$ vanishes at the mean rate.
+This suggests replacing the cubic moment by the polynomial
+$(a-q)(q-c)^2$. Its expectation is a combination of four samples,
+\begin{equation}
+ D_h(g)=ac^2 g(0)-(2ac+c^2)g(h)+(a+2c)g(2h)-g(3h).
+ \label{eq:Dh}
+\end{equation}
+For a general positive mixture $g$, some mass may have $t<b$, even
+if its values closely reproduce the core. A fifth sample at a remote
+radius $R>0$ bounds the extent of this contribution. In fact
+\[
+ \mu([0,b))\le e^{bR}g(R)
+\]
+and the negative part of $(a-q)(q-c)^2$ occurs at $a<q\le1$. Since $c<a$,
+both $q-a\le1-a$ and $0<q-c\le1-c$ in this interval. Thus its
+absolute value is at most $(1-a)(1-c)^2$.
+Every positive mixture thus satisfies the linear inequality
+\begin{equation}
+ \boxed{\quad D_h(g)+(1-a)(1-c)^2e^{bR}g(R)\ge0
+                   \qquad(h,R>0).\quad}
+ \label{eq:finite}
+\end{equation}
+The factor $(1-c)^2$ strengthens the coarser estimate obtained by
+using $(q-c)^2\le1$ for the negative part. It is of order $h^2$ as
+the spacing shrinks. The proof allows continuous and discrete measures and does not
+require a normalized $g$.
+
+For the exact density Taylor expansion through order three gives
+\begin{equation}
+ \lim_{h\downarrow0}\frac{D_h(f)}{h^3}
+   =(Z-b)C-T=-\left(b-\tfrac Z2\right)C-\tfrac{2Z}{3}A<0 .
+ \label{eq:limit}
+\end{equation}
+All lower powers cancel. We justify the expansion in
+Appendix~\ref{app:taylor}. Fix any sufficiently small $h>0$ so that
+$D_h(f)<0$. The integrability in \eqref{eq:weighted} guarantees
+arbitrarily large finite $R$ with $e^{bR}f(R)$ arbitrarily small.
+Otherwise this nonnegative function would be bounded below by a
+positive number for all large $R$, contradicting integrability with
+the weight $R^2$. Choose one such $R>3h$ for which the fifth term
+in \eqref{eq:finite} is smaller than $-D_h(f)$. Then \eqref{eq:finite}
+is strictly violated by the true density.
+
+Because the inequality involves only five finite evaluations, it
+survives pointwise limits of mixtures at those radii. The violation
+therefore excludes convergence on the whole half-line and proves
+Theorem~\ref{thm:main}. It simultaneously shows that convergence on
+a grid containing the five witnessing radii is impossible.
+For a predetermined grid the inequality remains necessary, but a
+violation is guaranteed only once $h$ is sufficiently small and a
+suitable remote radius is available.
+
+\section{A numerical target for density fitting}
+
+Let $\widetilde f$ denote a numerical approximation to $f$. A test
+using \eqref{eq:finite} requires certified absolute errors at the
+five radii. If the available pointwise bounds are
+$|\widetilde f(jh)-f(jh)|\le\epsilon_j$ for $j=0,1,2,3$ and
+$|\widetilde f(R)-f(R)|\le\epsilon_R$, the maximal uncertainty
+in the left side is bounded by
+\begin{equation}
+ ac^2\epsilon_0+(2ac+c^2)\epsilon_1+(a+2c)\epsilon_2+\epsilon_3
+            +(1-a)(1-c)^2e^{bR}\epsilon_R.
+ \label{eq:errors}
+\end{equation}
+The same inequality gives a lower bound on the discrepancy of any
+positive fit at these points whenever a strict violation is verified.
+
+\begin{figure}[!ht]
+ \centering
+ \includegraphics[width=\linewidth]{figures/five_radii.pdf}
+ \caption{\small\textbf{Choice of a finite-difference spacing and the
+ required remote density.} Both panels use a degree-20 correlated
+ helium trial wave function ($Z=2$), with $b=1.15$ and contact
+ normalization. \textbf{a} $D_h/h^3$ from quadrature. Negative values
+ occur only in the small-spacing region in this plot.
+ At $h=0.037$, $D_h\simeq-4.07\times10^{-7}$.
+ \textbf{b} The sharpened bound permits violation when
+ $e^{bR}f(R)<1.92\times10^{-3}$ (shaded band). The coarser bound
+ using $1-a$ alone would require $e^{bR}f(R)<9.78\times10^{-6}$.
+ The point $R=24$ satisfies the sharpened test for the trial.
+ The independent interval calculation described in
+ Appendix~\ref{app:data} encloses the five-point value at these
+ specified radii. The curves illustrate the trial function and its
+ sensitivity to the tail.}
+ \label{fig:five}
+\end{figure}
+
+Figure~\ref{fig:five} explores the size of these terms for a correlated
+helium trial state. At $h=0.037$ in the units of \eqref{eq:model},
+the negative near-core term is the residual of a sum of terms of
+order one. Even taking the contact normalization to be exact and
+temporarily setting the remote contribution to zero, an error bound
+of about $6.3\times10^{-8}$ or smaller at each of the other three
+near-core radii is needed to resolve the sign using \eqref{eq:errors}.
+At $R=24$ the trial weighted tail is approximately $8.58\times10^{-4}$.
+With the factor $(1-c)^2$, the resulting five-point value has the
+rigorous enclosure
+\begin{equation}
+ -2.256\times10^{-7}
+ < D_h(f_{\rm tr})+(1-a)(1-c)^2e^{bR}f_{\rm tr}(R)
+ < -2.255\times10^{-7} .
+ \label{eq:trialvalue}
+\end{equation}
+It follows that this specified finite trial density itself cannot
+be fitted exactly by positive exponentials. The trial tail turns
+upward after $R\approx24$ in the weighted plot. A small error in the
+unweighted density can become dominant after multiplication by
+$e^{bR}$. The interval result concerns the trial density.
+A numerical certificate at these same radii for the exact helium
+density would still require pointwise errors bounded tightly enough
+to preserve the strict sign by \eqref{eq:errors}.
+\section{Implications and further questions}
+
+Positive exponential mixtures impose stronger constraints than
+decrease and convexity. The obstruction applies irrespective of how
+many decay lengths one introduces into the model. It does not set
+a universal numerical error for a finite-range fit: the separating
+radii in the theorem are existential. Expansions with signed
+coefficients, radial polynomial prefactors, or coherent sums of
+orbitals before squaring lie outside the restricted class in
+\eqref{eq:mixture}.
+
+Angulo and Dehesa's complete-monotonicity approximation for local
+and radial moments \cite{angulo91} can now be tested against a
+precise analytic restriction. It remains to determine the numerical
+slack in their inequalities for correlated ground states and which
+weaker assumptions suffice to retain useful bounds. One natural
+question raised by the 1996 calculation \cite{angulo96} is whether
+helium remains log convex at every radius. The local result $C>0$
+here settles a neighborhood of the nucleus. Global log convexity
+would require a radius-dependent analogue of \eqref{eq:identity}
+or other control of the conditional wave function away from contact.
+
+The ionization condition is a sufficient criterion for the present
+obstruction. For weak binding, including the negative hydrogen ion,
+the product energy estimate does not place the allowed rates entirely
+above $Z/2$. The cubic moment comparison then permits slow-rate
+contributions of the opposite sign. A further constraint on the
+distribution, such as the sharper condition in
+Appendix~\ref{app:moments} or a higher derivative identity, could
+help decide that regime. The threshold state would also require a
+separate regularity and tail analysis.
+
+\appendix
+\section{Normalization and validity of the contact identities}
+\label{app:cusp}
+
+The spherical average in \cite[(1.11)]{fhs} integrates over the sphere,
+so for the rotationally invariant symmetric ground state
+$\widetilde\rho(r)=4\pi n(r)$, and
+$\widetilde\rho(0)=8\pi\norm{u}^2$. The two identical particle
+contributions to the integrals in that paper cancel this factor when
+dividing by $\widetilde\rho(0)$.
+In their notation, Eq.~(1.30) gives
+$\widetilde h(0)/\widetilde\rho(0)=Z^2/4+A+B$.
+Equation~(1.19) then gives the second line of
+\eqref{eq:derivatives}. In Eq.~(1.24), the common ratio of $4\pi$
+times the sum of the two identical contributions to
+$\widetilde\rho(0)$ gives the last line of \eqref{eq:derivatives}.
+The first line follows from (1.12).
+Inserting these three derivatives into
+$C=f''(0)-f'(0)^2$ and
+$T=f'''(0)-3f'(0)f''(0)+2f'(0)^3$ gives \eqref{eq:identity}.
+
+The cited result assumes exponential localization (their (1.8)).
+A state below the bottom of the essential spectrum satisfies such
+a bound, by exponential localization and the local pointwise bounds
+for Coulomb eigenfunctions \cite[Remark~1.1]{fhs}.
+The dissociation threshold is $-Z^2/4$ by the HVZ theorem,
+so our assumption $I>0$ suffices. The theorem guarantees $C^3$ up
+to the endpoint for the spherical average. Rotational invariance of
+the ground state reduces that average to a multiple of the radial
+volume density. In particular, the derivatives used here are
+one-sided in $r$ at zero. They make no assertion of ordinary
+Cartesian differentiability at the Coulomb cusp. The regularity and
+decay estimates in the cited proof justify the integrals defining $A$ and
+the slice quadratic form defining $B$; the gradient at the nucleus is
+evaluated after removal of the cusp, for almost every $y\ne0$.
+
+\section{Two hydrogenic trial bounds}
+\label{app:energy}
+
+For $-\Delta-Q/r$ with $Q>0$, the normalized $1s$ state is
+$\varphi_Q(x)=(Q^3/8\pi)^{1/2}e^{-Q|x|/2}$ and its energy is
+$-Q^2/4$. If $Z>1$, take the normalized product
+$\varphi_Z(x)\varphi_{Z-1}(y)$. The repulsive potential generated
+by the first orbital at fixed $s=|y|>0$ is
+\[
+ V(s)=4\pi\int_0^\infty
+        \frac{r^2|\varphi_Z(r)|^2}{\max(r,s)}\dd r
+       <\frac1s .
+\]
+The angular average of $1/|x-y|$ is $1/\max(r,s)$ by direct
+integration. The inequality is strict because the orbital has
+nonzero mass for $r>s$. Thus the $y$ Hamiltonian in the expectation
+value is strictly below the screened Hamiltonian
+$-\Delta_y-(Z-1)/s$ in this state, which proves
+$E<-Z^2/4-(Z-1)^2/4$.
+The trial product may be asymmetric in the spatial coordinates.
+The variational principle is taken over all spatial states, and
+positivity of the lowest eigenfunction places it in the symmetric
+spatial sector appropriate to a spin singlet.
+
+For the product of identical exponentials with parameter $a>0$,
+the normalized single-electron radial probability is
+$4a^3r^2e^{-2ar}$. By angular averaging, splitting at $r=s$,
+and scaling the radii by $a$, the repulsion expectation is
+\begin{align*}
+ \frac{\langle |x-y|^{-1}\rangle}{a}
+ &=32\int_0^\infty s^2e^{-2s}
+              \int_s^\infty r e^{-2r}\dd r\dd s\\
+ &=32\int_0^\infty s^2e^{-4s}(s/2+1/4)\dd s=\frac58 .
+\end{align*}
+The kinetic and attraction energies add to $2a^2-2Za$.
+Minimizing $2a^2-2Za+5a/8$ at $a=(Z-5/16)/2$ gives the first
+bound in \eqref{eq:trial}. With $z=Z-3/2\ge0$,
+\[
+ I_{\rm tr}-Z^2/16
+ =\frac{3z^2}{16}+\frac z4+\frac{1}{512}>0 ,
+\]
+which proves the strict ionization condition throughout the claimed
+charge range.
+
+\section{Localization estimate}
+\label{app:tail}
+
+The form domain of the Coulomb Hamiltonian is $H^1(\RR^6)$ and
+the real ground-state weak equation can be tested against $w^2\psi$
+for the bounded Lipschitz $w$ used in Section~\ref{sec:tail}.
+Expanding gradients and subtracting that equation from the energy
+of $w\psi$ gives
+\[
+ \langle w\psi,(H-E)w\psi\rangle
+ =\int |\nabla w|^2\psi^2\dd x\dd y
+ \le \frac{b^2}{4}\norm{w\psi}^2.
+\]
+Here the gradient acts only in $x$, and the scalar product on the
+left denotes the quadratic form. A lower bound follows by using
+$-\Delta_y-Z/|y|\ge-Z^2/4$, keeping $-Z/|x|$, and discarding
+the nonnegative $x$ kinetic and electron repulsion terms. This
+is \eqref{eq:loc}. Set $\delta=I-b^2/4>0$ and take
+$S>2Z/\delta$. On $|x|>S$ the coefficient is at least $\delta/2$.
+On $|x|\le S$ the negative contribution is bounded by
+$Ze^{bS}\int |x|^{-1}\psi^2\dd x\dd y<\infty$ independently
+of $L$, since the Coulomb potential is form bounded. Hence the
+exponential moment outside the ball is bounded uniformly.
+The integrands $w^2\psi^2$ increase to $e^{b|x|}\psi^2$.
+Monotone convergence and radial integration prove
+\eqref{eq:weighted}, with finite positive normalization $n(0)$.
+
+\section{First three moments of a rate distribution}
+\label{app:moments}
+
+For clarity, consider an arbitrary proposed probability law on
+$(b,\infty)$ with mean $Z$, variance $C$ and third central moment $-T$.
+Write $d=Z-b$. If $C>0$, such a law exists if and only if
+\begin{equation}
+ d>0,\qquad d^2C-dT-C^2>0 .
+ \label{eq:exactmoment}
+\end{equation}
+To prove necessity, put $v=t-Z$ and evaluate the positive quadratic
+form $\E[(v+d)(p+qv)^2]$ for real $p,q$. For $\mu$ supported on
+$v>-d$ with positive variance, it is positive definite, with matrix
+\[
+ \begin{pmatrix}d&C\\ C&dC-T\end{pmatrix}.
+\]
+Its determinant yields \eqref{eq:exactmoment}. For sufficiency,
+take the two roots $v_-<0<v_+$ of $v^2+(T/C)v-C=0$.
+Assign weights $v_+/(v_+-v_-)$ and $-v_-/(v_+-v_-)$
+at $v_-$ and $v_+$, respectively. The weights are positive, and
+the polynomial relation gives mean zero, variance $C$, and third
+moment $-T$. Since the polynomial at $-d$ is positive by
+\eqref{eq:exactmoment}, and $-d<0<v_+$, it follows that
+$-d<v_-$. The two-point law of $t=Z+v$ therefore meets the strict
+support requirement. In the special case $C=0$, the only possible
+measure is the atom at $Z>b$ with $T=0$.
+On the closed support $[b,\infty)$ with $C>0,d>0$ the determinant
+condition becomes non-strict, including equality with one atom at $b$.
+
+For the physical moment data the weaker condition $dC-T>0$,
+which follows by choosing $(p,q)=(0,1)$, already fails for the
+chosen $b>Z/2$. This establishes infeasibility at degree three.
+The equivalence \eqref{eq:exactmoment} concerns only the three
+moments and their specified support. The entire positive Laplace
+representation would additionally constrain every higher derivative.
+
+\section{The discrete cubic at small spacing}
+\label{app:taylor}
+
+For $g=e^{-tr}$, the exact identity
+$D_h(g)=(e^{-bh}-e^{-th})(e^{-th}-e^{-Zh})^2$ shows that its first
+nonvanishing Taylor coefficient in $h$ is
+$(t-b)(t-Z)^2$. For the physical density replace the four $g(jh)$
+by $f(0)+jh f'(0)+(jh)^2 f''(0)/2+(jh)^3 f'''(0)/6+o(h^3)$.
+This expansion is valid from the right by the $C^3$ property.
+Because $D_h$ is linear in the density samples and its coefficients
+are bounded at zero, each coefficient through $h^3$ can be
+identified by substituting the polynomial moments
+$(1,-f'(0),f''(0),-f'''(0))$ in place of $(1,t,t^2,t^3)$
+in the exponential identity. This is purely an algebraic
+substitution and assumes no actual measure for $f$. The cubic is
+$(t-b)(t-Z)^2$, so its formal expectation is
+$(Z-b)C-T$. All lower orders vanish, giving \eqref{eq:limit}.
+
+\section{Trial density used for the plots}
+\label{app:data}
+
+For Figure~\ref{fig:five} we use the integer coefficients
+distributed in \texttt{figures/helium\_trial.json} of a degree-20
+correlated trial state. Its coordinates are identical to
+\eqref{eq:model} at $Z=2$. For radii $r=|x|$, $s=|y|$ and
+$d=|x-y|$, introduce $a=(r-s+d)/2$, $b'=(s-r+d)/2$,
+$c=(r+s-d)/2$, so that each is nonnegative and $r=a+c$.
+Write the trial wave function, up to overall normalization, as
+\[
+ \psi_{\rm tr}=e^{-a-b'-2c}
+   \sum_{i+j+k\le20}p_{ijk}L_i(2a)L_j(2b')L_k(4c),
+\]
+where $L_i$ are ordinary Laguerre polynomials and $p_{ijk}=p_{jik}$.
+The supplied coefficients use increasing total-degree blocks ordered
+by the first two indices within each degree in ascending order;
+the symmetry fills
+the remaining coefficients. Overall coefficient scale is irrelevant
+for contact normalization.
+
+At fixed $r$, angular integration uses
+$2\pi sd\,\dd s\dd d/r$ for the $y$ measure. Put
+$a=r\tau$, $c=r(1-\tau)$ with $0\le\tau\le1$ and integrate over
+$b'\ge0$. The Jacobian is $2r$ and leaves, apart from a constant,
+the double integral of $(b'+c)(b'+a)\psi_{\rm tr}^2$
+over $\tau,b'$. The contact value follows directly by putting
+$a=c=0$. The script \texttt{figures/make\_figures.py} evaluates
+these integrals with 72-point Gauss--Legendre quadrature for $\tau$
+and 24-point Gauss--Laguerre quadrature for $2b'$.
+The latter polynomial integral is exact in exact arithmetic.
+Increasing the Legendre order to 90 changes each plotted $D_h$
+by less than $5\times10^{-13}$ and changes the remote densities
+over the plotted interval by less than $3\times10^{-9}$ in relative
+value. These comparisons test quadrature consistency of the finite trial
+function.
+
+The value in \eqref{eq:trialvalue} is independently enclosed by
+\texttt{trial\_check.py}, using exact rational polynomial
+coefficients and 768-bit Arb ball arithmetic. At each rational
+radius, first expand the trial polynomial as
+$\sum_j P_j(\tau)L_j(y)$ where $y=2b'$.
+The Laguerre recurrence for multiplying by $y$,
+$y L_j=(2j+1)L_j-(j+1)L_{j+1}-j L_{j-1}$, gives the
+coefficients of both $(a+y/2)\sum_jP_j L_j$ and
+$(c+y/2)\sum_jP_j L_j$. Orthogonality in the weight $e^{-y}$
+reduces their product integral to a sum of products of those
+coefficients, a rational polynomial in $\tau$. The remaining
+integral, apart from the factor $e^{-4r}$, has the weight
+$e^{2r\tau}$. With $z=2r$, its moments
+$M_k=\int_0^1\tau^k e^{z\tau}\dd\tau$ satisfy
+$M_0=(e^z-1)/z$ and $M_k=(e^z-kM_{k-1})/z$ by integrating by
+parts; for $z=0$ take $M_k=1/(k+1)$.
+All coefficients and radii are rational. The exponentials and
+arithmetic are enclosed in balls to certify the sign at
+$h=37/1000$, $R=24$, $b=23/20$. No bound connecting the finite
+trial function to the exact ground-state density enters this
+interval calculation.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

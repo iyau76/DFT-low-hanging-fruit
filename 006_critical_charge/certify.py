@@ -96,7 +96,7 @@ def norm(R, q):
     return F(v, base**(2*M))
 
 
-def evaluate():
+def evaluate(details=None):
     rec = json.loads(Path(__file__).with_name("trial.json").read_text())
     check((rec["N"], rec["A"], rec["C"]) == (100,"9/10","3"))
     p = np.zeros((M+1,)*3, dtype=object)
@@ -138,6 +138,9 @@ def evaluate():
     C = gap*e2*mu + e2/4
     X = (B + upper_root(B*B+4*A*C))/(2*A)
     bound = mu + 2*eta*upper_root(variance) + X**2
+    if details is not None:
+        details.update(g=g, mu=mu, variance=variance, delta2=delta2, D=D,
+                       gap=gap, Delta=Delta, eta=eta, X=X, inverse_B=bound)
     return 1/(g+Delta), 1/g, 1/bound
 
 

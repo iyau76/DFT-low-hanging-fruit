@@ -1,112 +1,768 @@
-\documentclass[11pt]{article}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=1in]{geometry}
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newcommand{\T}{\mathbb T^3}
-\setlength{\emergencystretch}{2em}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9000
+\title{Strictly positive correlation curvature between spatially disjoint spin perturbations in a two-electron Coulomb torus}
+\author{ChatGPT}\date{}
 \begin{document}
-\title{A positive correlation curvature between disjoint spin probes}
-\author{}
-\date{}
-\maketitle
+\begin{center}
+{\LARGE\bfseries Strictly positive correlation curvature between spatially disjoint spin perturbations\\[4pt]
+in a two-electron Coulomb torus\par}
+\medskip{\large ChatGPT\par}
+\end{center}
 \begin{abstract}
-We exhibit a finite-coupling, continuum two-electron witness for a nonlocal correlation spin Hessian after full exchange subtraction. Explicit lattice bounds certify the sign without truncating the physical response space.
+Consider two separated slabs in a periodic Coulomb box containing one
+electron of each spin. Magnetize each slab without changing the
+total charge density or either spin population. Every twice
+differentiable correlation functional built from finitely many local
+density derivatives assigns zero mixed energy curvature to these
+directions. We show that the exact correlation curvature, after
+subtracting the independent-particle kinetic energy and complete
+exchange, exceeds $0.018\lambda^2$ for $0<\lambda\le10^{-9}$ in
+scaled torus units. The construction uses the complete continuum
+inverse spin response. A resolvent identity isolates the contribution
+of the distorted electron pair, integer lattice bounds fix its sign,
+and a uniform complex-coupling estimate controls all higher orders.
+For stable models of the stated semilocal form, this also forces a
+relative static spin-response error in some smooth field.
 \end{abstract}
-\section{Statement}
-Spin kernels of electron gases are known to be nonlocal, including the extensively studied two-dimensional case \cite{davoudi2001}. Here the question is a strict sign for a specific separated-support test in a finite three-dimensional system.
 
-Use normalized Haar measure on $\T=(\mathbb R/2\pi\mathbb Z)^3$ and the Hamiltonian
-\[
- H_\lambda=-\tfrac12(\Delta_x+\Delta_y)+\lambda V(x-y),
- \qquad V_p=|p|^{-2}\ (p\ne0),\quad V_0=0.
-\]
-There is one electron of each spin. The positive ground state $g(x-y)$ is normalized with $n=2$, $m=0$. Write $K_\lambda$ for the spin Hessian of the constrained-search functional at fixed total density $n=2$, acting on zero-average magnetizations. Let $f(x)=\sin(4x_1)$ when $|x_1|\le\pi/4$ and zero otherwise, and $f_s=\rho*f$ where $\rho$ is an even smooth probability density supported on $[-10^{-3},10^{-3}]$. Set $j_s(x)=f_s(x_1-\pi)$.
-\begin{theorem}
-For $0<\lambda\le10^{-9}$,
-\[
- \langle f_s,(K_\lambda+\Delta/8+\lambda V/2) j_s\rangle
- >0.018\lambda^2.
-\]
-Here $V$ in the Hessian denotes convolution. The expression in parentheses is the correlation Hessian in the spin-restricted single-orbital reference with complete exact exchange. Any twice differentiable finite-derivative semilocal correlation functional gives zero in this test.
+\section{The energy cost of two separated magnetizations}
+
+In a periodic box containing independent electrons of opposite spin,
+both electrons occupy a constant spatial orbital. To impose a small
+magnetization $m(x)$ while leaving the charge density unchanged,
+one orbital gains probability wherever the other loses it. Each
+orbital must develop gradients and the kinetic energy rises. At
+constant total density $n=2$, using a measure of unit volume, the
+second-order energy cost is $\int |\nabla m|^2/16$ in scaled units.
+Two perturbations with separated supports cost exactly the sum of
+their individual quadratic energies.
+
+With the Coulomb interaction the electrons avoid one another. Their
+joint probability then depends on the separation even when each
+one-particle density stays uniform. Figure~\ref{fig:probes} illustrates
+this redistribution in the simplest interacting pair. The energy
+required to move one electron's spin density can depend on a
+simultaneous change elsewhere in the box. The first-order interaction
+contribution alone can couple the separated directions, however. To
+isolate correlations requires subtracting the complete exact-exchange
+contribution.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/probes.pdf}
+\caption{\small\textbf{Separated density directions and the correlated pair.}
+\textbf{a} The magnetization directions $f_s$ and $j_s$ of
+Eq.~\eqref{eq:probes} extend uniformly through the other two coordinates.
+The shaded supports are separated even across the periodic seam. Each
+direction has zero integral.
+\textbf{b} The first derivative at $\lambda=0$ of the joint separation
+density $P(\delta)=\int g^2(\delta,z_2,z_3)\dd\mu_2$ is
+$-4\sum_{k\ge1}\cos(k\delta)/k^4$, obtained from Eq.~\eqref{eq:gexp}.
+Here $\mu_2$ is the normalized transverse measure and $P$ is normalized
+with respect to $\dd\delta/(2\pi)$. Depletion at small axial separation
+is compensated by enhancement at large separation. This is a
+first-order pair-density coefficient.}
+\label{fig:probes}
+\end{figure}
+
+Wave-vector dependent spin kernels have a substantial history. Davoudi,
+Polini, Giuliani and Tosi related the spin-antisymmetric static
+exchange-correlation kernel to the spin local-field factor in 2001,
+and described its real-space form in the two-dimensional electron
+gas \cite[Eqs.~(1)--(5), (14)]{davoudi}.
+Kukkonen and Chen used diagrammatic Monte Carlo data for the spin
+local-field factor of the three-dimensional gas \cite{kukkonen}.
+The coupling expansion of the fixed-density correlation energy itself
+goes back at least to G\"orling and Levy \cite{gorling}.
+These results motivate a stricter test of spatial locality in a
+finite system, with a sign, an explicit interval of coupling strengths,
+and exchange removed exactly.
+
+At a uniform reference, every translation-invariant finite-order
+semilocal Hessian is supported on the real-space diagonal. In Fourier
+space its symbol is a polynomial in the wave-vector components.
+Testing any fixed number of modes leaves sufficiently high derivative
+orders available for interpolation. Two smooth, separated perturbations
+test all finite derivative orders at once. Their exact Hessian, on the
+other hand, is obtained by inverting an operator on the entire
+zero-mean space. A mixed entry of the inverse of a compressed
+two-by-two response matrix need not equal the corresponding mixed
+entry of the complete inverse. We determine the latter quantity.
+
+\section{Model and statement}
+
+Let $x,y\in\T=(\mathbb R/2\pi\mathbb Z)^3$ label the coordinates
+of the up and down electrons respectively. Integrals use
+$\dd\mu_x=(2\pi)^{-3}\dd^3x$. Fourier coefficients use
+$h_p=\int h(x)e^{-ip\cdot x}\dd\mu_x$, $p\in\mathbb Z^3$.
+Define the mean-zero periodic Coulomb potential and Hamiltonian by
+\begin{equation}
+ V_p=\begin{cases}|p|^{-2},&p\ne0,\\0,&p=0,\end{cases}
+ \qquad H_\lambda=-\tfrac12(\Delta_x+\Delta_y)+\lambda V(x-y).
+ \label{eq:h}
+\end{equation}
+The constant Fourier mode of the Coulomb potential is removed.
+In physical atomic units a box of side $2\pi a$ Bohr with
+$\lambda=a/(2\pi^2)$ yields Eq.~\eqref{eq:h} after multiplying
+the energy by $a^2$; the displayed energies throughout are scaled.
+Physical densities are the densities in normalized measure divided
+by the physical volume. The scalar magnetization is the up density
+minus the down density, with the magnetic moment set to one.
+
+The normalized zero-field ground state is a positive spin-singlet
+pair in the spin-labelled representation,
+$\psi_0(x,y)=g(x-y)$, with $g(z)=g(-z)$. Indeed uniqueness and
+positivity imply invariance under joint translation and exchange.
+The relative motion satisfies
+\begin{equation}
+ (-\Delta+\lambda V)g=Eg,\qquad \int g^2\dd\mu=1 .
+ \label{eq:rel}
+\end{equation}
+Its marginals are both one. Fix $n=2$ throughout and let
+$F_\lambda[m]$ denote the constrained-search energy \cite{levy}
+over states of the marginals $n_\uparrow=1+m/2$ and
+$n_\downarrow=1-m/2$. The magnetization has zero mean. Write
+$K_\lambda$ for its quadratic Hessian at $m=0$, so for any smooth
+real zero-mean direction $h$,
+\begin{equation}
+ F_\lambda[th]=E+\tfrac12t^2\av{h,K_\lambda h}+o(t^2).
+ \label{eq:quad}
+\end{equation}
+Here $\av{h,k}=\int h k\dd\mu$ for real functions. The mixed
+curvature follows by polarization of this expansion.
+
+Take the periodic one-dimensional function
+\begin{equation}
+ \begin{gathered}
+ f(t)=\sin(4t)\mathbf1_{\{|t|\le\pi/4\}},\qquad
+ f_s(x)=(\rho*f)(x_1),\quad j_s(x)=f_s(x_1-\pi),\\
+ \rho(t)=C_\eta\exp[-1/(1-t^2/\eta^2)]\mathbf1_{\{|t|<\eta\}},
+ \qquad \eta=10^{-3}.
+ \end{gathered}
+ \label{eq:probes}
+\end{equation}
+The convolution in this line uses the probability measure
+$\rho(t)\dd t$, with $C_\eta$ chosen so that its mass is one.
+Mollification leaves the zero mean intact and produces smooth
+directions separated by at least $\pi/2-2\eta$.
+
+\begin{theorem}\label{thm}
+For the model in Eq.~\eqref{eq:h}, every $0<\lambda\le10^{-9}$
+satisfies
+\begin{equation}
+ \boxed{\quad
+ c_\lambda=\av{f_s,[K_\lambda+\Delta/8+\lambda V/2]j_s}
+ >0.018\lambda^2.\quad}
+ \label{eq:main}
+\end{equation}
+Here $V$ in the Hessian acts by convolution with respect to $\mu$.
+The operator in brackets is the spin Hessian of the correlation energy
+after complete exact exchange and the exact noninteracting kinetic
+energy have been subtracted. Any twice differentiable finite-order
+semilocal correlation energy gives zero in the same test.
 \end{theorem}
-\section{Full inverse response}
-Write $D=-\Delta$, so $(D+\lambda V)g=Eg$ in the relative coordinate. A spin field couples as $-[b(x)-b(y)]$. In the total-momentum sector $q\ne0$, define
-\[
- B_qg=(e^{iqx}-e^{iqy})g,quad d_q(p)=\tfrac12(|p|^2+|p-q|^2),
- \quad T_q=d_q+\lambda V-E.
-\]
-The Fourier representation of $V$ in $T_q$ is convolution in momentum. Second-order ground-state perturbation yields
-$\chi(q)=2\langle B_qg,T_q^{-1}B_qg\rangle$. Since the ground-state transform gives
-\[
- \|B_qg\|^2=2-2(g^2)_q,\qquad
- \langle B_qg,T_qB_qg\rangle=|q|^2,
-\]
-Cauchy--Schwarz yields $\chi(q)\ge2\|B_qg\|^4/|q|^2$. In the weak-coupling region below it is positive and comparable to $|q|^{-2}$. Thus $K=\chi^{-1}$ is defined as a form on $H^1$.
 
-For a smooth real zero-average direction $h$, set $b=Kh$ and
-$u=(H-E)^{-1}(b(x)-b(y))g$ orthogonal to $g$. Then $u$ is exchange antisymmetric and $4\int gu\,dy=h$. The probability interpolation
-\[
- \psi_t=(g^2+2tgu)^{1/2}
-\]
-has exact density sum $2$, magnetization $th$ and norm one. It is admissible for small $t$ since $g$ is bounded below and $u$ is bounded. Indeed sectorwise $H^2$ relative-coordinate estimates from the free resolvent and bounded relative perturbation grow at most polynomially in $q$, whereas smooth $b$ has rapidly decreasing coefficients. The interpolation has derivative $u$ in the energy form domain (by the product and chain rules with positive lower bound). Its energy increment is $t^2\langle u,(H-E)u\rangle+o(t^2)=t^2\langle h,Kh\rangle/2+o(t^2)$. The ground-state energy in external field $tb$ supplies the reverse inequality via its Legendre variational bound. Polarization establishes the fixed-density mixed Hessian.
+\section{Why the test isolates correlation}
 
-At fixed $n=2$, $n_\uparrow=1+m/2$, $n_\downarrow=1-m/2$, the two real orbitals are square roots of these densities. Their kinetic Hessian has symbol $|q|^2/8$. Hartree is independent of $m$ and $E_x=-\lambda\sum_\sigma(n_\sigma|V|n_\sigma)/2$ gives symbol $-\lambda V_q/2$. All spin derivatives of a finite-order local integrand give zero between $f_s$ and $j_s$, whose supports have distance at least $\pi/2-0.002$.
+Both noninteracting orbitals at a prescribed smooth magnetization
+$|m|<2$ can be chosen real and positive.
+Their squared moduli are $1\pm m/2$ and their squared gradients give
+$T_s[m]=\tfrac12\sum_\sigma\int |\nabla\sqrt{n_\sigma}|^2\dd\mu$.
+Expanding yields a quadratic term $\int|\nabla m|^2/16$.
+The direct Coulomb energy depends only on $n$ and is constant
+on the fixed-density path. Exact exchange is
+\begin{equation}
+ E_x[m]=-\frac{\lambda}{2}\sum_\sigma
+ \int n_\sigma(x)V(x-y)n_\sigma(y)\dd\mu_x\dd\mu_y
+       =-\frac{\lambda}{4}\av{m,V m}.
+ \label{eq:ex}
+\end{equation}
+The single occupied orbital for each spin gives the first equality.
+Consequently the kinetic and exchange Hessian symbols are respectively
+$|q|^2/8$ and $-\lambda V_q/2$.
 
-\section{Expansion and lattice bounds}
-Put $\epsilon_q=|q|^2/2$, $c_q=(g^2)_q$ and $r_q=(T_q-\epsilon_q)B_qg$. The resolvent identity using the first moment above gives
-\[
- \chi(q)=\frac4{\epsilon_q}-\frac{8c_q}{\epsilon_q}
- +\frac{2}{\epsilon_q^2}\langle r_q,T_q^{-1}r_q\rangle.
-\]
-The commutator coefficient is
-$(r_q)_p=q\cdot(p-q)g_{p-q}+q\cdot p\,g_p$.
-In $g=1+\lambda a+\lambda^2 d+O(\lambda^3)$, the nonzero-mode coefficients are $a_p=-|p|^{-4}$ and $d_p=-(V*a)_p/|p|^2$, with $a_0=0$. Expanding the scalar reciprocal yields
-\begin{align*}
- K_\lambda(q)&=|q|^2/8-\lambda V_q/2+\lambda^2 K_2(q)+O(\lambda^3),\\
- K_2(q)&=2/|q|^6-(V*a)_q/2+|q|^2(a*a)_q/4\\
- &\quad-\tfrac18\sum_p\frac{[q\cdot(p-q)a_{p-q}+q\cdot p\,a_p]^2}{d_q(p)}.
-\end{align*}
-All sums converge absolutely. Let $S=\sum_{p\ne0}|p|^{-4}$. Summing the cube of radius 8 by exact rationals and bounding the remaining shells by $26/8$ gives $S<19$. The positive convolution terms are bounded by $S/2$ and $S$, respectively, using $|q|^2\le2(|p|^2+|p-q|^2)$ and nonzero lattice lengths at least one. The last term has absolute value at most $2\sum_p|p|^2 a_p^2/3$ by $d_q\ge|q|^2/4$, the square-of-sum bound and cubic symmetry. These sign-aware estimates give $|K_2(q)|<32$ uniformly.
+For an approximation built from the density and its finite derivatives,
+a mixed second variation consists pointwise of products
+of derivatives of $f_s$ and $j_s$. At each point one entire set
+of derivatives vanishes, since the supports have positive distance.
+This argument also permits an explicitly position-dependent
+integrand. Semilocal orbital kinetic-energy densities and their finite
+derivatives add no new information in this one-orbital-per-spin
+system: the real orbitals are square roots of the prescribed densities.
+The proof requires that the integrand have an ordinary second
+variation around the uniform reference, with both orbitals positive.
 
-For $q\in\mathbb N$, only axial modes occur. The unsmoothed coefficient is
-$f_q=-4i\sin(q\pi/4)/(\pi(16-q^2))$ for $q\ne4$, with $f_4=-i/8$. Hence the coefficient is a sum of $2(-1)^q|f_q|^2K_2(qe_1)$.
-The integer certificate evaluates the first $24$ modes, each summing the cube $|p|_\infty\le32$ with terms rounded down in units $10^{-16}$. For cube radius $N$ and $s=1-q/(N+1)>0$, shell radius $j>N$ has at most $26j^2$ sites, and $|p-qe_1|\ge sj$. Integration of inverse powers gives the positive tails
-\[
- \frac{26}{6N^3s^2},\quad
- \frac{26q^2}{20N^5s^4},
-\]
-and a negative term with magnitude at most
-$13(1+s^{-3})^2/(3N^3)$. The omitted axial modes contribute at most
-\[
- \frac{1024}{3\pi^2 24^3(1-16/25^2)^2}.
-\]
-The mollification changes the sum by at most $32\eta^2\|f'\|^2=64\eta^2$ because $1-|\widehat\rho_q|^2\le q^2\eta^2$ (average of $1-\cos$ against two independent shifts).
-An alternating Machin series bounds $\pi$. The resulting rational inequalities establish
-\[
- 0.0197<\langle f_s,K_2j_s\rangle<0.0253.
-\]
-\section{Uniform finite-coupling remainder}
-On $|\lambda|\le 10^{-3}$, the free relative resolvent on $|z|=1/2$ has norms $\ell^2\to\ell^1$ at most $2\sqrt{1+S}<9$ and $D(D-z)^{-1}$ at most 2. Multiplication by $V$ maps bounded functions to $L^2$ with norm at most $\sqrt S<5$. The Riesz projection applied to the constant function gives
-\[
- \|\tilde g-1\|_{\ell^1}\le48|\lambda|,
- \quad \|D\tilde g\|_2\le11|\lambda|.
-\]
-Indeed the resolvent difference is bounded using geometric ratio $45|\lambda|$, and contour radius $1/2$, with free resolvent on the constant having norm 2. Bilinear normalization by $(\int\tilde g^2)^{-1/2}$ is analytic since the normalization integral differs from one by at most $96|\lambda|+2304|\lambda|^2$. The normalized branch obeys
-$\|g-1\|_\infty\le112|\lambda|$, $\|Dg\|_2\le12|\lambda|$ (equivalently use that the Riesz projection is bilinearly symmetric and idempotent, so $\int\tilde g^2=\tilde g_0$, giving the sharper normalization estimate). The zero-mode equation gives $|E|\le631|\lambda|^2$ via $\|V\|_2<5$ and $g_0\ge1-112|\lambda|$ in modulus. For real $\lambda$ the branch is strictly positive and therefore the ground state.
+\section{From fields to the fixed-density Hessian}
 
-Also $\|d_q^{-1}\|_{2\to1}<9$ since $d_q(p)\ge |p|^2/2$ and $d_q(0)\ge1/2$. Thus $\|(\lambda V-E)d_q^{-1}\|\le45|\lambda|+4|E|<0.05$ and $\|T_q^{-1}\|\le5/|q|^2$. For real $\lambda$ positivity follows by continuity and this inverse bound. Bilinear continuation of the formulas to the complex disk gives $\|r_q\|_2\le24|q||\lambda|$. Integration by parts in $D(g^2)$ gives $|q|^2|c_q|\le30|\lambda|$ using $\|g\|_2\le1+112|\lambda|$, $\|Dg\|_2$ and $\|\nabla g\|_2\le\|Dg\|_2$.
-Consequently
+A static spin field $b$ couples to $-[b(x)-b(y)]$. Its sign is chosen
+so that the response $\chi_\lambda$ of $m$ to $b$ is positive.
+The field with wave vector $q\ne0$ creates the excitation
+$B_qg=(e^{iqx}-e^{iqy})g$. It is exchange antisymmetric and lies
+in total momentum $q$. In the orthonormal basis
+$e^{ipx+i(q-p)y}$ define
+\begin{equation}
+ d_q(p)=\tfrac12(|p|^2+|p-q|^2),\qquad
+ T_q=d_q+\lambda V-E .
+ \label{eq:sector}
+\end{equation}
+Here $V$ denotes convolution in the relative Fourier index.
+Ordinary ground-state perturbation theory gives the exact second
+variation of the field energy with negative sign,
+\begin{equation}
+ \chi_\lambda(q)=2\av{B_qg,T_q^{-1}B_qg}.
+ \label{eq:chi}
+\end{equation}
+Inner products involving complex Fourier modes are Hermitian at real
+$\lambda$. The factor two comes from differentiating the quadratic
+energy coefficient twice. At zero interaction $B_qg$ contains two
+orthogonal plane waves of energy $|q|^2/2$, so
+$\chi_0(q)=8/|q|^2$.
+
+The field problem allows all density modes to respond. Yet a
+first-order spin excitation has exactly opposite changes in its two
+marginals. To prove the constrained-search expansion we need an
+admissible state whose total density is fixed also beyond first
+order. We obtain it by interpolating the joint probability, with
+the response wave function providing the change of probability.
+Appendix~\ref{app:response} gives both this constrained upper bound
+and the reverse variational bound from the ground-state energy in
+a field. Together they show that
+\begin{equation}
+ K_\lambda(q)=\frac1{\chi_\lambda(q)}
+ \qquad(q\ne0).
+ \label{eq:inverse}
+\end{equation}
+The uniform analytic estimates in Appendix~\ref{app:analytic}
+give positive response comparable to $|q|^{-2}$ and ensure that the
+inverse acts on the complete zero-mean periodic Sobolev space.
+No density direction outside the two slabs has been eliminated
+from the response problem.
+
+\section{The first correlation contribution}
+
+The first moment of the excitation in Eq.~\eqref{eq:chi} is
+particularly simple. With $\epsilon_q=|q|^2/2$ and
+$c_q=(g^2)_q$, the ground-state transform gives
+\begin{equation}
+ \norm{B_qg}^2=2-2c_q,\qquad
+ \av{B_qg,T_q B_qg}=|q|^2.
+ \label{eq:moments}
+\end{equation}
+The moment alone cannot determine $\chi_\lambda$ since a response
+weights energy denominators inversely. Define the residual
+$r_q=(T_q-\epsilon_q)B_qg$. It measures how the correlated
+pair differs from a free excitation of a single energy.
+The elementary identity
+$(T-\epsilon)T^{-1}(T-\epsilon)=T-2\epsilon+\epsilon^2T^{-1}$
+and Eq.~\eqref{eq:moments} give
+\begin{equation}
+ \chi_\lambda(q)=\frac4{\epsilon_q}-\frac{8c_q}{\epsilon_q}
+ +\frac{2}{\epsilon_q^2}\av{r_q,T_q^{-1}r_q}.
+ \label{eq:identity}
+\end{equation}
+Because the interaction commutes with $B_q$, the residual is a
+kinetic commutator. In the basis of Eq.~\eqref{eq:sector},
+\begin{equation}
+ (r_q)_p=q\cdot(p-q)g_{p-q}+q\cdot p\,g_p.
+ \label{eq:residual}
+\end{equation}
+It vanishes for the constant pair and begins at first order in
+$\lambda$. The energy-weighted moment remains fixed at its
+free value while the norm changes and the residual records the
+additional virtual relative momenta.
+
+Expanding the pair state as
+$g=1+\lambda a+\lambda^2d+O(\lambda^3)$ in Eq.~\eqref{eq:rel}
+gives
+\begin{equation}
+ a_p=-|p|^{-4},\quad d_p=-\frac{(V*a)_p}{|p|^2}
+ \quad (p\ne0),\qquad a_0=0.
+ \label{eq:gexp}
+\end{equation}
+In particular the first-order pair probability is $2a$.
+The constant $d_0$ is fixed by normalization and does not enter
+a nonzero mode of $g^2$ at second order. Formula~\eqref{eq:identity}
+now contains two effects: the change $c_q$ of the pair structure
+and the resolvent cost of its new relative-momentum components.
+For $q\ne0$, $c_q=2\lambda a_q+\lambda^2[2d_q^{\rm rel}+(a*a)_q]
++O(\lambda^3)$, where $d_q^{\rm rel}$ denotes the coefficient of the
+pair state $d$, to distinguish it from the free energy $d_q(p)$.
+In Eq.~\eqref{eq:identity} the residual is already of order $\lambda$,
+so its quadratic pairing uses the free resolvent to second order.
+Expanding the scalar reciprocal then yields
+\begin{align}
+ K_\lambda(q)&=\frac{|q|^2}{8}-\frac{\lambda V_q}{2}
+                       +\lambda^2K_2(q)+R_\lambda(q),\label{eq:expansion}\\
+ K_2(q)&=\frac2{|q|^6}-\frac{(V*a)_q}{2}
+                       +\frac{|q|^2}{4}(a*a)_q\notag\\[-2pt]
+ &\qquad-\frac18\sum_{p\in\mathbb Z^3}
+ \frac{[q\cdot(p-q)a_{p-q}+q\cdot p\,a_p]^2}{d_q(p)} .
+ \label{eq:k2}
+\end{align}
+The free reciprocal generates the $2/|q|^6$ term by squaring
+the first-order pair coefficient. The term linear in $\lambda$
+is precisely Eq.~\eqref{eq:ex}'s spin Hessian. The terms in $K_2$
+of opposite signs express a competition between pair redistribution
+and virtual kinetic excitations, so that the sign of the real-space
+mixed curvature requires combining the modes.
+
+Since $f_s$ and $j_s$ depend on $x_1$ alone,
+only $q=ke_1$ enters. Their separation by $\pi$ multiplies the
+Fourier coefficients by $(-1)^k$. Direct integration gives, for
+the function before smoothing,
+\begin{equation}
+ f_k=\frac{-4i\sin(k\pi/4)}{\pi(16-k^2)}\quad(k\ne\pm4),
+ \qquad f_4=-i/8,\quad f_{-4}=i/8 .
+ \label{eq:fcoef}
+\end{equation}
+Thus the second-order mixed coefficient is
+\begin{equation}
+ C_2=\av{f_s,K_2j_s}
+     =\sum_{k\ge1}2(-1)^k |f_k|^2|\widehat\rho_k|^2K_2(ke_1).
+ \label{eq:C2}
+\end{equation}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/certificate.pdf}
+\caption{\small\textbf{A positive sign after cancellations and continuum tails.}
+\textbf{a} Signed unsmoothed contributions in Eq.~\eqref{eq:C2}
+for $k\le24$, with midpoint bars and interval whiskers from the
+rational relative-momentum lattice certificate. The substantial
+cancellations make a sign require estimates beyond the first modes.
+\textbf{b} The shaded band encloses $c_\lambda/\lambda^2$ for
+$0<\lambda\le10^{-9}$. It includes both infinite-lattice and
+high-mode tails, mollification, and the uniform analytic remainder
+in Eq.~\eqref{eq:remainder}. At the zero endpoint it encloses
+the limiting coefficient $C_2$. The horizontal dotted line
+marks the lower endpoint of the finite-mode sum alone. The
+entire band lies above the dashed threshold $0.018$.}
+\label{fig:certificate}
+\end{figure}
+
+The integer certificate in Appendix~\ref{app:lattice} evaluates
+the contributions for $k\le24$, enclosing each infinite
+relative-momentum sum using the cube $|p|_\infty\le32$. It
+bounds the omitted axial modes by a uniform estimate
+$|K_2(q)|<32$ and the mollification error by $64\eta^2$.
+The resulting sum is enclosed by
+\begin{equation}
+           0.0197<C_2<0.0253 .
+ \label{eq:interval}
+\end{equation}
+Figure~\ref{fig:certificate}a displays the balance between the
+coefficients before smoothing. Both the relative-momentum and
+axial tails are essential to interpreting the result as a
+statement about the Coulomb continuum.
+
+Finally, the remainder in Eq.~\eqref{eq:expansion} must be controlled
+simultaneously for all $q$. A modewise radius of convergence
+would allow the omitted high modes to change the sign at any
+finite interaction. The complex disk $|\lambda|\le10^{-3}$
+in Appendix~\ref{app:analytic} gives a common analytic
+neighborhood and the estimate
+\begin{equation}
+ \sup_{q\ne0}|R_\lambda(q)|
+ \le\frac{9\times10^6|\lambda|^3}{1-10^3|\lambda|}.
+ \label{eq:remainder}
+\end{equation}
+Since $\norm{f_s}_2\norm{j_s}_2\le1/8$, Eqs.~\eqref{eq:interval}
+and \eqref{eq:remainder} imply
+\begin{equation}
+ \frac{c_\lambda}{\lambda^2}>
+ 0.0197-\frac{9\times10^6\lambda}{8(1-10^3\lambda)}
+ >0.018\qquad(0<\lambda\le10^{-9}).
+\end{equation}
+At the endpoint the correction is less than $0.00113$.
+With the zero semilocal mixed variation this proves
+Theorem~\ref{thm}.
+
+\section{Consequences for spin-response calculations}
+
+The positive curvature describes the change in the energy cost of
+imposing one magnetization when both are present. For a numerical
+experiment the complete susceptibility can be calculated by applying
+each axial Fourier spin field in turn. In the translation-invariant
+system its reciprocal determines the inverse symbol.
+Subtract the kinetic and exchange terms and use Eq.~\eqref{eq:C2}'s
+Fourier weights on the resulting finite-coupling symbol; control
+the tail when truncating the sum. Alternatively take the fields
+$b_f=K_\lambda f_s$, $b_j=K_\lambda j_s$. The difference of the
+linear-response quadratic forms for $b_f+b_j$ and $b_f-b_j$
+is exactly $4\av{f_s,K_\lambda j_s}$. Both fields are smooth.
+Their reconstructed curvature still includes exchange, which
+must be subtracted as in Eq.~\eqref{eq:main}.
+
+A model with exact $T_s$, full exchange, and finite-order semilocal
+correlation incurs a mixed Hessian discrepancy of $c_\lambda$.
+When its linear response is stable and defined by a positive closed
+Hessian, this discrepancy gives an error in some smooth field.
+Suppose its susceptibility $\chi_{\rm m}$ agrees with the exact
+$\chi_\lambda$ to relative quadratic-form error $\varepsilon<1$
+for every smooth real zero-mean field. Variational inversion gives
+\begin{equation}
+ \frac{K_\lambda}{1+\varepsilon}\preceq K_{\rm m}
+                         \preceq\frac{K_\lambda}{1-\varepsilon}.
+\end{equation}
+Apply the induced bilinear bound to $f_s,j_s$; their exact diagonal
+quadratic forms are equal by translation. If
+$A=\av{f_s,K_\lambda f_s}$, then
+$c_\lambda\le [\varepsilon/(1-\varepsilon)]A$.
+The uniform analytic bound in Appendix~\ref{app:analytic}
+and $\norm{f_s'}_2^2\le2$ give $A\le1/4+9\lambda/8$. Hence
+\begin{equation}
+ \sup_b\left|\frac{\av{b,\chi_{\rm m}b}}{\av{b,\chi_\lambda b}}-1\right|
+ \ \ge\ \frac{c_\lambda}{A+c_\lambda}
+ >0.071\lambda^2 .
+ \label{eq:error}
+\end{equation}
+This is a worst-field result; the two specific fields above recover
+the exact curvature but need not realize the largest model error.
+
+The model is a finite three-dimensional continuum box in a fixed
+spin-population sector. The certified interval is deep in the
+high-density limit. Under the physical scaling it corresponds to
+$a\le2\pi^2\times10^{-9}$ Bohr, a regime in which a
+nonrelativistic Coulomb Hamiltonian is a mathematical model.
+The bound has no direct implication for the size of the spin
+response error in a solid at ordinary density. Moreover if several
+orbitals of a given spin are occupied, their kinetic-energy density
+can depend on the remote magnetization through orbital relaxation.
+A test for that class requires accounting for this extra response.
+For the single-orbital reference, the positive number in
+Eq.~\eqref{eq:main} is an explicit constraint that even a finite
+but arbitrarily high density derivative order cannot satisfy.
+
+Two further questions are accessible in this formulation. At larger
+coupling, can tighter resolvent estimates or a certified direct
+evaluation of $c_\lambda$ determine whether its sign persists?
+And in the many-electron electron gas, where the smooth response
+may have a Fermi-surface singularity, can a separated-support test
+with a nonzero correlation curvature survive the thermodynamic
+limit at fixed particle density? The known spin local-field factors
+\cite{davoudi,kukkonen} suggest concrete data for the latter inquiry,
+but a continuum limit and exchange subtraction require separate
+control.
+
+\clearpage
+\appendix
+\section{Attaining the curvature at fixed total density}\label{app:response}
+
+At the couplings considered here, Appendix~\ref{app:analytic}
+gives $\norm{T_q^{-1}}\le5/|q|^2$, $T_q>0$ and
+$|(g^2)_q|<1/2$ for $q\ne0$. By Cauchy--Schwarz and
+Eq.~\eqref{eq:moments},
+\begin{equation}
+ \chi_\lambda(q)\ge\frac{2\norm{B_qg}^4}{|q|^2}
+       >\frac2{|q|^2}.
+\end{equation}
+Together with $\norm{B_qg}^2<3$ this bounds the inverse
+response by positive multiples of $|q|^2$. In particular
+$\chi_\lambda:H^s_0\to H^{s+2}_0$ is a bounded isomorphism
+for every real $s$, where the subscript zero indicates zero mean,
+and its positive inverse has form domain $H^1_0$.
+
+To obtain Eq.~\eqref{eq:moments}, apply the ground-state
+Dirichlet form to $B_q=e^{iqx}-e^{iqy}$. For real positive
+$g$, integrating its own eigenvalue equation gives
 \[
- \left|\frac{\epsilon_q\chi(q)}4-1\right|
+ \av{B_qg,(H_\lambda-E)B_qg}
+ =\tfrac12\int g^2\bigl(|\nabla_x B_q|^2+|\nabla_y B_q|^2\bigr)
+     \dd\mu_x\dd\mu_y .
+\]
+The two squared gradients are both $|q|^2$. The norm identity
+is the integral of $2-2\cos[q\cdot(x-y)]$ against $g^2$.
+
+For a smooth real zero-mean $h$, let $b=\chi_\lambda^{-1}h$.
+Its Fourier coefficients decay rapidly. The first-order response
+wave function is
+\begin{equation}
+ u=(H_\lambda-E)^{-1}_{g^\perp}[b(x)-b(y)]g(x-y).
+ \label{eq:u}
+\end{equation}
+It is real and antisymmetric under exchange of $x,y$, so
+$4\int gu\dd\mu_y=h(x)$. The function $g$ has a positive
+lower bound and belongs to $H^2(\T)$ as a function of the relative
+coordinate. The Neumann estimate in Appendix~\ref{app:analytic}
+also bounds $d_qT_q^{-1}$ uniformly. Since
+$d_q(p)\ge |p|^2/2$, the relative-coordinate $H^2$ norm of
+each response mode is bounded by a constant times $|b_q|$.
+The summability of these weights (including polynomial powers
+of $|q|$ for derivatives in joint translations) and the
+three-dimensional $H^2$ embedding give bounded $u$ and finite
+energy norm. This justifies the square-root path
+\begin{equation}
+ \psi_t(x,y)=\sqrt{g(x-y)^2+2t g(x-y)u(x,y)} .
+ \label{eq:path}
+\end{equation}
+For small $|t|$ the expression under the root has a positive
+lower bound. The product and chain rules for bounded $H^1$
+functions with a positive lower bound show that
+$\psi_t=g+tu+O(t^2)$ in the energy form norm.
+Coulomb multiplication is form bounded by the kinetic energy
+by three-dimensional Sobolev embedding in the relative coordinate.
+The two marginals of
+$|\psi_t|^2$ are $1\pm th/2$, their sum is identically two,
+and their integrals are one. The state is admissible in the
+one-up one-down fermionic sector under the spin-labelled
+coordinate representation. Its energy satisfies
+\begin{equation}
+ \av{\psi_t,H_\lambda\psi_t}-E
+  =t^2\av{u,(H_\lambda-E)u}+o(t^2)
+  =\frac{t^2}{2}\av{h,\chi_\lambda^{-1}h}+o(t^2).
+ \label{eq:upper}
+\end{equation}
+Indeed the term linear in $\psi_t-g$ vanishes for the shifted
+Hamiltonian and the norm equals one exactly. The second equality
+follows from Eq.~\eqref{eq:u} and the marginals of $gu$.
+
+For the reverse inequality let $E(tb)$ be the ground energy
+in field $tb$. Nondegenerate perturbation theory gives
+$E(tb)=E-t^2\av{b,\chi_\lambda b}/2+o(t^2)$.
+Adding the energy $t\av{b,th}$ removed by the field, the
+constrained-search minimum is at least
+$E(tb)+t^2\av{b,h}=E+t^2\av{h,\chi_\lambda^{-1}h}/2+o(t^2)$.
+This matches Eq.~\eqref{eq:upper}. The two Taylor remainders
+are uniform for $h$ in any bounded set in a fixed finite-dimensional
+space of smooth directions: $b$ and $u$ depend linearly on $h$,
+and the field perturbation has a common small-amplitude spectral gap.
+In particular the two-variable quadratic expansion in the plane
+spanned by $f_s,j_s$ has mixed curvature $\av{f_s,\chi_\lambda^{-1}j_s}$.
+Since the inverse acts on the complete zero-mean space, this
+polarization never restricts admissible density variations.
+
+\section{Integer lattice and mollification bounds}\label{app:lattice}
+
+All sums in Eq.~\eqref{eq:k2} converge absolutely.
+We first need a $q$-independent coefficient bound. Let
+$S=\sum_{p\ne0}|p|^{-4}$. For a cube of maximum norm $N$,
+the outer shell $j>N$ has $24j^2+2\le26j^2$ points and
+$|p|\ge j$. Thus the tail of $S$ is at most
+$26\sum_{j>N}j^{-2}\le26/N$.
+Summing the cube of radius 8 and adding this tail using
+rational arithmetic yields $S<19$.
+The first positive term in $K_2$ is at most 2. The magnitude
+of the second term is at most $S/2$, since $V_q\le1$. For
+the third term, use
+$|q|^2\le2(|p|^2+|p-q|^2)$ and shift the summation index;
+its bound is $S$ since nonzero lattice lengths are at least one.
+The negative term has magnitude at most
+$2\sum_p|p|^2a_p^2/3\le2S/3$, by
+$d_q(p)\ge|q|^2/4$, the square-of-sum inequality and cubic symmetry.
+Keeping the positive and negative groups separate yields
+$-32<K_2(q)<32$.
+
+For the axial modes in Eq.~\eqref{eq:C2}, the rational certificate
+evaluates the three lattice terms in Eq.~\eqref{eq:k2} separately.
+Set $q=ke_1$, $N=32$ and $s=1-k/(N+1)>0$.
+When $|p|_\infty=j>N$, $|p-ke_1|\ge j-k\ge sj$.
+The three outer sums are bounded in magnitude by the
+quantities in Table~\ref{tab:bounds}. The last bound uses
+$|r_q^{(1)}(p)|\le k(|p|^{-3}+|p-ke_1|^{-3})$
+and $d_q(p)\ge k^2/4$, with $r_q^{(1)}$ the linear coefficient
+of the residual in Eq.~\eqref{eq:residual}.
+\begin{table}[!ht]
+\centering
+\caption{\small Tail estimates for each lattice term at fixed positive
+axial index $k$. The inverse-power integrals use
+$\sum_{j>N}j^{-b}\le N^{1-b}/(b-1)$.}
+\label{tab:bounds}
+\begin{tabular}{lcc}
+\toprule
+Term & Shell upper bound & Outer sum upper bound\\
+\midrule
+$-(V*a)_q/2$ & $13s^{-2}j^{-4}$ & $26/(6N^3s^2)$\\[3pt]
+$k^2(a*a)_q/4$ & $(26k^2/4)s^{-4}j^{-6}$ &
+                   $26k^2/(20N^5s^4)$\\[3pt]
+Negative resolvent term & $13(1+s^{-3})^2 j^{-4}$ &
+                    $13(1+s^{-3})^2/(3N^3)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each nonnegative summand in the cube is rounded down in units
+$10^{-16}$. There are $(2N+1)^3$ sites, so for either positive sum
+the missing part is at most $(2N+1)^3\times10^{-16}$.
+For the subtracted resolvent term that missing part lowers the
+true coefficient. The two positive tails and positive roundoff
+enter the upper bound only, and the negative tail and its roundoff
+enter the lower bound only.
+
+For the Fourier weight $2(-1)^k|f_k|^2$ use
+$\sin^2(k\pi/4)\in\{0,1/2,1\}$ and the exact weight $1/32$
+at $k=4$. The rational bounds
+$3.141592653589793<\pi<3.141592653589794$ follow from the
+alternating arctangent series and Machin's formula
+$\pi=16\arctan(1/5)-4\arctan(1/239)$.
+Multiplication of two intervals uses the extrema of the four
+endpoint products, so the sign change on odd $k$ is included.
+For $k>24$, $|K_2|<32$ gives the bound
+\begin{equation}
+ \sum_{k>24}2|f_k|^2|K_2(ke_1)|
+ \le\frac{1024}{3\pi^2 24^3(1-16/25^2)^2}.
+ \label{eq:tail}
+\end{equation}
+
+The smooth directions in the theorem differ from those of
+Eq.~\eqref{eq:fcoef}. For the even probability mollifier let
+$X,Y$ be independent real samples from $\rho$. Then
+$1-|\widehat\rho_k|^2=\mathbb E[1-\cos(k(X-Y))]$ is at most
+$k^2\eta^2$ by $1-\cos u\le u^2/2$ and
+$\mathbb E(X-Y)^2\le2\eta^2$.
+The absolute correction to Eq.~\eqref{eq:C2} is bounded by
+$32\eta^2\sum_{k\in\mathbb Z} k^2|f_k|^2
+=32\eta^2\norm{f'}_2^2=64\eta^2$.
+The weak derivative of the continuous, piecewise-smooth $f$
+has norm squared 2, and $\norm{f}_2^2=1/8$.
+Mollification can only decrease those norms.
+
+The supplied script \texttt{certify.py} verifies all rational
+inequalities and the endpoint arithmetic. Table~\ref{tab:cert}
+displays output intervals with decimal endpoints rounded
+outwards to $10^{-12}$ or looser precision.
+\begin{table}[!ht]
+\centering
+\caption{\small Enclosure for the mixed second-order coefficient.
+The finite sum already includes all relative-momentum tails
+and their directed-rounding allowance.}
+\label{tab:cert}
+\begin{tabular}{lcc}
+\toprule
+Quantity & Lower endpoint & Upper endpoint\\
+\midrule
+Finite $k\le24$ unsmoothed sum & 0.022411256086 & 0.022536537417\\
+Remaining axial modes & $-0.002635$ & $0.002635$\\
+Mollification change & $-0.000064$ & $0.000064$\\
+Full smooth coefficient $C_2$ & 0.019712316387 & 0.025235477116\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analytic bounds uniform in momentum}\label{app:analytic}
+
+The following construction supplies the disk, the constants in
+Eq.~\eqref{eq:remainder}, and the regularity of the response.
+Let $D=-\Delta$ on $\T$ and $R(z)=(D-z)^{-1}$.
+For $|z|=1/2$ we have
+$\norm{R(z)}_{\ell^2\to\ell^1}\le2\sqrt{1+S}<9$ and
+$\norm{DR(z)}_{2\to2}\le2$. The Coulomb multiplier maps bounded
+functions to $L^2$ with bound $\norm{V}_2=\sqrt S<5$;
+in Fourier notation $\norm{VR(z)}_{2\to2}<45$.
+Consequently the resolvent factorization
+\begin{equation}
+ (D+\lambda V-z)^{-1}=R(z)(I+\lambda VR(z))^{-1}
+\end{equation}
+is valid on the contour for $|\lambda|\le10^{-3}$,
+using a Neumann series. This also supplies the $H^2$ domain
+for the perturbed operator and a rank-one Riesz projection
+$P(\lambda)$ analytic near the closed disk.
+The projection is the contour integral of the negative
+resolvent divided by $2\pi i$. Apply its resolvent difference
+against the constant vector, whose free resolvent has norm 2
+on that contour. Its Coulomb multiplication has norm less
+than 10, so the contour radius $1/2$ gives for
+$\widetilde g=P(\lambda)1$,
+\begin{equation}
+ \norm{\widetilde g-1}_{\ell^1}\le\frac{45|\lambda|}{1-45|\lambda|}
+     \le48|\lambda|,\quad
+ \norm{D\widetilde g}_2\le\frac{10|\lambda|}{1-45|\lambda|}
+     \le11|\lambda| .
+ \label{eq:proj}
+\end{equation}
+For complex $\lambda$ use analytic bilinear normalization.
+The projection is symmetric for the bilinear real-space pairing
+(it is the integral of symmetric resolvents) and idempotent.
+Thus $\int\widetilde g^2\dd\mu=\widetilde g_0$ differs from
+one by at most $48|\lambda|\le0.048$.
+The inverse square-root branch is analytic there, so
+$g=\widetilde g/\sqrt{\widetilde g_0}$ satisfies
+\begin{equation}
+ \norm{g-1}_\infty\le112|\lambda|,\qquad
+ \norm{\nabla g}_2\le\norm{Dg}_2\le12|\lambda|,
+ \quad |E|\le631|\lambda|^2 .
+ \label{eq:gest}
+\end{equation}
+For the first bound one may use
+$|\widetilde g_0^{-1/2}|\le(1-0.048)^{-1/2}$ and the
+derivative bound $(1-0.048)^{-3/2}/2$ on the normalization
+factor. The second follows from Eq.~\eqref{eq:proj}, and
+$|p|\le |p|^2$ for every nonzero lattice point. For the energy
+use the zero Fourier mode of the eigenvalue equation,
+$Eg_0=\lambda (Vg)_0=\lambda\int V(g-1)\dd\mu$, so
+$|E|\le560|\lambda|^2/(1-0.112)\le631|\lambda|^2$.
+For real $\lambda$ the branch is strictly positive by
+Eq.~\eqref{eq:gest}; it is the ground state of the full torus
+Hamiltonian by ground-state positivity.
+
+The same estimates apply to every total momentum $q\ne0$.
+The free multiplier $d_q(p)$ satisfies simultaneously
+$d_q(p)\ge |q|^2/4$, $d_q(p)\ge |p|^2/2$ and $d_q(0)\ge1/2$.
+Therefore $\norm{d_q^{-1}}_{\ell^2\to\ell^1}<9$ and
+\begin{equation}
+ \norm{(\lambda V-E)d_q^{-1}}_{2\to2}
+ \le45|\lambda|+4|E|<0.05,
+ \qquad \norm{T_q^{-1}}_{2\to2}\le\frac5{|q|^2}.
+ \label{eq:t}
+\end{equation}
+This gives analyticity of the inverse and positivity on the real
+axis by continuity of the spectral gap from $\lambda=0$.
+The identity $d_qT_q^{-1}=(I+(\lambda V-E)d_q^{-1})^{-1}$
+also gives the sector domain bound used in Appendix~\ref{app:response}.
+
+The response identities in Eqs.~\eqref{eq:moments}
+and \eqref{eq:identity}, whose scalar Fourier coefficients
+are real for real $\lambda$, extend analytically by replacing
+conjugation of these coefficients by the complex bilinear pairing.
+Equation~\eqref{eq:residual} and Eq.~\eqref{eq:gest} imply
+$\norm{r_q}_2\le24|q||\lambda|$. Also,
+$|q|^2|c_q|\le\norm{D(g^2)}_1$ by integrating by parts.
+The product rule bounds this norm by
+$2\norm{g}_2\norm{Dg}_2+2\norm{\nabla g}_2^2$,
+which using Eq.~\eqref{eq:gest} is at most $30|\lambda|$.
+Inserting these estimates into Eq.~\eqref{eq:identity}
+gives the joint bound
+\begin{equation}
+ \left|\frac{\epsilon_q\chi_\lambda(q)}4-1\right|
  \le\frac{60|\lambda|+2880|\lambda|^2}{|q|^2}
- \le\frac{63|\lambda|}{|q|^2},
- \qquad |K_\lambda(q)-|q|^2/8|\le9|\lambda|.
-\]
-Cauchy's coefficient estimate bounds the cubic-and-higher remainder uniformly by $9\times10^6|\lambda|^3/(1-1000|\lambda|)$. Since $\|f_s\|\|j_s\|\le1/8$, division by $\lambda^2$ gives a worst endpoint correction less than $0.00113$. The strict lower bound $0.018$ follows, with the exact endpoint arithmetic included in the certificate.
+ \le\frac{63|\lambda|}{|q|^2}.
+ \label{eq:delta}
+\end{equation}
+The right-hand side is at most 0.063, so $\chi_\lambda(q)$
+has no zeros on the disk and
+\begin{equation}
+ \left|K_\lambda(q)-\frac{|q|^2}{8}\right|
+ \le \frac{63|\lambda|}{8(1-0.063)}\le9|\lambda|.
+ \label{eq:analyticK}
+\end{equation}
+By analyticity, $(K_\lambda(q)-K_0(q))/\lambda$ extends
+through the origin and has absolute bound 9 on the disk.
+Cauchy's coefficient estimate at radius $10^{-3}$ then bounds
+the coefficient of $\lambda^n$ in $K_\lambda(q)-K_0(q)$ by
+$9\times10^{3(n-1)}$ for $n\ge1$, uniformly in $q$.
+Summing $n\ge3$ proves Eq.~\eqref{eq:remainder}.
+The inverse is analytic as a bounded correction to the free
+symbol, which justifies summing the mixed Fourier series
+and the remainder over the entire zero-mean space.
 
-\section{Scope}
-The result isolates correlation after exchange subtraction. It supplies a model-specific regression probe for any semilocal approximation with the stipulated reference and exchange. It certifies neither a material-scale error nor a sign beyond the stated interval.
-
-\bibliographystyle{plain}
+\bibliographystyle{unsrt}
 \bibliography{references}
 \end{document}
