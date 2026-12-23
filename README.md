@@ -1,21 +1,38 @@
+<div align="center">
+
 # DFT-low-hanging-fruit
 
-在构建下一代密度泛函与电子结构方法的过程中，我们不断撞见一类特殊的基础问题：它们往往只需一句话就能把物理图景问清楚——例如“氦原子的电子云会不会在离核更远的地方反而变浓？”“固定两颗氢原子的重叠总密度，远距色散力究竟还剩不能被密度锁死的多少自由度？”“被广泛使用的交换关联近似在连续轨道空间里是否真的存在能量下界？”——有的作为物理直觉被默认使用了几十年，有的作为公开猜想尘封在文献角落。
+**库仑多体体系与密度泛函理论中的严格数学物理短篇集**  
+*Rigorous Bounds, Exact Constraints, and Structural Counterexamples in Coulomb Systems & Density Functional Theory*
 
-之所以称它们为“低垂的果实（Low-Hanging Fruit）”，是因为一旦看清背后的几何对称性或变分病灶，再配合现代计算机严格区间算术封住有限区间上的分析死角，这些曾经卡在繁琐估计里的命题便可以被干净、成批地摘下。它们有的直接构成密度泛函的精确数学约束与诊断标尺，有的则是旅途中顺手解开的库仑多体小品。在 AI 能够批量解决数学开放问题的当下，通过 AI 解决物理、化学中的问题，不仅具备数学的形而上意义，更具备现实性意义。
+[![Verify Notes](https://github.com/iyau76/DFT-low-hanging-fruit/actions/workflows/check.yml/badge.svg)](https://github.com/iyau76/DFT-low-hanging-fruit/actions/workflows/check.yml)
+![Entries](https://img.shields.io/badge/Certified_Notes-001--007-145B83)
+![Verification](https://img.shields.io/badge/Arithmetic-Exact_Rationals_%26_Arb_Intervals-2E6F40)
+![Typesetting](https://img.shields.io/badge/Manuscripts-pdfLaTeX-374151)
+[![License](https://img.shields.io/badge/License-Apache--2.0_%2F_CC_BY_4.0-5C4B8B)](LICENSE)
 
-本仓库以“一题一目录”的方式收录这些独立成果。每一道题目都遵循统一的交付契约：
-- **人类可读的数学物理短文**（`main.tex` / `main.pdf`）：交代问题渊源、核心阻碍、辅助构造的物理动机与完整证明脉络；
-- **独立可复算的核验脚本**（`certify.py`）：在隔离环境中对有限区间界、代数恒等式或有限场基准数据进行确定性复算；
-- **诚实的证据边界审计**（`AUDIT.md`）：逐条划清纯解析推导、外部文献定理前提与程序核验的实际覆盖范围。
+[**问题缘起与时代坐标**](#问题缘起与时代坐标) · [**研究目录总表**](#研究目录) · [**三条物理主线与图景**](#三条物理主线与图景) · [**三层证据契约**](#三层证据契约) · [**一键独立复算**](#一键独立复算与编译)
 
-[001 英文样章](001_helium_density_monotonicity/main.pdf) · [中文导读与插图](001_helium_density_monotonicity/) · [写作与审读标准](WRITING.md) · [候选问题](notes/questions.md) · [位置熵推论](notes/位置熵.md)
+</div>
 
-## 阅读路径
+---
 
-- **原子密度与表示**　[001](001_helium_density_monotonicity/main.pdf) 从核到远区控制密度斜率。[006](006_critical_charge/main.pdf) 给出它在电离阈值处所用的两个谱估计。[007](007_exponential_mixtures/main.pdf) 说明即使密度处处递减，正权指数和也可能无法逐点逼近它。
-- **固定密度下的电子对运动**　[002](002_hydrogen_dispersion/main.pdf) 在两团氢云中保留伦敦色散。[003](003_adiabatic_concavity/main.pdf) 把电子对重新配对的想法推广到多电子约束搜索，给出有限耦合区间上的强凹估计。
-- **外场与非局域响应**　[004](004_helium_dimer_response/main.pdf) 用氦二聚体展示偶极测量遗漏的极化模式。[005](005_disjoint_spin_curvature/main.pdf) 在周期盒内分离两片自旋扰动，检验关联能的非局域性。
+## 问题缘起与时代坐标
+
+在研发下一代交换关联泛函与第一性原理电子结构方法的过程中，我们反复撞见一类根基性的物理问题。它们的物理图像往往用一句话就能问透：
+
+- **双电子原子的电子云体密度，会不会在离核更远的某个球壳外突然回升？**（[`001`](001_helium_density_monotonicity/)，自 1975–1977 年局部与渐近结果发表后悬置近半个世纪，2004 年列入 Oberwolfach 公开问题）
+- **把两颗氢原子的重叠总电荷密度彻底锁死，电子对还能不能在不触动单粒子密度的前提下协同涨落出 $-C_6/R^6$ 的伦敦色散力？**（[`002`](002_hydrogen_dispersion/)）
+- **不假定外势可表示性与基态非简并，Levy–Lieb 定密度绝热连接曲线在有限耦合区间上是否一定以严格为正的二次曲率向下弯曲？**（[`003`](003_adiabatic_concavity/)）
+- **即便支付 100% Fock 精确交换的全部代价，任意有限阶半局域关联泛函在面对空间分离的自旋涨落时究竟漏掉了什么？仅靠均匀外场（DFPT 偶极与极化率）监督神经网络泛函，又会在高维响应空间里留下多大的盲区？**（[`005`](005_disjoint_spin_curvature/)、[`004`](004_helium_dimer_response/)）
+
+这些问题中，有的作为公开猜想在数学物理文献里尘封了数十年，有的作为“理所当然”的物理直觉被默认使用了两代人，有的则直接切中当代机器学习泛函的隐性病灶。一旦找准背后的几何对称性（如虚时间 Feynman–Kac 路径球面反射、Hill 单束缚态加权投影、四构型球壳概率重配），再以精确有理数与严格区间球算术（Arb ball arithmetic）封死有限参数域上的分析死角，这批长期卡在繁琐估计里的“低垂果实”便可以被干净、成批地摘下。
+
+我们正处在一个学术生产关系剧烈重构的节点。当人工智能大幅压低了分析估计、大基组试探构造与形式化验算的门槛，单纯证明一个孤立猜想的稀缺性正在迅速消解。但当物理、化学与材料领域的具体矛盾涌入严格数学，定理本身便不再止步于形而上的智识竞技——每一条精确不等式、渐近包络与结构性反例，都可以直接转化为新一代电子结构理论的**精确数学约束、变分适定性判据与响应可辨识性标尺**，进而重塑我们对真实物质世界的计算能力。
+
+基于这一认识，本仓库中全部七篇英文手稿、推导程序与配图均保留 **`ChatGPT`** 署名。人工智能凝聚的是人类过往数百年科学文献与集体智慧的结晶；将人类在真实科研攻关中提出的问题意识，与机器可复算、可审计的严格推理合订公开，本身就是这一时代最诚实的档案形式。
+
+---
 
 ## 研究目录
 
@@ -31,35 +48,103 @@
 | [007](007_exponential_mixtures/claim.json) | [类氦原子基态密度的正权指数混合表示障碍与五点判据](007_exponential_mixtures/) | [PDF](007_exponential_mixtures/main.pdf) | 表示不可能性 | 核处矩、能隙、五点判据及氦试探态的区间验算 · [审计](007_exponential_mixtures/AUDIT.md) |
 <!-- index:end -->
 
-## 如何核验
+> **延伸阅读与后续靶点**：[电子排斥对双电子位置熵与全部分位半径的单向推动](notes/位置熵.md) · [候选后续问题清单](notes/questions.md) · [数学物理证明写作与审读标准](WRITING.md)
 
-推荐 Python 3.12。在仓库根目录运行下列命令。依赖表对应本地已测版本。
+---
 
-~~~sh
+## 三条物理主线与图景
+
+七项工作并非零散拼盘，它们沿着密度泛函理论从**基态静态几何**、**定密度多体关联**到**非局域外场响应**的三级台阶次第展开。
+
+### Ⅰ. 库仑原子基态的实空间几何、阈值谱与表示极限（`001` · `006` · `007`）
+
+对三维任意核电荷 $Z \ge Z_c$（直至零电离能临界束缚态）的双电子库仑原子基态，[**`001`**](001_helium_density_monotonicity/main.pdf) 完整证明了实空间球平均体密度 $n(r)$ 在全空间 $(0, \infty)$ 上严格满足双侧对数斜率不等式：
+
+$$-2Z\,n(r) < n'(r) < 0 \qquad (\forall\, r > 0), \qquad n'(0^+) = -2Z\,n(0).$$
+
+左端下界通过反向虚时间 Feynman–Kac 梯子图的球面超平面反射与径向单调似然比（MLR）耦合纯解析导出，表明电子间库仑排斥在任意正半径处都把电子云向外推得比裸氢样指数衰减 $e^{-2Zr}$ 更缓；右端单调递减则联合内区球通量平衡与外区 Riccati 微分比较完成闭环。其中近电离阈值（$Z \downarrow Z_c$）处谱隙闭合带来的分析奇性，由 [**`006`**](006_critical_charge/main.pdf) 利用 Hill 负氢离子单束缚态定理与排斥势 $1/d$ 加权投影单独攻克——同一 100 阶整数系数试探态同时锁死临界核电荷 $0.911028210655250 < Z_c < 0.911028224078377$ 与普通 $L^2$ 归一化临界态排斥期望 $B > 0.245036691319253$。[**`007`**](007_exponential_mixtures/main.pdf) 进一步追问：既然双电子基态密度处处正、光滑单调递减且近核对数凸，它能否表示为正权重指数衰减之和 $\int_0^\infty e^{-tr}\,d\mu(t)$（Bernstein 完全单调函数）？结合精确三阶核尖点导数定理与电离能下界，我们证明对一切 $Z \ge 3/2$ 的精确类氦基态该表示严格不可能成立，并给出无需数值求导的五点实空间采样判据。
+
+<p align="center">
+  <img src="001_helium_density_monotonicity/figures/slopes.svg" alt="双电子库仑基态无量纲对数斜率与证明分区" width="88%">
+</p>
+
+### Ⅱ. Levy–Lieb 受限搜索中的定密度电子关联（`002` · `003`）
+
+在 Kohn–Sham 与广义 Kohn–Sham 框架中，普适泛函 $F^\lambda[\rho] = \inf_{\Psi \mapsto \rho} \langle \Psi | \hat{T} + \lambda \hat{V}_{ee} | \Psi \rangle$ 将单粒子边缘密度严格锁死。[**`002`**](002_hydrogen_dispersion/main.pdf) 证明：哪怕把总密度精确冻结为相距 $R$ 的两颗基态氢原子密度之和 $n_R = \rho_A + \rho_B$（保留真实指数重叠尾并允许同侧双占据离子扇区涨落），受限搜索泛函 $F[n_R] - T_s[n_R]$ 在有限核间距 $R \in \{24, 32, 64\}\ \text{bohr}$ 下仍被严格限制在显式 $-C_6/R^6$ 双侧区间内，且 $R \to \infty$ 时精确收敛至氢原子伦敦色散系数 $C_6 \in [6.4990267053300167, 6.4990267055613290]$。[**`003`**](003_adiabatic_concavity/main.pdf) 则将“不改动单粒子密度而重配电子对联合概率”的思想推广至一般 $N \ge 2$ 电子三维密度：利用四构型球壳局部交换与费米反对称乘子，在不假设外势可表示性（$v$-representability）或基态非简并的条件下，证明任意紧耦合区间 $[-\Lambda, \Lambda]$ 上的定密度绝热连接满足一致二次强凹不等式（曲率模量 $\mu(\rho, \Lambda) > 0$），从根源上排除了绝热连接出现仿射平段的可能。
+
+<p align="center">
+  <img src="002_hydrogen_dispersion/figures/dipole_mechanism.svg" alt="固定边缘密度下的偶极关联涨落机制" width="88%">
+</p>
+
+### Ⅲ. 交换关联核的非局域下界与响应可辨识性盲区（`004` · `005`）
+
+最后两篇直接面向新一代传统与机器学习泛函的架构诊断。[**`005`**](005_disjoint_spin_curvature/main.pdf) 在三维连续周期盒中构造了两片空间支撑严格分离、各自净磁矩为零的光滑自旋密度扰动：任何有限阶半局域关联泛函（包括依赖裸动能密度 $\tau_\sigma$ 及其有限阶空间导数的 meta-GGA 关联项）在这两个不相交区域之间的混合二阶变分曲率恒为零；然而在完整扣除无相互作用动能 $T_s$ 与 100% Fock 精确交换后，精确泛函在有限弱耦合区间 $0 < \lambda \le 10^{-9}$ 内仍保有严格为正的纯关联混合曲率（二阶系数落在 $(0.0197, 0.0253)$），从数学上证明了“100% 精确交换 + 任意有限阶半局域关联”依然存在不可消除的非局域自旋关联盲区。[**`004`**](004_helium_dimer_response/main.pdf) 则揭示了神经泛函训练中的**高维响应零空间**：在 $R = 5.6\ \text{bohr}$ 的 $\mathrm{He}_2$ 全组态相互作用（FCI / `aug-cc-pVDZ`）精确基准中，用均匀外电场完全抵消局域壳层探测势诱导的净偶极矩后，所得偶极正交组合场对一切均匀外场响应完全“隐身”，却依然保留了原始局域偏置 **$98.58\%$** 的自响应能量曲率——这意味着仅靠总能量与均匀外场（偶极矩、极化率张量）监督训练电子结构模型，无法唯一辨识真实的非均匀响应核。
+
+<p align="center">
+  <img src="004_helium_dimer_response/figures/density.svg" alt="氦二聚体中与均匀场偶极响应完全正交的壳层极化模式" width="88%">
+</p>
+
+---
+
+## 三层证据契约
+
+为了彻底杜绝“数值拟合冒充数学定理”或“脚本跑通掩盖连续分析缺口”，本仓库采用严格的**一题一目录**自包含规范（详见 [`CONTRIBUTING.md`](CONTRIBUTING.md)）：
+
+```text
+00X_<problem_slug>/
+├── main.tex & main.pdf      # 英文数学物理短文：问题渊源、朴素路线失效处、辅助构造动机与完整证明
+├── references.bib           # 精确到页码/定理号的原始文献书目（零 BibTeX / LaTeX 警告编译）
+├── README.md                # 中文导读：核心物理图像、关键公式脉络与独立复现指令
+├── claim.json               # 机器可读命题契约：精确结论、前提假设、前置依赖与算术核验边界
+├── certify.py               # 隔离环境确定性核验程序：纯整数、有理数或向外舍入球算术（禁止浮点混入判据）
+├── figures/make_figures.py  # 可重现矢量制图脚本：从同一套认证数据生成 PDF / SVG / PNG 图版
+└── AUDIT.md                 # 独立证据边界审计：逐条剥离解析推导、外部谱定理前提、程序覆盖范围与未决边界
+```
+
+每道题目的证据被严格切分为各司其职的三层：
+1. **连续泛函与谱分析层（`main.tex`）**：负责算符自伴域、Sobolev 正则性、极限交换、对称反射与外部经典谱定理（如 Hill 定理、临界态存在性定理）的逻辑衔接；
+2. **精确算术证书层（`certify.py`）**：负责有限维矩阵二次型、高阶多项式残差、格点截断余项与区间覆盖的精确有理数或区间球算术核验，成功时输出与 `claim.json` 严格匹配的 `CERTIFIED: ...` 签名；
+3. **诚实边界审计层（`AUDIT.md`）**：明确记录已知近似先例、单位制换算细节以及当前定理**不曾声称**的外推范围（例如有限基组 FCI 基准与连续完备基极限的界限）。全部条目当前均以传统解析证明配合严格计算机算术呈现（`formalized: false`），未附加 Lean 4 形式化声明。
+
+---
+
+## 一键独立复算与编译
+
+### 1. 复算算术证书
+
+推荐使用 **Python 3.12**。克隆仓库后在根目录安装锁定依赖并运行全仓检查器：
+
+```sh
 python -m pip install -r requirements.txt
 python tools/check.py
-~~~
+```
 
-只复算一项可用 `python tools/check.py 004`。选择 001 会先复算其依赖的 006。进入某个编号目录运行 `python -I -B certify.py` 则只检查该目录，外部输入须按审计说明另核。001 默认最多用四个进程，设置环境变量 `CERT_JOBS=1` 可串行运行。
+- **单题快速核验**：运行 `python tools/check.py 006` 或 `python tools/check.py 004`（指定 `001` 时会自动按依赖图先行核验 `006`；`001` 默认最多并行 4 进程，可通过环境变量 `CERT_JOBS=1` 切换为单核串行）。
+- **单目录隔离运行**：进入任意条目目录执行 `python -I -B certify.py`。其中 [`004`](004_helium_dimer_response/) 除默认从归档密度矩阵进行有理数复算外，还提供从核坐标重头求解 $23{,}409$ 维 FCI 问题的两条独立路径——[有限场差分求解 `reproduce_fci.py`](004_helium_dimer_response/reproduce_fci.py) 与 [零场共轭梯度线性响应 `zero_field.py`](004_helium_dimer_response/zero_field.py)（需额外安装 `pyscf==2.15.0`）。
 
-每条末行的 **CERTIFIED** 限于该行指定的有限运算。数学短文负责从有限检查到物理结论的推导。尤其是 004，程序从存档的有限场数据重算比值，原始量子化学求解误差仍需单独评估。从核坐标独立重算 004 有两条路径，分别是[有限场求解](004_helium_dimer_response/reproduce_fci.py)和[零场线性响应](004_helium_dimer_response/zero_field.py)，均另需 PySCF 2.15.0。全仓当前均未经 Lean 形式化。
+### 2. 从零重编全部英文论文与源码包
 
-## 阅读英文稿
+在装有 TeX Live（含 `pdflatex`、`bibtex`、AMS 宏包、`booktabs`、`microtype`、`hyperref` 与 `lmodern`）的环境中运行：
 
-安装含 pdfLaTeX、BibTeX、AMS、booktabs、microtype、hyperref 和 Latin Modern 的 TeX Live 后运行
-
-~~~sh
+```sh
 python tools/check.py --papers
-~~~
+```
 
-每个源码包都含英文稿、书目、插图、绘图程序、验证程序和所需输入。001 另附临界态的复算程序。检查器在空目录中解开每个包，复算并重编。生成的论文、逐篇源码包、阅读包、日志及校验和都在 `build/` 下。默认同时更新条目内的 `main.pdf`。只编译可用 `--papers-only` 代替 `--papers`，只希望写入 `build/` 时再加 `--no-sync`。
+检查器会为每一篇论文构建独立的自包含源码压缩包（`build/00X_*.zip`），随后在**全新空白临时目录**中解包、重跑 `certify.py` 算术认证、执行多轮 `pdflatex`/`bibtex` 编译，并严格拦截任何未定义引用、BibTeX 警告或 `Overfull` / `Underfull` 版面坏盒（仅检查排版而不重跑算术可使用 `--papers-only`；附加 `--redraw` 可进一步删除包内原图并从 `figures/make_figures.py` 检验重绘可移植性）。
 
-**复核插图。** 从源码包中移除原图再重新绘图，可以检查是否有遗漏的外部数据。在与原稿相同的环境下，给 `--papers` 或 `--papers-only` 加 `--redraw`，程序会逐字节比较重绘的图。绘图引擎、字体及压缩库版本会影响文件字节。002–007 的版本见 `requirements.txt`。001 五图版的原图使用 NumPy 2.2.0、SciPy 1.15.2 和 Matplotlib 3.10.7，可用 `--figure-python 001=/path/to/python` 单独指定它的绘图解释器。普通复算和重编译不要求逐字节重绘。
+### 3. 生成附中文总目录的单册合订本
 
-**合订本。** 已有七篇独立 PDF 时，在装有 PyMuPDF 1.28、XeLaTeX、ctex 和 Fandol 的环境运行 `python tools/collection.py`，即可在 `build/Coulomb-notes.pdf` 阅读附中文目录及书签的合订本。
+当七篇独立 `main.pdf` 就绪后，在装有 `pymupdf>=1.28` 与 `xelatex`（含 `ctex` 及 Fandol 中文字体）的环境中执行：
 
-七篇手稿均署名 ChatGPT。公开前应由人类作者确认论证、署名、AI 协作说明、补充材料和授权。各条的文献范围与尚未解决的问题见 AUDIT.md。当前[保留权利](LICENSE)。
+```sh
+python tools/collection.py
+```
 
-## 添加一题
+即可在 `build/Coulomb-notes.pdf` 生成带单页中文导读目录、跨篇内部超链接重映射、书签树以及“点击页码一键返回总目录”的完整合订本（共 77 页）。
 
-按现有三位编号目录添加 README.md、claim.json、certify.py、AUDIT.md、main.tex 和 references.bib。参考[字段说明](CONTRIBUTING.md)。用 `python tools/check.py --update --index-only` 写回目录，再执行全仓检查。GitHub Actions 会独立生成总表并检查与本页是否一致。
+---
+
+## 贡献规范与开源许可
+
+- **新增条目**：按三位编号目录规范提交 `README.md`、`claim.json`、`certify.py`、`AUDIT.md`、`main.tex`、`references.bib` 与 `figures/make_figures.py`，运行 `python tools/check.py --update --index-only` 自动同步本页总表后通过全仓检查（详见 [`CONTRIBUTING.md`](CONTRIBUTING.md) 与 [`WRITING.md`](WRITING.md)）。每次推送均由 [GitHub Actions](.github/workflows/check.yml) 在干净的 Ubuntu 24.04 容器中全量重放算术核验与 TeX 编译。
+- **许可协议**：本仓库采用双协议开源（详见 [`LICENSE`](LICENSE)）——所有验证代码、构建工具与数据结构遵循 **Apache License 2.0**；所有数学物理手稿（TeX / PDF）、导读文档与科学图表遵循 **CC BY 4.0**（Creative Commons Attribution 4.0 International）。

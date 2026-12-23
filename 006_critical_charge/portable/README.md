@@ -1,6 +1,6 @@
 # A small two-sided certificate for the second-electron threshold
 
-Local draft for [the certified computation problem](https://lefttosolve.com/physics/p/two-electron-atom-critical-nuclear-charge). Run Python 3.12 with NumPy on run.py. All inputs are embedded. No network, random seed, root finder, or external eigensolver is needed. The finite arithmetic is checked by running the file. The spectral argument below requires human review.
+Self-contained degree-40 rational certificate for [the two-electron critical nuclear charge problem](https://lefttosolve.com/physics/p/two-electron-atom-critical-nuclear-charge). Run Python 3.12 with NumPy on `run.py`. All inputs are embedded. No network, random seed, root finder, or external eigensolver is needed. The finite arithmetic is checked by running the file. The spectral argument below requires human review.
 
 ## Why one trial state bounds both sides
 

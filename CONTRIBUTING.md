@@ -22,6 +22,6 @@ python tools/check.py --papers
 
 同时复算和编译时，直接运行各源码包解压后的验证程序。使用 --redraw 时先移除解包后的绘图输出，检查脚本能否从零生成同样的文件。这只检验可移植性，执行陌生来源的 Python 或 TeX 前仍需审阅源代码。工作流只需要只读权限。它在每次运行时生成目录、构建英文稿并保存运行产物，不回写远端分支。
 
-## 公开前
+## 归档与外部投递
 
-先核对作者、贡献、引用、数据许可、AI 参与说明和发行许可，再按 [Hexagon](https://hexagonmath.org/about) 或 [arXiv](https://info.arxiv.org/help/submit_tex.html) 的最新规则处理。有插图的稿件把 make_figures.py、矢量 PDF 和 SVG 或 PNG 预览放入 figures/。脚本将该目录、计算内核及依赖表随 TeX 和书目一起打包。新增条目若需要其他数据文件，应一并补入 tools/check.py 并验证解包重绘。投稿时根据接收方要求将复算代码与数据作为补充材料另附。
+新增条目合入前应核对署名、先例引用、数据授权、AI 协作说明与发行许可（代码遵循 Apache-2.0，文稿与图表遵循 CC BY 4.0）。向 [Hexagon](https://hexagonmath.org/about) 或 [arXiv](https://info.arxiv.org/help/submit_tex.html) 等预印本库投递单篇英文手稿时，应按对应平台最新细则提供 `pdfLaTeX` 排版源码（`main.tex`、`main.bbl` 与 `figures/*.pdf`），并将 `certify.py` 算术核验程序及数据通过本仓库永久链接或补充材料附上。

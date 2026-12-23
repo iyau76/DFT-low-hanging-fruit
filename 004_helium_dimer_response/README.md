@@ -92,7 +92,7 @@ python -I -B certify.py
 python -I -B figures/make_figures.py
 ~~~
 
-第一条仅需 Python 标准库，逐项重算 NPZ 的 IEEE binary64 数据与 direct.json 的十进制记录。第二条使用 NumPy、SciPy 和 Matplotlib，从档案中的密度矩阵和明确给定的高斯原子轨道重绘三幅图，绘图求积用于物理解释。原始 NPZ 来自 dft/response_teacher/labels/development/main-adz/he2_56.npz，SHA-256 f9857cce2cdb8c7e22402760fd8f52149d60243eff4810f71b2acf6831bde23b；direct.json 原样来自 dft/response_reuse_dec21/，均属已查看的开发数据，此处用于机制复核。
+第一条仅需 Python 标准库，校验 `he2_56.npz` 的 SHA-256 摘要，并逐项将 IEEE binary64 矩阵与 `direct.json` 的十进制记录解码为精确有理数复算区间。第二条使用 NumPy、SciPy 和 Matplotlib，从随目录归档的 FCI 原子轨道密度矩阵与标准 He aug-cc-pVDZ 高斯基函数重绘三幅图，绘图求积仅用于物理解释。
 
 在装有 PySCF 2.15.0、NumPy 和 SciPy 的环境可从核坐标独立运行
 

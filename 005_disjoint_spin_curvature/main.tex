@@ -237,15 +237,22 @@ energy coefficient twice. At zero interaction $B_qg$ contains two
 orthogonal plane waves of energy $|q|^2/2$, so
 $\chi_0(q)=8/|q|^2$.
 
-The field problem allows all density modes to respond. Yet a
-first-order spin excitation has exactly opposite changes in its two
-marginals. To prove the constrained-search expansion we need an
-admissible state whose total density is fixed also beyond first
-order. We obtain it by interpolating the joint probability, with
-the response wave function providing the change of probability.
-Appendix~\ref{app:response} gives both this constrained upper bound
-and the reverse variational bound from the ground-state energy in
-a field. Together they show that
+The field problem allows all density modes to respond, whereas
+$F_\lambda[m]$ constrains the total charge density $n_\uparrow+n_\downarrow=2$
+identically at all orders and prescribes the full magnetization profile $m$.
+Simply perturbing the wavefunction linearly as $g+tu$ would violate the
+fixed-charge-density constraint at second order $O(t^2)$, while restricting
+external magnetic fields to the two slabs alone and inverting a compressed
+$2\times2$ susceptibility matrix would miss relaxation in the intervening
+space. Instead, we interpolate the \emph{joint probability} linearly via
+$\psi_t=\sqrt{g^2+2tgu}$, where $u$ is the exact full-space first-order spin
+response wavefunction. Because $u$ is antisymmetric under particle exchange,
+the two spin marginals change by $\pm th/2$ and their sum remains
+identically $2$ at all orders in $t$. Combining this admissible trial path
+with the Legendre lower bound from the field ground-state energy
+(Appendix~\ref{app:response}) proves that the constrained-search spin
+Hessian is the exact operator inverse of $\chi_\lambda$ on the entire
+zero-mean space:
 \begin{equation}
  K_\lambda(q)=\frac1{\chi_\lambda(q)}
  \qquad(q\ne0).
@@ -268,12 +275,14 @@ $c_q=(g^2)_q$, the ground-state transform gives
  \label{eq:moments}
 \end{equation}
 The moment alone cannot determine $\chi_\lambda$ since a response
-weights energy denominators inversely. Define the residual
-$r_q=(T_q-\epsilon_q)B_qg$. It measures how the correlated
-pair differs from a free excitation of a single energy.
-The elementary identity
-$(T-\epsilon)T^{-1}(T-\epsilon)=T-2\epsilon+\epsilon^2T^{-1}$
-and Eq.~\eqref{eq:moments} give
+weights energy denominators inversely. To peel off the free single-mode
+pole at $\epsilon_q$ without losing exactness, define the excitation
+residual $r_q=(T_q-\epsilon_q)B_qg$, which measures how electron correlation
+spreads the spin excitation across higher relative momenta. Expanding the
+algebraic resolvent identity
+$(T_q-\epsilon_q)T_q^{-1}(T_q-\epsilon_q)=T_q-2\epsilon_q+\epsilon_q^2T_q^{-1}$
+on $B_qg$ and substituting the two exact moments of Eq.~\eqref{eq:moments}
+isolates the leading pole and a nonnegative resolvent remainder:
 \begin{equation}
  \chi_\lambda(q)=\frac4{\epsilon_q}-\frac{8c_q}{\epsilon_q}
  +\frac{2}{\epsilon_q^2}\av{r_q,T_q^{-1}r_q}.
@@ -763,6 +772,6 @@ The inverse is analytic as a bounded correction to the free
 symbol, which justifies summing the mixed Fourier series
 and the remainder over the entire zero-mean space.
 
-\bibliographystyle{unsrt}
+\bibliographystyle{plain}
 \bibliography{references}
 \end{document}

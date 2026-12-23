@@ -165,8 +165,8 @@ ax.plot(zz,line_b,color=BLUE,label=r"$b$")
 ax.plot(zz,line_c,color=RED,ls="--",label=r"$-c_z z$")
 ax.plot(zz,line_w,color=TEAL,label=r"$w$")
 ax.set_ylabel(r"$\int\partial_t n\,dx\,dy$ (a.u.)")
-ax.set_ylim(-.23,.28)
-ax.legend(loc="upper right",frameon=False,ncol=3,fontsize=8,handlelength=1.45,columnspacing=.8)
+ax.set_ylim(-.23,.26)
+ax.legend(loc="upper left",frameon=False,ncol=1,fontsize=7.8,handlelength=1.4,labelspacing=.25)
 panel(ax,"c","Plane-integrated density")
 ax = axes[1,1]
 for line,col,ls in ((line_b,BLUE,"-"),(line_c,RED,"--"),(line_w,TEAL,"-")):

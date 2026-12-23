@@ -90,6 +90,22 @@ The baseline $1/R$ isolates the dispersion coefficient. The independently fluctu
 
 \section{A kinetic estimate for every allowed occupancy}\label{sec:sectors}
 
+To prevent an admissible two-electron state from mimicking the static
+$R^{-3}$ lowering of \eqref{eq:static} or gaining spurious energy from
+ionic charge transfer, our lower-bound strategy proceeds in three steps.
+First, we factor out the reference product density so that the excess
+kinetic energy above $\TW[n_R]$ becomes a positive weighted Dirichlet form
+on the conditional correlation amplitude. Second, we partition the total
+density softly into two disjoint core balls of radius $L<R/2$ and a
+diffuse tail remainder without cutting the wavefunction, decomposing the
+expectation into discrete core-occupancy sectors $(k_A,k_B)$ while
+preserving the single-atom hydrogenic spectral gap $g=3/8$ inside each
+core. Third, after subtracting the mean electrostatic fields fixed by the
+prescribed marginal $n_R$, we show that every nonneutral sector
+$(k_A,k_B)\ne(1,1)$ pays an explicit positive Coulomb charge penalty $s>0$,
+leaving the neutral dipole-correlated sector $(1,1)$ to govern the
+asymptotic $R^{-6}$ response.
+
 Write $m=n_R/2$, a probability density, and $M=m\otimes m$. An arbitrary admissible ensemble has a normalized symmetric spin-summed position probability $p(X,Y)$ with marginal $m$ on both coordinates. Define $f=\sqrt{p/M}$. The reference amplitude $\sqrt M$ has the correct one-body density. Factoring it out yields
 \begin{equation}
 T-\TW[n_R]\geq\frac12\int M\bigl(|\nabla_X f|^2+|\nabla_Y f|^2\bigr)\dd X\dd Y.

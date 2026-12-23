@@ -18,7 +18,7 @@
  xL_i=(2i+1)L_i-iL_{i-1}-(i+1)L_{i+1},\qquad
  (\partial_x-1/2)L_i=-L_i/2-\sum_{j<i} L_j .
 \]
-乘 \(J\) 后的 \(q_0,V\) 只含多项式系数，见[算符模板](../kernels/threshold_upper/laguerre.py)和独立梯度推导（原项目 ../ritz_witness/REVIEW.md）。模板矩阵按所需长度扩到 \(n+3\)。投影到交换对称空间时对相等索引只算一次，对不等索引合并两个分量。在 [states.py](../kernels/inner_density/states.py) 中重新展开作用结果时把不等索引的整数先除以二。
+乘 \(J\) 后的 \(q_0,V\) 只含多项式系数，见[算符模板](../kernels/threshold_upper/laguerre.py)。模板矩阵按所需长度扩到 \(n+3\)。投影到交换对称空间时对相等索引只算一次，对不等索引合并两个分量。在 [states.py](../kernels/inner_density/states.py) 中重新展开作用结果时把不等索引的整数先除以二。
 
 把未归一化的质量记作 \(M\)，残差 \(R\) 为主证明中对单位态定义的残差。下文在积分中用未归一化的 \(P_R=J\sqrt M R\,e^{(x+y+z)/2}\)，并省略权重 \(e^{-x-y-z}\)。所需的三个上界分别来自积分
 

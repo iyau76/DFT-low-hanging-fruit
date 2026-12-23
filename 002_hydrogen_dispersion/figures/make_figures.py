@@ -11,12 +11,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle
 import numpy as np
-from flint import arb
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from dipole import enclosure
-from finite import upper_gain, lower_gain
 
 INK, BLUE, RED, GRAY, TEAL = "#152636", "#1261a0", "#ba461f", "#51657a", "#1b7868"
 plt.rcParams.update({"font.size":8.6, "font.family":"DejaVu Sans",
@@ -111,8 +108,9 @@ def charge_sectors():
     a.legend(loc="lower center",frameon=False,ncol=3,fontsize=7.1,handlelength=1.8,columnspacing=.9)
     a.text(3,-1.5,"Core A",color=BLUE,fontsize=8)
     a.text(16,-1.5,"Core B",color=TEAL,fontsize=8)
-    a.annotate("Both tails",xy=(12,-10.62),xytext=(12,-16),ha="center",fontsize=8,
-               arrowprops=dict(arrowstyle="-",lw=.7,color=GRAY))
+    a.annotate("Both tails",xy=(12,-10.62),xytext=(6.2,-15.8),ha="center",fontsize=8,
+               arrowprops=dict(arrowstyle="-",lw=.7,color=GRAY),
+               bbox=dict(boxstyle="round,pad=0.12",fc="#f4f7f9",ec="none"))
     gap=.375
     eta=(2/(R-L)-1/R-1/(R+2*L))/gap
     var=3/(R*(R-L))**2
@@ -136,6 +134,9 @@ def charge_sectors():
 
 
 def certificates():
+    from flint import arb
+    from dipole import enclosure
+    from finite import upper_gain, lower_gain
     fig,a,b=pair(("Finite-distance gain bounds", "Full-space response enclosure"),2.52)
     R=np.array([24,32,64])
     published_low=["4.65681","6.44635","6.49828"]

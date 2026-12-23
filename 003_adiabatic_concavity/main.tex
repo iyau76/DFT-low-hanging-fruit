@@ -190,14 +190,16 @@ replace the Coulomb cost $A$ by a compactly supported Lipschitz factor
 $S$ with $|S|\le1$, $AS\ge0$, and the same sign reversal upon either row
 or column exchange. Its construction and constants are given in
 Appendix~\ref{app:estimates}. Let $C$ be the volume of a configuration
-domain containing the support of $S$ in either full configuration and
-define, at the first corner,
+domain containing the support of $S$ in either full configuration. To ensure
+that multiplying by $P_{11}$ produces a symmetric four-corner product via the
+algebraic identity $P(1-h)=Mh$, we include the complementary factor
+$1-h_{11}$ at the first corner and define
 \begin{equation}
  J_0(X_1,Y_1)=\frac1C\int S h_{12}h_{21}h_{22}\dd X_2\dd Y_2,
  \qquad g_0=(1-h_{11})J_0.
  \label{eq:g0}
 \end{equation}
-The identity $P(1-h)=Mh$ now gives
+Multiplying \eqref{eq:g0} by $P_{11}$ immediately gives
 \begin{equation}
  P_{11}g_0=\frac M C\int S\prod_{ij}h_{ij}\dd X_2\dd Y_2.
  \label{eq:variation}

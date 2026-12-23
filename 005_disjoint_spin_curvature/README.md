@@ -105,7 +105,7 @@ $$
 在本目录下运行：
 
 ~~~sh
-python certify.py
+python -I -B certify.py
 python -I -B figures/make_figures.py
 pdflatex main.tex
 bibtex main

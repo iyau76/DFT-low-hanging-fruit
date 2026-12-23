@@ -1,6 +1,6 @@
 # 数学物理证明的写作与审读标准
 
-[001 英文样章](001_helium_density_monotonicity/main.pdf) · [中文导读](001_helium_density_monotonicity/) · [条目与复算规范](CONTRIBUTING.md)
+[001 英文论文](001_helium_density_monotonicity/main.pdf) · [中文导读](001_helium_density_monotonicity/) · [条目与复算规范](CONTRIBUTING.md)
 
 设想一位熟悉量子力学和基本分析、没有参加过这项研究的同行。他合上正文后，应当能说清哪个常识遇到了什么困难，证明抓住了哪条额外信息，以及为什么由此能排除反例。重新打开文章，他能找到每一次不等号换向、取极限和数值舍入的依据。两次阅读各有任务。
 
