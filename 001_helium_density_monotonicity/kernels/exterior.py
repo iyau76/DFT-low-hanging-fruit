@@ -29,13 +29,15 @@ def ceil(a, b):
     return -(-a//b)
 
 
-def certify(lo, hi, radius):
+def certify(lo, hi, radius, *, trace=None):
     table = lower_envelope(lo, hi)
     # On r >= END both r*(I+gap) and r*(I+beta*r/(1+r*r)) increase.
     for b, i in table:
         assert END*(i + min(S*3//8, b*END//(1+END**2))) >= S
     assert (radius*N).denominator == 1
     p = 0
+    if trace is not None:
+        trace.append((END,0))
     gap = 100*S
     for j in range(END*N-1, int(radius*N)-1, -1):
         v = min(S*k*N//(k*k+N*N) for k in (j, j+1))
@@ -51,6 +53,8 @@ def certify(lo, hi, radius):
         gap = min(gap, N*S//(j+1)-max(L, p))
         assert gap > 0, (lo, hi, j, N, gap)
         p = L
+        if trace is not None:
+            trace.append((j/N,L/S))
     print(f"beta in [{lo},{hi}], R={radius}, min gap >= {F(gap,S)}")
 
 

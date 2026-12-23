@@ -37,6 +37,8 @@ def load():
         for f in REQUIRED:
             require((p/f).is_file() and (p/f).stat().st_size, f"{p.name}: missing {f}")
         doc = json.loads((p/"claim.json").read_text(encoding="utf8"))
+        require((p/"README.md").read_text(encoding="utf8").splitlines()[0] == "# "+doc["title"],
+                f"{num}: README and claim titles differ")
         require(doc["id"] == num and doc["schema"] == 1, num)
         for k in ("title","statement","check","manual","kind","output"):
             require(isinstance(doc[k],str) and doc[k].strip() and "|" not in doc[k]
@@ -50,6 +52,8 @@ def load():
         for md in p.rglob("*.md"):
             for link in re.findall(r"\]\(([^)\s]+)\)", md.read_text(encoding="utf8")):
                 target = link.split("#")[0]
+                if target=="main.pdf" and md.parent==p and (p/"figures").is_dir():
+                    continue  # The paper build itself can restore a missing generated PDF.
                 if target and not target.startswith(("https://","http://","mailto:")):
                     file = (md.parent / target).resolve()
                     require(file.is_relative_to(ROOT) and file.exists(), f"{md.name} -> {link}")
@@ -76,7 +80,7 @@ def order(records, ids):
 
 
 def index(records, update):
-    rows = ["| 编号 | 问题 | 证据类型 | 程序复算范围 |",
+    rows = ["| 编号 | 题名 | 证据类型 | 程序复算范围 |",
             "|---|---|---|---|"]
     for n,(p,d) in records.items():
         rows.append(f"| [{n}]({p.name}/claim.json) | [{d['title']}]({p.name}/) | "
@@ -121,34 +125,76 @@ def tex(p):
     return run(["pdflatex","-no-shell-escape","-halt-on-error","-interaction=nonstopmode","main.tex"],p,90)
 
 
-def typeset(src, temp):
+def clean_log(stage):
+    # Only the last pass must be clean. Cross-references settle on earlier passes.
+    log = (stage/"main.log").read_text(encoding="latin1")
+    issues = [line for line in log.splitlines() if re.search(
+        r"\bwarning(?:s)?\s*[:(]|undefined (references|citations)|Missing character:|(?:Over|Under)full \\[hv]box",
+        line,re.I)]
+    require(not issues, "TeX diagnostics:\n" + "\n".join(issues[:12]))
+
+
+def typeset(src, temp, redraw=False):
     stage = temp/"paper"
     stage.mkdir()
-    for name in PAPER:
+    files = list(map(Path,PAPER))
+    illustrated = (src/"figures").is_dir()
+    if illustrated:
+        files += [x.relative_to(src) for x in sorted((src/"figures").rglob("*"))
+                  if x.is_file() and x.suffix in {".pdf",".png",".svg",".py",".csv",".json"}]
+        require(Path("figures/make_figures.py") in files and any(x.suffix==".pdf" for x in files),
+                f"{src.name}: incomplete figures")
+        for pdf in (x for x in files if x.suffix==".pdf"):
+            require(pdf.with_suffix(".svg") in files or pdf.with_suffix(".png") in files,
+                    f"{pdf}: missing preview")
+        # The figure script and proof must remain reproducible after extraction.
+        if (src/"kernels").is_dir():
+            files += [x.relative_to(src) for x in sorted((src/"kernels").rglob("*"))
+                      if x.is_file() and x.suffix in {".json",".py"}]
+            files.append(Path("certify.py"))
+    for name in files:
+        (stage/name).parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(src/name,stage/name)
+    if illustrated:
+        for extra in ("requirements.txt","LICENSE"):
+            shutil.copyfile(ROOT/extra,stage/extra)
+            files.append(Path(extra))
+        for num in json.loads((src/"claim.json").read_text(encoding="utf8"))["requires"]:
+            if num=="006":
+                for extra in ("trial.json","certify.py"):
+                    name=Path("threshold")/extra
+                    (stage/name).parent.mkdir(exist_ok=True)
+                    shutil.copyfile(ROOT/"006_critical_charge"/extra,stage/name)
+                    files.append(name)
     tex(stage)
-    run(["bibtex","main"],stage,60)
+    bib=run(["bibtex","main"],stage,60)
+    require("Warning--" not in bib,bib)
     tex(stage)
     tex(stage)
-    archive = BUILD/(src.name+".zip")
+    clean_log(stage)
+    archive = temp/"source.zip"
     with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED) as z:
-        for name in (*PAPER,"main.bbl"):
-            z.write(stage/name,name)
-    # Rebuild in a second empty place with the included bibliography, without BibTeX.
+        for name in (*files,Path("main.bbl")):
+            z.write(stage/name,name.as_posix())
     with zipfile.ZipFile(archive) as z:
         require(z.testzip() is None, src.name)
         dest = temp/"unpacked"
         z.extractall(dest)
     tex(dest)
     tex(dest)
-    log = (dest/"main.log").read_text(encoding="latin1")
-    require(not re.search(r"undefined (references|citations)|Citation .+ undefined|"
-                          r"Reference .+ undefined|Missing character:|Overfull \\[hv]box", log),
-            f"{src.name}: TeX warnings " + str([x for x in log.splitlines()
-                      if 'undefined' in x or 'Overfull' in x or 'Missing character:' in x]))
+    clean_log(dest)
     pdf = dest/"main.pdf"
     require(pdf.read_bytes().startswith(b"%PDF"),src.name)
+    if illustrated and redraw:
+        run([sys.executable,"-I","-B","figures/make_figures.py"],dest)
+        for name in files:
+            if name.suffix in {".png",".svg",".pdf"}:
+                require((dest/name).read_bytes()==(stage/name).read_bytes(),
+                        f"{name}: rendering differs, check figure inputs and renderer versions")
+    shutil.copyfile(archive, BUILD/(src.name+".zip"))
     shutil.copyfile(pdf, BUILD/(src.name+".pdf"))
+    if illustrated or (src/"main.pdf").exists():
+        shutil.copyfile(pdf,src/"main.pdf")
 
 
 def main():
@@ -159,7 +205,10 @@ def main():
     mode.add_argument("--index-only",action="store_true")
     mode.add_argument("--papers",action="store_true",help="also build and round-trip TeX archives")
     mode.add_argument("--papers-only",action="store_true")
+    ap.add_argument("--redraw",action="store_true",help="also compare regenerated figures inside the unpacked archive")
     args = ap.parse_args()
+    if args.redraw and not (args.papers or args.papers_only):
+        ap.error("--redraw requires --papers or --papers-only")
     records = load()
     order(records,[])
     index(records,args.update)
@@ -173,7 +222,7 @@ def main():
             if not args.papers_only:
                 replay(p,doc,Path(name))
             if args.papers or args.papers_only:
-                typeset(p,Path(name))
+                typeset(p,Path(name),args.redraw)
         seconds = round(time.monotonic()-start,2)
         print(n, seconds, "s", "TeX" if args.papers_only else doc["output"], flush=True)
         report.append(dict(id=n,seconds=seconds,arithmetic=not args.papers_only,

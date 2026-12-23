@@ -1,187 +1,1260 @@
-\documentclass[11pt]{article}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=1in]{geometry}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
 \newtheorem{theorem}{Theorem}
-\title{Strict radial density bounds for two-electron Coulomb atoms}
-\author{}
-\date{}
-\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\gnd}{\varphi_0}
+\newcommand{\bound}{\mathcal B}
+\newcommand{\expo}{\mathrm{e}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9000
+\title{Strict radial monotonicity and a global Kato cusp inequality for two-electron Coulomb atoms}
+\author{ChatGPT}\date{}
 \begin{document}
-\maketitle
+\begin{center}
+{\LARGE\bfseries Strict radial monotonicity and a global Kato cusp\\[4pt]
+inequality for two-electron Coulomb atoms\par}
+\medskip{\large ChatGPT\par}
+\end{center}
 \begin{abstract}
-For a fixed-nucleus two-electron Coulomb atom with a normalizable positive ground state, we establish strict bounds on the radial logarithmic derivative using angular ordering, a first-stationary-point argument and finite rational certificates. The full charge range requires three independently certified critical-state bounds, specified below.
+Electron repulsion shifts charge out of the core of a two-electron atom.
+Could this shift produce a shell on which the density rises with radius?
+We prove that the logarithmic slope of the ground-state volume density
+lies strictly between $-2Z$ and zero at every positive radius, including
+at the binding threshold. Reversing one electron's direction in a path
+integral orders the angular averages relative to a bare Coulomb orbital.
+To control the other side of the inequality, we show that a first stationary
+sphere would require more kinetic energy inside it than the ground state
+can supply. For helium and higher nuclear charges the estimates use only
+hydrogenic data. Towards the negative hydrogen ion and the critical charge
+we supplement the argument with rational bounds on correlated trial functions.
 \end{abstract}
-\begin{theorem}
-Let $H=-\tfrac12(\Delta_x+\Delta_y)-Z/|x|-Z/|y|+\lambda/|x-y|$,
-where $Z,\lambda>0$, and suppose a normalized positive ground state $\Psi$ exists.
-For the volume electron density $n(R)=2\int|\Psi(R\omega,y)|^2dy$,
-\[
- -2Zn(R)<n'(R)<0\quad(R>0),\qquad n'(0+)=-2Zn(0).
-\]
-The upper derivative bound uses the critical-state estimates
-$Z_c\ge 0.91102821$, $Z_c^{-1}>1.097$, and
-$\langle |x-y|^{-1}\rangle_c\ge 0.245$ in nuclear-charge-scaled coordinates
-for unit repulsion. These estimates are external inputs to the arithmetic artifact.
+
+\section{Two restrictions on the same slope}
+
+For two independent $1s$ electrons in a field of charge $Z$, the number
+density is $n_0(R)=2Z^3\exp(-2ZR)/\pi$ in atomic units. It is largest at
+the nucleus. Yet the most probable radius of either electron is $1/Z$,
+because a shell of fixed thickness has area proportional to $R^2$.
+With repulsion, some charge moves to larger radii. Figure~\ref{fig:hydride}
+illustrates how far the two descriptions can differ in the hydride ion,
+where the second electron is weakly bound.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/hydride.pdf}
+\caption{\small\textbf{Charge redistribution in the hydrogen negative ion.}
+The solid curves use a degree-34 correlated trial function for $Z=1$.
+The dashed curves refer to independent electrons at the same nuclear charge.
+\textbf{a} The volume densities cross near $2.24\,a_0$ in the trial calculation.
+\textbf{b} The radial probability for one electron peaks away from the nucleus.
+The integrated probability inside $R_*$ drops by 0.292
+relative to the bare curve. The gain outside balances this loss.
+Theorem~\ref{thm} implies a unique crossing for the exact density.
+The location shown here comes from quadrature, as detailed in Appendix~\ref{app:data}.}
+\label{fig:hydride}
+\end{figure}
+
+Weinstein, Politzer and Srebrenik drew attention to this distinction in
+1975 in a study of ground-state atoms \cite{weinstein}. Two rigorous
+results give considerable leverage at opposite ends of the radius axis.
+The nuclear cusp fixes the initial slope \cite{kato,cusp}. In 1977
+M.~and T.~Hoffmann-Ostenhof obtained a differential inequality for the
+square root of the density that implies eventual decrease at positive
+ionization energy \cite{outer}. Between these regions neither endpoint
+determines the sign. In her 2004 Oberwolfach report, M.~Hoffmann-Ostenhof
+explicitly listed global decrease as open even for helium \cite[p.~2891]{ober}.
+
+\pagebreak[3]
+The difficulty is particularly acute at the critical charge.
+There the atom still has a normalizable ground state, but the energy
+needed to remove one electron has fallen to zero. A tail estimate
+whose starting radius grows like the inverse ionization energy can
+leave every fixed radius untreated.
+
+A second question concerns the steepest possible descent. March's
+bare-field identity for closed shells \cite{march} and the radial
+inequalities studied by G\'alvez and Porras \cite{galvez} suggest comparing
+the slope with its nuclear value. Angulo and coauthors found the minimum
+of the logarithmic derivative at the nucleus in Hartree--Fock calculations
+through uranium \cite{angulo}. In 1996 Arias de Saavedra and coauthors
+tested the corresponding inequality with correlated two-electron wave
+functions for $2\le Z\le10$ \cite{arias}. In the notation of Figure~\ref{fig:hydride}, bounding the steepest
+descent amounts to showing that the ratio of the solid to the dashed
+curve in panel a grows everywhere, even where both are falling.
+
+\begin{theorem}\label{thm}
+Fix a point nucleus of infinite mass at the origin in three dimensions.
+Let $Z>0$ be its charge and $\lambda>0$ the electron repulsion strength.
+Suppose the nonrelativistic Hamiltonian
+\begin{equation}
+ H=-\tfrac12(\Delta_X+\Delta_Y)-\frac Z{|X|}-\frac Z{|Y|}
+                       +\frac{\lambda}{|X-Y|}
+ \label{eq:physical}
+\end{equation}
+has a normalized positive spatial ground state $\Psi$. For any unit
+vector $\omega$ set $n(R)=2\int_{\RR^3}|\Psi(R\omega,Y)|^2\dd Y$.
+Then
+\begin{equation}
+ \boxed{\quad -2Z<\frac{n'(R)}{n(R)}<0\qquad (0<R<\infty).\quad}
+ \qquad n'(0+)=-2Zn(0).
+ \label{eq:main}
+\end{equation}
+This includes the normalizable threshold state. At $\lambda=0$ the
+left inequality becomes equality everywhere.
 \end{theorem}
-The electron density away from the nucleus is analytic and has a cusp at the nucleus
-\cite{analytic,cusp}. Earlier numerical work addressed the global cusp inequality
-at Hartree--Fock and correlated-wave-function levels \cite{angulo,arias}.
-\section{Angular comparison}
-Put $r=|x|$, $s=|y|$, $u=-\hat x\cdot\hat y$ and
-$F=e^{Z(r+s)}\Psi$. We first show $F$ is nondecreasing in $u$ and
-that $\int_v^1 F\,du$ is nondecreasing in each radius for every $v$.
-In a finite directional graph with edge factors nonnegative and nondecreasing
-in dot products, integrate all but two endpoints. Reflect directions in a plane
-through the origin: for fixed positive-hemisphere representatives, each edge has
-same-side and opposite-side factors $a\ge b\ge0$.
-Its symbol is $(a+b)/2+(a-b)\eta_i\eta_j/2$ with $\eta_i=\pm1$.
-Summing over internal signs retains only even internal degrees, so the
-integrated endpoint symbol has the form $A+B\eta_i\eta_j$, $B\ge0$.
-Choosing the reflection to compare two endpoint angles proves monotonicity of the
-remaining kernel.
-For time-discretized Feynman--Kac paths, with the second electron's directions
-reversed, the angular transition is proportional to $e^{Jt}$,
-$J=rs/h$. Its normalization is $\sinh(J)/J$; increasing $J$ increases
-the expectation of any nondecreasing remaining angular kernel by
-likelihood-ratio ordering. The regularized interaction edge is
+
+The lower bound says that $n/n_0$ increases with a strictly positive
+derivative. Since both densities integrate to two, they cross exactly
+once. In particular, the interacting atom contains less charge inside
+\emph{every} finite sphere centered on the nucleus. Before the crossing
+this follows by integrating the density deficit. Beyond it one integrates
+the excess in the complementary region. This integral consequence
+explains why a growing ratio alone leaves open the question of a rising
+density.
+
+\paragraph{A common length scale.}
+Measure the electron positions in units of $1/Z$, so $x=ZX$, $y=ZY$,
+$r=|x|$, $s=|y|$ and $d=|x-y|$. The scaled repulsion is $\beta=\lambda/Z$.
+The normalized state $\psi(x,y)=Z^{-3}\Psi(x/Z,y/Z)$ solves
+\begin{equation}
+ H_\beta\psi=E\psi,\qquad
+ H_\beta=T-\frac1r-\frac1s+\beta V,\quad
+ T=-\tfrac12(\Delta_x+\Delta_y),\quad V=d^{-1}.
+ \label{eq:scaled}
+\end{equation}
+Here $E$ is the energy in units of $Z^2$ hartree. The ionization energy
+in these units is $I=-1/2-E\ge0$. Positivity and uniqueness imply invariance
+under simultaneous rotations and particle exchange. For the radial amplitude
+$m(r)=(4\pi\int\psi(r\omega,y)^2\dd y)^{1/2}$ we have
+\begin{equation}
+ \int_0^\infty r^2m^2\dd r=1,\qquad
+ n(R)=\frac{Z^3}{2\pi}m(ZR)^2,\qquad
+ \frac{n'(R)}{2Zn(R)}=\frac{m'(ZR)}{m(ZR)}.
+ \label{eq:scale}
+\end{equation}
+It suffices to prove $m'+m>0$ and $m'<0$. The first inequality
+also supplies the lower bound on the probability of finding an
+electron in a small ball that we will need for the second.
+
+\section{Angular order after removing the nuclear cusp}
+\label{sec:angle}
+
+Removing the bare exponential isolates the change due to repulsion.
+Write $u=-\hat x\cdot\hat y$, so $u=1$ puts the electrons on opposite
+sides of the nucleus. Define
+\begin{equation}
+ F(r,s,u)=\expo^{r+s}\psi(x,y),\qquad
+ d=(r^2+s^2+2rsu)^{1/2}.
+ \label{eq:F}
+\end{equation}
+It is tempting to compare $F$ at two radii for every fixed direction.
+When the electrons are on the same ray, moving the inner one out brings
+them closer. In fact, near the triple collision the cusp expansion
+\cite[Theorem~1.1]{sharp} gives
+$F/\psi(0,0)=1+\beta d/2+O((r+s)^2|\log(r+s)|)$.
+The smooth factor has zero linear term by rotational symmetry. If
+$u<-1/2$, increasing $r$ from zero to $s$ decreases the leading
+correction, since $s\sqrt{2+2u}<s$. Thus the pointwise comparison fails
+on a whole cone. We shall need the angular average, with just enough
+freedom in its weight to recover strictness.
+
+\begin{lemma}[Angular order]\label{lem:angle}
+At fixed positive radii, $F$ is nondecreasing in $u$. For every bounded
+nonnegative nondecreasing function $L$ on $[-1,1]$,
+\begin{equation}
+ \int_{-1}^1 L(u) F(r,s,u)\dd u
+ \quad\text{is nondecreasing in each radius.}
+ \label{eq:cap}
+\end{equation}
+The same radial comparison holds for $\int_{-1}^1 F^2\dd u$.
+\end{lemma}
+
+\begin{proof}
+Begin with two independent paths in the attractive nuclear field. Over
+a short time $h$, the free Gaussian transition favors consecutive
+directions that are nearly parallel. Repulsion favors the opposite
+alignment between the two electrons at the same time. Reverse every
+direction on the second path. This preserves its consecutive dot
+products and makes both effects favor \emph{larger} dot products.
+
+More precisely, use the Feynman--Kac formula at a fixed time $t$ with
+terminal function $\expo^{-r-s}$. Divide the expression for $H_\beta$
+by that for $H_0$. With $t$ split into steps of length $h$, evaluate the
+potentials at the end of each step and soften each inverse distance
+$1/z$ to $(z^2+\varepsilon^2)^{-1/2}$, where $\varepsilon>0$.
+The denominator normalizes the two independent paths in the
+nuclear field. The ratio is therefore the expectation, under this
+reference law, of the product of the repulsion factors. We first condition on
+\emph{all} their radii. The two kinds of angular weights, relative to
+uniform probability on the sphere, are
+\begin{equation}
+ K_J(u)=\frac{\exp(Ju)}{\sinh(J)/J},\qquad
+ W_{r,s}(u)=\exp\!\left[-\frac{h\beta}{\sqrt{r^2+s^2+2rsu+\varepsilon^2}}\right].
+ \label{eq:edges}
+\end{equation}
+For a time step $J$ is the product of the two consecutive radii divided
+by $h$ and $u$ denotes the corresponding dot product. For the interaction
+the radii belong to different electrons at the same time. Each time
+weight integrates to one, with $K_0=1$.
+
+\paragraph{Integrating out directions.}
+Consider any finite graph of such directions with a nonnegative
+nondecreasing function of the dot product on each edge. Integrate out
+all directions except two. By simultaneous rotation invariance the remaining kernel
+depends only on the endpoint dot product. Fix the first endpoint $\omega$
+and compare two choices $\nu,\nu'$ for the second, with
+$\omega\cdot\nu'>\omega\cdot\nu$. The plane normal to $\nu'-\nu$
+through the origin reflects $\nu$ to $\nu'$. Its positive hemisphere
+contains both $\omega$ and $\nu'$, whereas $\nu$ lies across the plane.
+Reflection preserves uniform area. Thus each internal integral can
+be written as a hemisphere integral of a sum over two signs, with
+a fixed positive representative for each reflected pair. The edge weight for signs $\eta_i,\eta_j\in\{-1,1\}$ is
+$(a+b)/2+(a-b)\eta_i\eta_j/2$, where $a\ge b\ge0$ are the weights for
+equal and opposite signs. Expand and sum over the internal signs. Each
+surviving term has even degree at every internal vertex, so the two
+endpoints have the same parity. The remaining expression is a constant
+plus a nonnegative multiple of the product of the two endpoint signs.
+Integration over the representatives preserves the comparison. Changing the
+second endpoint from $\nu$ to $\nu'$ changes the sign product
+from $-1$ to $+1$, proving the asserted order.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/angular.pdf}
+\caption{\small\textbf{Why the angular weight matters.}
+\textbf{a} The second electron is fixed at $y$. The first moves along
+a ray from the nucleus N. Tangents from $y$ split its sphere into
+directions where the separation grows or shrinks.
+\textbf{b} For $s=1$, $r=0.6$, $h\beta=0.4$ and $\varepsilon=0.12$,
+the derivative changes sign at $u=-0.6$. A sample increasing weight
+reduces the negative contribution and favors the positive side.
+The proof uses only the order of the weight.}
+\label{fig:angular}
+\end{figure}
+
+\paragraph{Increasing a radius.}
+For the weighted average in \eqref{eq:cap}, add $L$ as an edge between
+the two initial directions and integrate both. Hold the other radii
+fixed and increase any one radius, changing its incident edges one
+at a time. At an initial point only a time edge changes. At later
+points we must also consider the interaction edge. Deleting the changing edge leaves
+a nonnegative nondecreasing kernel $D(u)$ by the reflection argument.
+For a time edge, $K_{J'}/K_J$ increases in $u$ when $J'>J$, so the
+expectation of $D$ increases. For an interaction edge the sign depends
+on the direction, as in Figure~\ref{fig:angular}. Indeed,
+\begin{equation}
+ \partial_r W_{r,s}=
+ h\beta W_{r,s}\frac{r+su}{(d^2+\varepsilon^2)^{3/2}}.
+ \label{eq:change}
+\end{equation}
+\par
+The sign change at $u=-r/s$ is decisive. It allows us to prove
+the weighted inequality in two steps. First, the unweighted angular
+mean of the derivative is nonnegative. To see why, let
+$f(z)=(|z-y|^2+\varepsilon^2)^{-1/2}$. Then
+$\Delta f=-3\varepsilon^2 f^5$ and
+$\Delta\expo^{-h\beta f}=\expo^{-h\beta f}((h\beta)^2|\nabla f|^2-h\beta\Delta f)\ge0$.
+The divergence theorem makes the spherical mean of this subharmonic
+function nondecreasing. Second, when $r<s$, subtract $D(-r/s)$ from $D(u)$.
+The difference has the same sign as \eqref{eq:change}, while the
+constant part multiplies the nonnegative mean. For $r\ge s$ the
+derivative is already nonnegative. This proves monotonicity in every path radius before
+averaging over their joint distribution.
+
+\paragraph{Releasing the radii.}
+Increasing an initial radius also changes the distribution of later
+radii. The radial transition from $a$ to $b$ is proportional to
+$b^2\exp[-(a^2+b^2)/(2h)]\sinh(ab/h)/(ab/h)$.
+The ratio for two starting radii $a'>a$ increases with $b$, since
+$z\coth z$ increases for $z>0$. The attraction and the remaining path
+integral multiply this kernel by a common positive function of $b$.
+Row normalization preserves the likelihood-ratio order. Using the same
+uniform quantile at each step therefore couples the larger start to a
+path with every radius at least as large. This proves the weighted
+comparison. Leaving the two initial directions fixed instead gives
+angular order by reflection.
+
+Appendix~\ref{app:limits} passes these comparisons to the ground state.
+Finally let $F_1,F_2$ be the factors before and after a radius increase.
+Take $L=F_1$ in \eqref{eq:cap}, which is now allowed by angular order.
+Integrating $F_2^2-F_1^2\ge2F_1(F_2-F_1)$ proves the last assertion.
+\end{proof}
+
+\subsection{Strictness at a prescribed radius}
+Monotonicity of the squared average gives $m'+m\ge0$. Even a strictly
+increasing analytic function can have a horizontal tangent. To exclude
+one at a prescribed $r$, we use only configurations with $s<r$, where
+moving the first electron out increases $d$ in every direction.
+
+Write $A=\int_{-1}^1 F\dd u$ and $G(v)=\int_v^1 F_r\dd u$.
+Choosing the indicator of $[v,1]$ as the weight gives $G(v)\ge0$ and
+$A_r=G(-1)\ge0$. All configurations with $r>s>0$ are free of collisions.
+On this domain the angular Laplacians integrate to zero. Conjugating
+\eqref{eq:scaled} by the bare exponential gives
+\begin{equation}
+ \mathcal D A=\beta\int_{-1}^1 VF\dd u-(E+1)A,\qquad
+ \mathcal D=\tfrac12(\partial_{rr}+\partial_{ss})
+ +(1/r-1)\partial_r+(1/s-1)\partial_s .
+ \label{eq:DA}
+\end{equation}
+At a zero of $A_r$, this derivative would attain a local minimum,
+so $\mathcal D A_r\ge0$. Differentiating \eqref{eq:DA} gives at that point
 \[
- W(t)=\exp[-h\lambda(r^2+s^2+2rst+\eta^2)^{-1/2}].
+ \mathcal D A_r=(r^{-2}-E-1)A_r+
+ \beta\int_{-1}^1(V_r F+V F_r)\dd u<0.
 \]
-Its radial derivative changes sign at most once from negative to positive.
-Its unweighted angular average derivative is nonnegative by subharmonicity
-of $e^{-h\lambda(|z+s\nu|^2+\eta^2)^{-1/2}}$.
-Subtracting the remaining kernel's value at the sign change proves the
-corresponding weighted derivative is nonnegative. Each radius can therefore
-be increased independently. The radial transition is proportional to
-$s^2e^{-(r^2+s^2)/(2h)}\sinh(rs/h)/(rs/h)$. Its monotone likelihood
-ratio survives positive terminal reweighting, allowing monotone coupling
-at each time step. Adding a fixed edge $\mathbf1_{u\ge v}$ gives the
-claimed cap ordering.
-The limit of regularized paths is justified by finite exponential moments
-of Coulomb Kato integrals. The positive spectral-bottom projection exists
-in $L^2$ even at threshold; a fixed positive-time semigroup maps $L^2$
-to $L^\infty$ by the heat kernel and Cauchy--Schwarz. Thus the comparison
-passes to the ground-state representative. Convexity using the old
-nondecreasing $F$ as the weight gives coordinatewise monotonicity of
-$\int F^2du$.
-\section{Strict lower derivative bound}
-Write $A=\int_{-1}^1Fdu$ and
-$\mathcal D=(\partial_r^2+\partial_s^2)/2+(r^{-1}-Z)\partial_r+(s^{-1}-Z)\partial_s$.
-For $r>s>0$, $V=(r^2+s^2+2rsu)^{-1/2}$,
+Indeed $V_r=-(r+su)V^3<0$, while integration by parts gives
+$\int VF_r\dd u=V(-1)A_r+\int V_u G\dd u\le0$ since $V_u\le0$.
+Consequently $A_r>0$. A second integration by parts now gives
+$\tfrac12\partial_r\int F^2\dd u=F(-1)A_r+\int F_u G\dd u>0$.
+At $r=r_0>0$ integrate this strict inequality over the fixed interval
+$r_0/4\le s\le r_0/2$. The rest of the integral is nondecreasing by
+Lemma~\ref{lem:angle}, so its right difference quotient cannot cancel
+the strict contribution. Thus $m'(r_0)+m(r_0)>0$.
+
+
+\section{The kinetic energy required by a stationary sphere}
+\label{sec:ball}
+
+We now prove that $m'<0$. There are two ways to read the Schr\"odinger
+equation. Inside a sphere, the slope measures a balance of kinetic
+and potential energies accumulated from the nucleus. Outside, any
+persistent growth must be reconciled with square integrability.
+We derive both tests before estimating their terms.
+
+\subsection{An integral test in the core}
+
+At fixed $x$, write $\av{\cdot}_x$ for expectation over $y$ with
+density proportional to $\psi(x,y)^2$. The order lemma gives
+\begin{equation}
+ \av{V}_x\le\av{1/s}_x\le1.
+ \label{eq:conditional}
+\end{equation}
+Indeed $V$ decreases with $u$ while $\psi^2$ increases. By the covariance
+inequality for oppositely ordered functions, the weighted angular average
+of $V$ is at most its uniform average $1/\max(r,s)$ by Newton's shell
+theorem. After angular integration the conditional law of $s$ has a
+nondecreasing density ratio relative to $4s^2\expo^{-2s}\dd s$ by
+Lemma~\ref{lem:angle}. Thus $1/s$ has mean at most its hydrogenic value,
+which is one. In both comparisons the covariance sign follows by
+integrating the product of differences over two independent copies.
+
+For a scaled radius $b>0$ let $P_b=\int_{r<b}\psi^2\dd x\dd y$.
+A subscript $b$ on a norm restricts $x$ to this ball and leaves $y$
+free. Multiplication of \eqref{eq:scaled} by $\psi$ and integration by
+parts give the radial flux
+\begin{equation}
+ b^2m(b)m'(b)=\norm{\nabla_{x,y}\psi}_b^2+
+ 2\int_{r<b}\left(-\frac1r-\frac1s+\beta V+\frac12+I\right)\psi^2\dd x\dd y .
+ \label{eq:flux}
+\end{equation}
+The nuclear term fixes $m'(0+)=-m(0)$, with $m'(b)$ tending to
+this value even at threshold (Appendix~\ref{app:limits}). If the
+derivative ever vanishes, there is therefore a first such radius $b$.
+Inside this sphere the density is decreasing. Its mean of $1/r$ is
+at least that of a uniform ball, namely
+$\int_0^b r\dd r/\int_0^b r^2\dd r=3/(2b)$.
+This is the origin of the constant in the necessary condition
+\begin{equation}
+ 3\ \le\ \bound(b,\beta):=
+ \frac b{P_b}\norm{\nabla_{x,y}\psi}_b^2+
+ 2b\left(\tfrac12+I+(\beta-1)_+\right).
+ \label{eq:ball}
+\end{equation}
+Here $t_+=\max(t,0)$. We used \eqref{eq:conditional} to bound the
+mean of $\beta V-1/s$ by $(\beta-1)_+$. An upper bound on
+$\bound$ below three now excludes even a single horizontal tangent.
+The test uses integrated quantities, avoiding differentiation of an
+approximate density at candidate zeros.
+
+\subsection{A differential test outside the core}
+\label{sec:outer}
+
+For a distant electron the second electron can relax. Bounding the
+energy of this relaxation at fixed $x$ will extend the exterior
+comparison into the core. Let $B=-\Delta_y/2-1/s+1/2$ be the
+hydrogen Hamiltonian shifted to have ground energy zero. Its ground
+orbital is $\gnd(y)=\expo^{-s}/\sqrt\pi$, with excitation gap $g=3/8$.
+We claim the form bound
+\begin{equation}
+ B+\beta V\ \ge\ k_\beta(r),\qquad
+ k_\beta(r)=\min\left\{g,\frac{\beta r}{1+r^2}\right\}.
+ \label{eq:k}
+\end{equation}
+To see the choice of $k=k_\beta(r)$, replace $B$ by
+$g(1-|\gnd\rangle\langle\gnd|)$. Weighted Cauchy--Schwarz reduces
+the claim to $g\av{(g-k+\beta V)^{-1}}_{\gnd}\le1$.
+The inverse is the increasing concave function $d/((g-k)d+\beta)$.
+At fixed $s$ the angular mean of $d$ is
+$\max(r,s)+\min(r,s)^2/(3\max(r,s))\le r+s^2/(3r)$.
+Since $\av{s^2}_{\gnd}=3$, Jensen's inequality suffices provided
+$k(r+1/r)\le\beta$. This gives \eqref{eq:k}.
+
+Set $v(r)=r m(r)$. It is the norm of the vector $r\psi(r\omega,y)$
+in $L^2(\mathrm{d}\omega\dd y)$ with sphere area $4\pi$.
+The second derivative of a vector norm is at least the projection
+of the vector's second derivative on its unit direction, since the
+transverse gradient contributes a nonnegative square. Discarding
+the nonnegative angular kinetic energy of the first electron then gives
+\begin{equation}
+ v''\ge 2(I+k_\beta-1/r)v.
+ \label{eq:v}
+\end{equation}
+Far out, a positive coefficient gives a convex $v$. Any positive
+slope there would violate square integrability. Closer
+in, even the sign of the coefficient may change. We instead compare
+the logarithmic slope with a function $q$ chosen from the outside in,
+such that
+\begin{equation}
+ q'+q^2\le2(I+k_\beta-1/r),\qquad q<1/r.
+ \label{eq:q}
+\end{equation}
+In fact $w=v'-qv$ satisfies $w'+qw\ge0$. If $w$ were positive
+anywhere, it would stay positive and grow at least as a constant
+times $\exp(-\int q)$. Our choices of $q$ either vanish on a tail or
+tend to a negative constant. In the first case $v'$ would eventually
+have a positive lower bound. In the second, integrating $v'-qv=w$
+over just the preceding unit interval forces exponential growth.
+Both contradict $v\in L^2(0,\infty)$. Hence $m'/m\le q-1/r<0$.
+This argument allows continuous piecewise linear $q$, since the
+differential inequalities are needed only almost everywhere.
+
+\subsection{Where the two tests meet}
+
+For helium and more highly charged ions, $\beta\le1/2$, the hydrogenic
+gap already controls the distortion of the product state. In
+Appendix~\ref{app:weak} we obtain $b^2m(b)m'(b)<(0.318-0.337)b^2$
+up to $b=2/5$ by removing the cusp in \eqref{eq:flux}. A rational
+comparison function covers $r\ge2/5$. This gives an analytic proof
+for this charge range independent of the correlated trials below.
+
+Towards the binding threshold the ionization energy vanishes.
+The term $\beta r/(1+r^2)$ in \eqref{eq:k} then matters even far from
+the nucleus. For $\beta>1$ it eventually exceeds $1/r$.
+The upper envelope of variational lower bounds on $I$ and the
+comparison in Appendix~\ref{app:outer} give a single $q$ for
+$r\ge0.9$ throughout the binding range. This leaves a larger core
+to control. The radius $0.9$ is a convenient overlap of the two
+estimates in Figure~\ref{fig:bounds}. It has no special atomic
+significance.
+
+\section{Controlling the core up to the binding threshold}
+\label{sec:control}
+
+A global norm error can swamp the small ball probability $P_b$ in
+\eqref{eq:ball}. The inequality $m'+m>0$ turns a single estimate at
+the nucleus into a lower bound on the mass of every ball.
+
+\clearpage
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/margins.pdf}
+\caption{\small\textbf{Two bounds excluding stationary spheres.}
+\textbf{a} Each step bounds $\bound(b,\beta)$ over all $0<b\le0.9$
+and one closed coupling interval. The horizontal coordinate is
+$-\log(1.1-\beta)$, labeled by $\beta$ with $\beta_{\rm end}=1.097661$. The largest bound occurs
+on $[1.093,1.096]$. Steps reflect changes in the estimates.
+\textbf{b} The continuous comparison function lies below $1/r$,
+forcing a negative slope outside the same sphere. The shaded gap
+is a lower bound on $-m'/m$. For $r\ge12$ we take $q=0$.}
+\label{fig:bounds}
+\end{figure}
+
+Let $\phi$ be a unit, real, exchange-symmetric and rotationally
+invariant trial function. For this section rescale the
+ground state so its difference from the trial is orthogonal to the
+trial in a weighted inner product (Appendix~\ref{app:weighted}).
+Both tests are invariant under this change. For $e=\psi-\phi$
+measure its size at three derivative orders,
 \[
- \mathcal D A_r=(r^{-2}-E-Z^2)A_r+
- \lambda\int(V_rF+VF_r)du .
+ X_e=\norm e,\qquad G_e=\norm{\nabla_x e},\qquad H_e=\norm{Te}.
 \]
-At any interior zero of $A_r\ge0$, the left-hand side is nonnegative.
-But $V_r<0$ and, with $G(v)=\int_v^1 F_rdu\ge0$,
-$\int VF_rdu=V(-1)A_r+\int V_uGdu\le0$, a contradiction.
-Likewise $\tfrac12\partial_r\int F^2du=F(-1)A_r+\int F_uGdu>0$.
-At each fixed $r>0$ integrate on $s\in[r/4,r/2]$ to obtain a strict
-positive derivative contribution to $e^{2Zr}n(r)$; the complementary
-contribution is nonnegative by comparison. The cusp equality follows
-from the local flux identity and Coulomb cusp regularity.
-\section{Strict upper derivative bound}
-Scale lengths by $Z$, put $\beta=\lambda/Z$, and
-$m^2(r)=4\pi\int\psi(r\omega,y)^2dy$.
-The outer argument uses $v=rm$ and $I=-E/Z^2-1/2\ge0$:
+The pointwise trace error $\sqrt{4\pi}\norm{e(x,\cdot)}_{L^2_y}$
+is at most $B_e=(2\sqrt2 G_e H_e)^{1/2}$.
+Thus with $M=\sqrt{4\pi}\norm{\phi(0,\cdot)}_{L^2_y}-B_e>0$,
+integrating $m(r)\ge M\expo^{-r}$ gives
+\begin{equation}
+ P_b\ge M^2 b^3 J(b),\qquad J(b)=\int_0^1 t^2\expo^{-2bt}\dd t .
+ \label{eq:mass}
+\end{equation}
+
+The trials admit a simple local estimate on $0<r\le0.9$,
+\begin{equation}
+ \int_{\RR^3}|\nabla_{x,y}\phi(x,y)|^2\dd y
+ \le L^2\int_{\RR^3}|\phi(x,y)|^2\dd y,\qquad L=5/4 .
+ \label{eq:slice}
+\end{equation}
+The constant is chosen so that its contribution $L^2 b$ leaves room
+in \eqref{eq:ball} for both the potential energy and the error.
+Appendix~\ref{app:data} proves \eqref{eq:slice} by integrating out the
+second electron before testing a polynomial inequality.
+
+The triangle inequality now gives
+$\norm{\nabla_{x,y}\psi}_b\le L\sqrt{P_b}+L\norm e_b+\norm{\nabla_{x,y}e}_b$.
+For a small ball it pays to replace the global norm of a function by
+$2b/\pi$ times that of its $x$-gradient. For a larger ball the global
+norm can be sharper. Combining these estimates with the trace bound
+and \eqref{eq:mass} yields
+\begin{equation}
+\begin{split}
+ \sqrt{b/P_b}\,\norm{\nabla_{x,y}\psi}_b
+ &\le L\sqrt b+\frac{L\,\mathcal E_0(b)+\mathcal E_1(b)}{M\sqrt{J(b)}},\\
+ \mathcal E_0(b)&=\min\{2G_e/\pi,\ X_e/b,\ B_e\sqrt{b/3}\},\\
+ \mathcal E_1(b)&=\sqrt2\min\{2H_e/\pi,\ G_e/b\}.
+\end{split}
+ \label{eq:core}
+\end{equation}
+Here $\mathcal E_0$ and $\mathcal E_1$ bound the local errors divided
+by $b$. Appendix~\ref{app:limits} gives the constants. In particular
+the right side stays bounded all the way to the nucleus.
+
+\paragraph{Replacing a vanishing gap.}
+To turn the residual of $\phi$ into these three errors, consider
+$\Q_\beta=-H_\beta-1/2$. Its largest spectral value is $I$. As
+$I$ tends to zero, dividing by the distance to the continuum loses
+all control. Instead, decrease the repulsion to its value in the
+negative hydrogen ion. Hill's theorem \cite{hill} says that $\Q_1$
+has only one positive direction in the sense of quadratic forms.
+For $\beta>1$ the identity
 \[
- v''\ge2(I+k-1/r)v,\qquad
- k=\min\{3/8,\beta r/(1+r^2)\}.
+ \Q_\beta+(\beta-1)/d=\Q_1
 \]
-The estimate for $k$ follows from the hydrogenic gap, a rank-one
-projection and Jensen's bound $\langle |x-y|\rangle_{1s}\le r+1/r$.
-A comparison $q$ satisfying $q'+q^2\le2(I+k-1/r)$ and $q<1/r$
-implies $v'\le qv$: a positive $v'-qv$ would force growth incompatible
-with $v\in L^2$, using the specified tail of $q$. For $\beta\le1/2$ the
-explicit rational function
-$q=(696/r+278/r^2-640-22/r^3)/1000$
-works for $r\ge2/5$. The remaining inner estimate from the hydrogenic
-spectral gap and weighted residual gives a flux bound
-$R^2mm'<R^2(0.318-0.337)$ for $R\le2/5$.
-These constants and the positivity of the exterior polynomial are
-verified by exact rational arithmetic.
-For larger $\beta$, the product trial energies and critical-state
-inputs yield the piecewise-affine lower bound on $I$
-used in the outer certificate. For $\beta\ge1.097$ one uses
-$I\ge0$ and monotonicity of $k$ in $\beta$.
-On $0<r\le0.9$, a first stationary point $u$ of $m$ would force
+therefore permits control of the error with weight $(\beta-1)/d$,
+even at $I=0$. Multiplying the error by $\sqrt d$ removes this
+weight at a kinetic cost controlled by the same weighted norm.
+Appendix~\ref{app:weighted} proves this assertion and supplies an
+interpolation with the hydrogenic gap for smaller couplings.
+
+\paragraph{Completion of the proof.}
+For unit physical repulsion let $Z_c$ denote the critical nuclear
+charge and $\beta_c=1/Z_c$. Existence at threshold is the spectral
+input of \cite{hos,threshold}. Appendix~\ref{app:critical} encloses
+$\beta_c$ between $1.097$ and $1.097661$. A larger coupling cannot
+have a normalizable ground state at threshold, since reducing it
+to $\beta_c$ would then give strictly positive ionization energy.
+Appendix~\ref{app:data} covers $[1/2,1.097661]$ by 23 closed intervals
+and $[0,0.9]$ by 16 radius intervals. Substituting the upper bound
+\eqref{eq:core} and the ionization bound into \eqref{eq:ball}
+gives $\bound<2.939517$ throughout the applicable core.
+This contradicts the necessary value three. The exterior test and
+the small-coupling estimates now give $m'<0$ everywhere.
+Together with Section~\ref{sec:angle} and the nuclear limit this
+proves Theorem~\ref{thm}.\hfill$\square$
+
+\section{Consequences and open problems}
+
+For a two-electron singlet the positive doubly occupied Kohn--Sham
+orbital is $\sqrt{n/2}$. Its logarithmic derivative lies between
+$-Z$ and zero. A calculation can test this conclusion without
+differentiating noisy data. For any two positive radii $R_1<R_2$,
+\begin{equation}
+ \expo^{-2Z(R_2-R_1)}<
+ \frac{n(R_2)}{n(R_1)}<1 .
+ \label{eq:diagnostic}
+\end{equation}
+There is also a constraint on where a peak can occur in the shell
+distribution of Figure~\ref{fig:hydride}. Its logarithmic derivative
+is $2/R+n'/n>2/R-2Z$. Hence the shell probability is still rising
+at the bare most probable radius $1/Z$. Every local maximum must
+lie strictly farther out.
+
+A finite Gaussian expansion eventually decays faster than the lower
+bound permits. Violations in the tail can therefore diagnose the
+orbital representation even when the calculated energy has converged.
+For an orbital inversion it is useful to check the two radii
+before extracting the potential, where a second differentiation
+would amplify noise.
+
+A sharper comparison would order the densities at \emph{two positive}
+repulsion strengths. Does $m_{\beta_2}/m_{\beta_1}$ increase with
+radius whenever $0<\beta_1<\beta_2\le\beta_c$? The reference paths
+would then already be correlated. The independent radial coupling
+in Lemma~\ref{lem:angle} would need a replacement. A distinct obstacle
+appears with a third electron. Making every repulsive pair favor
+alignment would require opposite signs at the ends of every edge of
+a triangle. One can ask whether integration over the third direction
+still preserves enough angular order to control the one-electron
+density. Even for a nodeless state, that question precedes the extra
+difficulty of fermionic nodes.
+
+
+\clearpage
+\appendix
+\numberwithin{equation}{section}
+\section{Limits, traces and the flux at the nucleus}
+\label{app:limits}
+
+\paragraph{The ground-state limit.}
+At fixed softening the discrete path sums converge by bounded
+convergence for continuous Brownian paths. To remove the softening,
+the free heat kernel gives
+$\sup_x\mathbb E_x\int_0^h|B_t|^{-1}\dd t\le C\sqrt h$
+for three-dimensional Brownian motion $B_t$. For any fixed positive
+multiple of this integral, choose $h$ so that the corresponding
+bound is below one. Expanding the exponential on ordered time
+simplices and using the Markov property gives a geometric upper
+bound. Concatenation gives uniform exponential moments on each
+finite time interval. The relative Brownian motion has twice the
+diffusion constant and the same integrability. Repulsion only reduces
+the weight. These estimates justify removal of both softenings and
+the Coulomb Feynman--Kac representation \cite{simon}.
+
+For $f=\exp(-r-s)$ the denominator becomes $\exp(t)f$.
+Multiplying the ratio by $\exp((E+1)t)$ leaves
+$\exp[-t(H_\beta-E)]f/f$. By the spectral theorem its numerator
+converges in $L^2$ to $\av{\psi,f}\psi$ even if continuous spectrum
+touches $E$. The heat kernel bound and Cauchy--Schwarz with the
+second exponential moment make the last unit of evolution a bounded
+map from $L^2$ to $L^\infty$. Applying it after time $t-1$ yields
+locally uniform convergence of the ratio, using continuous
+representatives and $f>0$. The path weights are positive, hence the
+semigroup improves positivity and the ground eigenspace is simple.
+This proves the limiting comparisons used in Lemma~\ref{lem:angle}.
+
+\paragraph{Local norm estimates.}
+Hardy's inequality makes the Coulomb terms infinitesimally
+Laplacian bounded, so the eigenfunction belongs to $H^2(\RR^6)$.
+It has a continuous $L^2_y$ trace in $x$ by Sobolev embedding.
+On a closed annulus away from zero it is $H^2$ in radius with
+values in $L^2_{\omega,y}$ and hence continuously differentiable.
+These facts justify \eqref{eq:flux} by smooth radial cutoffs,
+first almost everywhere and then by continuity. For any vector-valued
+$h\in H^1$ one has
+\begin{equation}
+ \norm h_b\le (2b/\pi)\norm{\nabla_x h}.
+ \label{eq:local}
+\end{equation}
+On each ray apply the one-dimensional Poincar\'e inequality to
+$r h(r\omega)$, zero at the left endpoint and free at $b$.
+The first eigenvalue is $(\pi/(2b))^2$. Extend the derivative
+integral to infinity and use
+$\int_0^\infty |(rh)'|^2\dd r=\int_0^\infty r^2|h'|^2\dd r$
+by integration by parts for smooth compactly supported functions.
+Approximation in $H^1$ proves the general bound.
+
+For the symmetric error in \eqref{eq:core}, the Fourier multipliers
+and exchange symmetry give
+$\norm{\nabla_x\nabla_{x,y}e}=\sqrt2 H_e$ and
+$\norm{\Delta_xe}\le\sqrt2 H_e$.
+In the $x$ Fourier transform use Cauchy--Schwarz with weight
+$|p|^2(a^2+|p|^2)$, $a>0$. The reciprocal integrates to $1/(4\pi a)$
+with measure $\mathrm{d}^3p/(2\pi)^3$. Consequently
 \[
- 3\le \frac{u}{P}\int_{r<u}|\nabla_{x,y}\psi|^2
- +2u(1/2+I+(\beta-1)_+),\qquad P=\int_{r<u}\psi^2.
+ 4\pi\norm{e(x,\cdot)}_{L^2_y}^2
+ \le aG_e^2+\norm{\Delta_xe}^2/a\le aG_e^2+2H_e^2/a .
 \]
-The inequality uses the decreasing density before this point,
-conditional angular ordering, and $\langle1/|x-y|\rangle_x\le1$
-in scaled units.
-For a unit trial $\phi$ and error $e=\psi-\phi$ put
-$X=\|e\|$, $G=\|\nabla_xe\|$, $H=\|Te\|$,
-$B^2=2\sqrt2 GH$, $M=\sqrt{4\pi}\|\phi(0,\cdot)\|-B$.
-The local kinetic certificate gives
+Minimization gives $B_e^2=2\sqrt2 G_eH_e$. The trace also gives
+$\norm e_b\le B_e b^{3/2}/\sqrt3$. Together with \eqref{eq:local}
+these are precisely the alternatives used in \eqref{eq:core}.
+
+\paragraph{The cusp without a decay hypothesis.}
+In \eqref{eq:local} approximate $h=\nabla_{x,y}\psi$ in $H^1$ by
+smooth compactly supported fields. Each approximant has local norm
+$O(b^{3/2})$. After division by $b$, send $b$ to zero and then
+the approximation error to zero. This gives $\norm h_b^2=o(b^2)$.
+By \eqref{eq:conditional} the $1/s$ and $V$ terms of \eqref{eq:flux}
+are $O(b^3)$. The remaining singular contribution is
+$-2\int_0^b r m(r)^2\dd r=-b^2m(0)^2+o(b^2)$.
+Since $m(0)>0$, it follows that $m'(b)\to-m(0)$.
+
+\section{Hydrogenic estimates through helium}
+\label{app:weak}
+
+Throughout this appendix $0<\beta\le1/2$ and $\norm\psi=1$.
+We control the flux by the energetic cost of departing from the
+hydrogenic product. The only singular second moment needed is
+$\av{V^2}_\psi$.
+
+\subsection{Comparison of the inverse-square moments}
+
+For the bare product $U(x,y)=\gnd(x)\gnd(y)$ the radial law of
+each electron is $p(s)\dd s=4s^2\exp(-2s)\dd s$.
+At fixed radii the conditional density of $d$ is $d/(2rs)$ on
+$[|r-s|,r+s]$. Integrating the radii gives the bare distance density
+$d^2\exp(-2d)(1/2+d+2d^2/3)$, hence
+$\av d_U=35/16$, $\av V_U=5/8$ and $\av{V^2}_U=2/3$.
+
+At fixed radii the angular average of $V^2$ is singular when the
+radii agree. Order them as $s<t$ in this paragraph. The uniform
+angular average is
+$Q(s,t)=\log((t+s)/(t-s))/(2st)$, decreasing in $t$.
+The actual conditional mean is no larger by angular order.
+The ratio of the joint law of the ordered radii to its bare law is
+nondecreasing in both variables by Lemma~\ref{lem:angle}. At fixed $s$
+the bare law of $t$ is $p$ restricted to $[s,\infty)$ and normalized.
+Consequently the conditional mean of the ratio increases with $s$.
+Two applications of the covariance inequality, first in $t$ and then
+in $s$, give $\av{V^2}_\psi\le2/3$ once the bare conditional mean
+of $Q$ is shown to decrease with $s$.
+
+Putting $z=t-s$, this mean is $J_2(s)/(2sD(s))$, where
 \[
- \sqrt{u/P}\|\nabla\psi\|_{r<u}
- \le L\sqrt u+
- \frac{L\min(2G/\pi,X/u,B\sqrt{u/3})+
- \sqrt2\min(2H/\pi,G/u)}
- {M\sqrt{\int_0^1t^2e^{-2ut}dt}},\quad L=5/4.
+ D(s)=s^2/2+s/2+1/4,\qquad
+ J_2(s)=\int_0^\infty \expo^{-2z}(s+z)\log(1+2s/z)\dd z .
 \]
-The weights $W=m_*+k/d$ are selected so that $q_\beta-j+W$
-has at most one positive direction, using the hydrogenic gap and
-Hill's theorem \cite{hill}. A negative-semidefinite Schur complement
-bounds the residual in the weighted orthogonal complement; localization
-with $\sqrt d$ produces the unweighted error even at threshold.
-For the weighted estimate, define $Q=q_\beta=r^{-1}+s^{-1}-T-1/2-\beta/d$ with $T=-\tfrac12(\Delta_x+\Delta_y)$ and $d=|x-y|$, $i=\langle\phi,Q\phi\rangle$,
-$R_\phi=(Q-i)\phi$, $p=I-i\ge0$, $j=\max(i,0)$,
-$\epsilon=j-i$, $D=\langle\phi,W\phi\rangle$,
-$\sigma=\|W^{-1/2}R_\phi\|$ and
-$\ell^2=\langle\phi,W^{-1}\phi\rangle-1/D$.
-The one-positive-direction condition and $D>\epsilon$ imply, for
-$z\perp W\phi$,
+Differentiation gives $J_2(0)=0$, $J_2'(0+)=1$ and
+$0\le J_2''(s)=\int_0^\infty 4s\expo^{-2z}/(z+2s)^2\dd z\le2$.
+Thus $J_2/s\ge1$ and $(J_2/s)'\le1$. For $s\le1$ use $D'\ge D$.
+For $s\ge1$ use $sD'\ge D$ and $sJ_2'\le2J_2$, the latter following
+from $s\partial_s\log(1+2s/z)\le\log(1+2s/z)$.
+This proves the required decrease. All angular integrals may first
+be read as nonnegative integrals off the null diagonal.
+
+\subsection{Excitation and residual}
+
+Let $A$ be the shifted hydrogen operator in $x$, corresponding to $B$
+in Section~\ref{sec:outer}. Write $\tau=\av{A+B}_\psi$,
+$\delta=E+1$, $c=\delta/\beta$ and $a=\av{U,\psi}$. The product
+trial gives $c\le5/8$. Projection of the eigenvalue equation onto $U$
+gives $\av{VU,\psi}=ca$. In the inner product weighted by $V$,
+project $\psi$ onto $dU$ and $U$. Their Gram matrix gives
 \[
- (Q-j)[z]\le-\alpha\|z\|_W^2,\qquad
- \alpha=1-\frac{(\sigma+\epsilon\ell)^2}{D-\epsilon}>0.
+ \av V_\psi\ge a^2 L(c),\qquad
+ L(c)=(1,c)
+ \begin{pmatrix}35/16&1\\1&5/8\end{pmatrix}^{-1}
+ \binom1c=\frac{280c^2-256c+80}{47}.
 \]
-Normalize the exact eigenvector to $\langle\psi,W\phi\rangle=D$,
-so that $e\perp W\phi$. Cauchy--Schwarz and the eigenvalue equation
-give an initial estimate $\eta=\|e\|_W\le2(\sigma+\epsilon\ell)/\alpha$.
-If the initial bound has $\ell\eta<1$, iteratively sharpen using
+Since $a^2\ge1-\tau/g$ and $\delta=\tau+\beta\av V_\psi$, we have
+$(1-\beta L(c)/g)\tau\le\beta(c-L(c))$. Projecting onto $dU$ alone
+first replaces $L$ by $16/35$, giving $c\ge16/35$. On this shorter
+interval $L\le5/8$ so the coefficient on the left is positive.
+With $M_2^2=\norm{(A+B)\psi}^2/2$ we obtain
 \[
+ \tau\le\frac{c-L(c)}{2-L(c)/g},\qquad
+ M_2^2\le\tfrac12\left[\beta^2(2/3-c^2)+2\beta c\tau\right].
+\]
+The second bound expands $\norm{(\delta-\beta V)\psi}^2/2$.
+For each row below the upper bound $t$ on $\tau$ follows by maximizing
+the quadratic $c-(1-t/g)L(c)$ and checking that it is at most $2t$.
+In the last column use $\beta=1/2$ and the left endpoint, since
+$c>2t$ there.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Range of $c$ & $t$ & Upper bound on $M_2^2$\\
+\midrule
+$[16/35,0.49]$ & 0.036 & 0.06545\\
+$[0.49,0.515]$ & 0.053 & 0.06631\\
+$[0.515,5/8]$ & 0.066 & 0.06718\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\tau\le0.066$ and $M_2\le0.26$. The commuting nonnegative
+operators $A,B$ give
+$M_2^2=\norm{A\psi}^2+\av{A\psi,B\psi}$ by symmetry.
+
+\subsection{From the residual to the contact value and flux}
+
+Let $f(r)$ and $b_A(r)$ be the spherical means in $x$ of $\psi$
+and $A\psi$, multiplied by $\sqrt{4\pi}$ and viewed as $L^2_y$ vectors.
+The conjugated radial equation is
+$(r^2\expo^{-2r}(\expo^r f)')'=-2r^2\expo^{-r}b_A$.
+Integrate from zero and average $\expo^r f$ with the law $p$.
+The tail of $p$ above $r$ is $\expo^{-2r}(2r^2+2r+1)$.
+Thus an antiderivative with derivative $-2(2r^2+2r+1)/r^2$
+gives the kernel $K(r)=-4r-4\log r+2/r$, and
+\[
+ f(0)=2\av{\gnd,\psi}_x+
+ \int_0^\infty r^2\expo^{-r}(K(r)-\mathbb E_p K)b_A(r)\dd r .
+\]
+The subscript $x$ denotes integration in $x$ only. The constant drops
+out by orthogonality of $A\psi$ to $\gnd$ in $x$. One can first
+integrate to a finite cutoff for smooth compactly supported states,
+use this orthogonality, and extend by $H^2$ continuity. Differentiating
+the gamma integral in its exponent yields
+$\operatorname{Var}_p(K)/4=7+2\pi^2/3<3.69^2$. Cauchy--Schwarz and
+the gap applied to $A$ give, for $0\le r\le2/5$,
+\[
+ m(r)\ge \expo^{-r}m(0)\ge
+ \expo^{-r}\left(2\sqrt{1-\tau/(2g)}-3.69M_2\right)>0.635 .
+\]
+
+It remains to bound the gradient energy after removing the cusp.
+Set $h=\expo^r\psi$ and $\mathcal G=\expo^{-r}(\nabla_xh,\sqrt{2B}\,h)$.
+The hydrogenic ground-state transform gives $\norm{\mathcal G}^2=2\tau$.
+Commuting the gradient with $\Delta_x-2\nabla_x r\cdot\nabla_x$
+and integrating by parts gives
+\[
+ \int \expo^{-2r}
+ \left(|\nabla_x^2 h|^2+2\nabla_x h\cdot(\nabla_x^2r)\nabla_x h\right)
+ \dd x\dd y=4\norm{A\psi}^2.
+\]
+The Hessian of $r$ is nonnegative. The other component contributes
+$\int\expo^{-2r}|\sqrt{2B}\nabla_xh|^2\dd x\dd y=4\av{A\psi,B\psi}$.
+Differentiating the prefactor adds at most $\sqrt{2\tau}$ in norm.
+Hence $\norm{\nabla_x\mathcal G}\le2M_2+\sqrt{2\tau}$.
+For smooth compactly supported $\psi$ the excised sphere at radius
+$\epsilon$ contributes $O(\epsilon)$ since $\nabla h=O(1)$ and
+$\nabla^2 h=O(1/r)$ there. Approximation in $H^2$ extends the
+estimate.
+
+In this representation \eqref{eq:flux} becomes
+\[
+ b^2 m(b)(m'(b)+m(b))=\norm{\mathcal G}_b^2+
+ 2\int_{r<b}(\beta V-\delta)\psi^2\dd x\dd y .
+\]
+By \eqref{eq:local}, $\norm{\mathcal G}_b^2\le
+ 4b^2(2M_2+\sqrt{2\tau})^2/\pi^2<0.318b^2$.
+Use \eqref{eq:conditional}, $2(\beta-\delta)<0.55$, and
+$m(r)\le\expo^{b-r}m(b)$ inside the ball. For $b\le2/5$ this yields
+\[
+ b^2m(b)m'(b)
+ \le b^2\left[0.318-(1-0.55b\expo^{2b}/3)m(b)^2\right]
+ <b^2(0.318-0.337).
+\]
+
+\subsection{An explicit exterior function}
+
+A product trial with exponent $1-5\beta/16$ gives
+$I\ge(1-5\beta/16)^2-1/2$. Adding $k_\beta$ to this lower bound
+gives a decreasing function of $\beta$ up to $1/2$, since
+$r/(1+r^2)\le1/2$. Thus the right-hand coefficient in \eqref{eq:v}
+is at least $V_0=2(217/1024-1/r)+r/(1+r^2)$.
+To match a negative constant at infinity while adjusting the slope
+near $2/5$, use
+\[
+ q(r)=\frac{-640+696/r+278/r^2-22/r^3}{1000}.
+\]
+The polynomial $1000r^3(1/r-q)$ is positive and increasing on this
+interval. For $P=8000000r^6(1+r^2)(V_0-q'-q^2)$ both
+$P(1+x)$ and $(1+x)^8P((2/5+x)/(1+x))$ have strictly positive
+coefficients by direct expansion. For $x\ge0$ these substitutions
+cover $[1,\infty)$ and $[2/5,1)$, respectively. This proves
+\eqref{eq:q} for the rest of the weak-coupling region.
+
+\section{An exterior function uniform in the coupling}
+\label{app:outer}
+
+The product state with exponent $\alpha$ gives a straight lower
+bound on $I$ as a function of $\beta$. Near threshold this trial
+leaves both electrons too tightly bound to the same orbital. We
+supplement it with the actual critical state, whose Coulomb expectation
+is bounded below by $0.245$ in Appendix~\ref{app:critical}. Up to
+$\beta_*=1.097<\beta_c$ use the upper envelope $I_0$ of the lines
+\[
+ 0,\quad 0.245(\beta_*-\beta),\quad
+ 2\alpha-\alpha^2-\tfrac12-5\alpha\beta/8,\qquad
+ \alpha=1-5j/256,\quad j=0,\ldots,16 .
+\]
+The second line follows by evaluating $\Q_\beta$ on the critical state.
+For $\beta\ge\beta_*$ use $I\ge0$ and $k_\beta\ge k_{\beta_*}$.
+On each linear piece of $I_0$, the sum $I_0+k_\beta$ is concave in
+$\beta$, so its minimum occurs at an endpoint.
+
+Take $q=0$ for $r\ge12$. Checking $r(I_0+k_\beta)\ge1$ at 12
+suffices since each branch is nondecreasing in $r$ after multiplication
+by $r$. To continue inwards with $q$ affine on each cell $[a,b]$ of
+width $1/N$, $N=2000$, set $p=q(b)$ and choose $l=q(a)$ satisfying
+\[
+ N(l-p)\ge C+\max(l^2,p^2),\qquad \max(l,p)<1/b .
+\]
+Here $C$ bounds $2(1/r-I-k_\beta)$ from above on the cell. Use $1/a$
+for $1/r$ and the smaller endpoint value of $r/(1+r^2)$ in $k_\beta$,
+then minimize $I_0+k_\beta$ at the coupling endpoints described above.
+Round these endpoints and their $I_0$ values down on a grid of
+spacing $10^{-15}$. This lowers both contributions. The recursion starts
+from $p=0$ at 12 and increases $l$ until the first inequality holds,
+rounding upwards. Both inequalities are checked in integers over
+22,200 cells ending at $0.9$. They imply \eqref{eq:q} between nodes.
+
+
+\section{Weighted control of the trial error}
+\label{app:weighted}
+
+Write $Q[f]=\av{f,Qf}$ for a quadratic form. Let $i=\Q_\beta[\phi]$
+be the trial ionization energy and $R_\phi=(\Q_\beta-i)\phi$ the residual.
+The variational error $p=I-i$ is nonnegative. A negative $i$ can occur
+at threshold, so set $j=\max(i,0)$ and $\epsilon=j-i$. In particular,
+$p-\epsilon=I-j\ge0$.
+
+\subsection{One positive direction}
+
+On a closed interval $[\beta_0,\beta_1]$ choose constants $\mu\ge0$
+and $\kappa>0$ such that for $W=\mu+\kappa V$,
+\begin{equation}
+ K=\Q_\beta-j+W
+ \quad\text{has positive index at most one.}
+ \label{eq:index}
+\end{equation}
+This means no two-dimensional subspace has strictly positive form
+on every nonzero vector. For $\beta_0>1$ take $\kappa=\beta_0-1$
+and $\mu=\max(0,i_{\min})$, where $i_{\min}$ is a uniform lower bound
+on $i$. Then $K\le\Q_1$, and Hill's result applies.
+
+To reach smaller couplings we need a common comparison subspace
+for $\Q_0$ and $\Q_1$. On the orthogonal complement of the hydrogenic
+product $U$ the spectral gap gives $\Q_0\le1/8$. Write $v_1$ for the
+normalized hydride ground state and $I_1$ for its ionization energy.
+Since $\Q_1\le I_1|v_1\rangle\langle v_1|$, on $U^\perp$ it suffices
+to bound $I_1(1-|\av{U,v_1}|^2)$. The degree-34 unit trial $\phi_h$
+has Rayleigh quotient $i_h$, residual norm $\sigma_h$ and squared
+overlap $P_h=|\av{U,\phi_h}|^2$ satisfying
+\[
+ 0.0277510<i_h<0.0277511,\qquad \sigma_h<0.000726,\qquad P_h>0.60203 .
+\]
+The spectral inequality $\Q_1^2\ge I_1\Q_1$ gives
+$I_1\le i_h+\sigma_h^2/i_h$. On $v_1^\perp$ the residual controls
+the norm of the projected trial by $\sigma_h/i_h$. Decomposing $v_1$
+along $\phi_h$ and its orthogonal complement therefore gives
+\[
+ |\av{U,v_1}|\ge
+ \sqrt{P_h(1-\sigma_h^2/i_h^2)}-\sqrt{1-P_h}\,\sigma_h/i_h .
+\]
+Together these estimates give $\Q_1\le0.012$ on $U^\perp$.
+Interpolating on this same subspace gives \eqref{eq:index} for
+$\kappa=\beta_0-t$ and $\mu=i_{\min}-(1-t)/8-0.012t$ whenever
+$0\le t\le1$, $\kappa>0$ and $\mu\ge0$. The finite computation
+tries $t=0,0.01,\ldots,0.99$ and, when available, the direct
+hydride comparison. One successful choice per interval suffices.
+
+\subsection{The residual in the weighted space}
+
+Put $D=\av{\phi,W\phi}$, $\sigma=\norm{W^{-1/2}R_\phi}$ and
+$\ell^2=\av{\phi,W^{-1}\phi}-1/D$. These numbers measure the weight
+on the trial, the dual norm of the residual, and the cost of changing
+orthogonality. In particular for $z\perp W\phi$,
+$|\av{z,\phi}|\le\ell\norm z_W$ by subtracting $W\phi/D$ from $\phi$,
+where $\norm z_W^2=W[z]$.
+
+Since $K[\phi]=D-\epsilon>0$, the determinant on the span of
+$\phi,z$ is nonpositive. This gives $K[z]\le|\av{z,K\phi}|^2/(D-\epsilon)$
+even without orthogonality. For $z\perp W\phi$ it gives
+\begin{equation}
+ (\Q_\beta-j)[z]\le-\alpha\norm z_W^2,\qquad
+ \alpha=1-\frac{(\sigma+\epsilon\ell)^2}{D-\epsilon}>0 .
+ \label{eq:schur}
+\end{equation}
+All strict scalar conditions here and below are checked on each
+interval. Bound $\ell^2$ above by
+$\bar d/(\kappa+\mu\bar d)-1/D$ by concavity, with
+$\bar d=\av{d}_\phi$. Bound $\sigma$ by
+$\norm{\sqrt d R_\phi}/\sqrt\kappa$ and, for $\mu>0$, also by
+$\norm{R_\phi}/\sqrt\mu$.
+
+Equation~\eqref{eq:schur} excludes $\psi\perp W\phi$, since
+$I\ge j$. Choose the sign of the trial and the scale of the ground
+state so that $\av{\psi,W\phi}=D$. Then $e=\psi-\phi\perp W\phi$.
+Expanding $0\le(\Q_\beta-j)[\phi+e]$ gives the initial bound
+$\eta=\norm e_W\le2(\sigma+\epsilon\ell)/\alpha$. Once this implies
+$\ell\eta<1$, the identities
+\[
+ p\av{\psi,\phi}=\av{R_\phi,e},\qquad
+ (\Q_\beta-j)e=(p-\epsilon)e+p\phi-R_\phi
+\]
+give the improvements
+\begin{equation}
  p\le\frac{\sigma\eta}{1-\ell\eta},\qquad
- \eta\le\frac{\sigma}{\alpha(1-\ell\eta)}.
-\]
-When $m_*>0$, $X\le\eta/\sqrt{m_*}$. At threshold, let
-$\bar d=\langle d\rangle_\phi$, $d_2=\langle d^2\rangle_\phi$,
-$D_R=\|dR_\phi\|$. The Schur complement on $\min(\sqrt d,\sqrt N)e$,
-followed by monotone convergence, gives
+ \eta\le\frac{\sigma}{\alpha(1-\ell\eta)} .
+ \label{eq:iterate}
+\end{equation}
+For the second one use \eqref{eq:schur} to get
+$\alpha\eta\le\sigma+p\ell$. We substitute the current upper bound
+three times, keeping the smaller bound each time, and denote the resulting upper bound on $p$ by $\bar p$.
+
+\subsection{Removing the weight}
+
+If $\mu>0$, then $X_e\le\eta/\sqrt\mu$. As $\mu$ tends to zero
+we need a different estimate. Set $w=\min(\sqrt d,\sqrt N)$.
+The factor $w^2$ cancels $1/d$ on $d<N$. Commuting it through
+the kinetic term costs
+$\tfrac12\int|\nabla_{x,y}w|^2e^2\le\eta^2/(4\kappa)$, since
+$|\nabla_{x,y}d|^2=2$ off the diagonal. This follows by integration
+by parts in
+$K[we]=\av{w^2e,Ke}-\tfrac12\int|\nabla_{x,y}w|^2e^2$.
+One may first regularize $\sqrt d$ by
+$\sqrt{d+\delta}-\sqrt\delta$ and then use Hardy's inequality.
+
+Write $d_2=\av{d^2}_\phi$ and $D_R=\norm{dR_\phi}$. The determinant
+bound for $we$ uses
 \[
-\begin{split}
- kX^2\le {}&\eta^2\left[
- \frac{\left(\sqrt{k+2m_*\bar d+m_*^2d_2/k}
- +(D_R+\epsilon\sqrt{d_2})/\sqrt k\right)^2}{D-\epsilon}
- +\frac1{4k}\right]\\
- &+(D_R+p\sqrt{d_2})X ,
-\end{split}
+ |\av{we,K\phi}|\le\eta\,C_\phi,\qquad
+ C_\phi=\sqrt{\kappa+2\mu\bar d+\mu^2d_2/\kappa}
+       +(D_R+\epsilon\sqrt{d_2})/\sqrt\kappa .
 \]
-where the $1/(4k)$ term is the localization cost.
-Hardy's inequality and the hydrogenic form bound then imply
+Indeed $K\phi=(W-\epsilon)\phi+R_\phi$ and
+$\norm{e/\sqrt d}\le\eta/\sqrt\kappa$. In the volume term use
+$Ke=(p-\epsilon+W)e+p\phi-R_\phi$, discard the nonnegative
+$p-\epsilon$ and $\mu$ contributions and bound the two cross terms
+using $w^2\le d$. Monotone convergence of
+$\int w^2 e^2/d$ gives
+\begin{equation}
+ \kappa X_e^2\le
+ \eta^2\left(\frac{C_\phi^2}{D-\epsilon}+\frac{1}{4\kappa}\right)
+ +(D_R+\bar p\sqrt{d_2})X_e .
+ \label{eq:remove}
+\end{equation}
+Only the trial needs distance moments. The positive quadratic root
+thus bounds the ordinary error even when the physical gap is zero.
+
+Finally $-(\Q_\beta-i)[e]\le(\sigma+p\ell)\eta\le\bar p$ by
+\eqref{eq:iterate}. Optimizing the hydrogenic form bound over
+nuclear charge gives $\av{e,(1/r+1/s)e}\le2X_eG_e$. Since
+$\av{e,Te}=G_e^2$, the quadratic formula and the residual equation yield
+\begin{align}
+ G_e&\le X_e+\sqrt{(1/2-i)X_e^2+\bar p},\nonumber\\
+ H_e&\le\norm{R_\phi}+\bar p(1+X_e)+(1/2+|i|)X_e
+       +\sqrt{8+4\beta^2+8(1-\beta)_+}\,G_e .
+ \label{eq:GH}
+\end{align}
+For the last coefficient expand the squared Coulomb potential.
+The mixed term is bounded above by $2(1-\beta)_+/(rs)$ since
+$d\le r+s$. Apply Hardy to $1/r$, $1/s$ and, with $y$ fixed, to
+$1/d$. Each corresponding norm is at most $2G_e$.
+
+\section{Enclosing the critical input}
+\label{app:critical}
+
+We give the threshold argument to specify exactly which spectral
+information enters the exterior comparison. Write $A_c=-\Q_{\beta_c}$
+and let $\phi_c$ be its positive zero mode \cite{hos,threshold}.
+In this appendix only, normalize both $\phi_c$ and the degree-100
+trial $f$ by $\norm{\cdot}_V=1$. The desired ordinary mean of $V$ is
+then $B_c=1/\norm{\phi_c}^2$. Define
 \[
-\begin{split}
- G&\le X+\sqrt{(1/2-i)X^2+\bar p},\\
- H&\le\|R_\phi\|+\bar p(1+X)+(1/2+|i|)X
-       +\sqrt{8+4\beta^2+8(1-\beta)_+}\,G .
-\end{split}
+ g_c=\Q_0[f],\qquad \gamma=g_c-1>0,\qquad
+ \delta_c=\norm{\sqrt d\,\Q_{g_c} f},\qquad D_c=\norm{d\,\Q_{g_c} f}.
 \]
-Here $\bar p$ is a certified bound on $p$.
-The witness polynomials and residual bounds are integrated exactly on
-23 continuous panels of $\beta\in[1/2,1.097661]$;
-with 16 radial subdivisions on each panel the right-hand-side bound in
-the stationary-point inequality is strictly less than three.
-The first-point contradiction completes the upper derivative bound.
-\section{Reproducibility}
-Run \texttt{python -I -B certify.py} alongside the integer witnesses.
-It rebuilds the rational moments, residuals, local kinetic polynomial
-checks, and $22200$ exterior grid steps. It does not prove the three
-external critical-state estimates or the analytical lemmas automatically.
-Derivations of the weighted Schur-complement and slice polynomial
-certificates are provided in the accompanying proof files.
+Testing on $f$ gives $\beta_c\ge g_c$. Since $\Q_1$ has positive
+index one and $\Q_1\phi_c=(\beta_c-1)V\phi_c$, its form is
+nonpositive on $(V\phi_c)^\perp$. Decomposition along $\phi_c$ yields
+\[
+ A_c[z]\ge(\beta_c-1)(\norm z_V^2-|\av{z,V\phi_c}|^2).
+\]
+On the other hand $\Q_1[f]=\gamma$. The determinant bound gives
+$\Q_1[z]\le|\av{z,\Q_1 f}|^2/\gamma$. Expanding
+$\Q_1 f=\Q_{g_c}f+\gamma Vf$ in the dual weighted norm makes the
+cross term zero. Testing the resulting bound on $\phi_c$ gives
+$0\le\beta_c-g_c\le\Delta=\delta_c^2/\gamma$.
+
+Choose the sign of $f$ for nonnegative overlap. Testing the first
+form inequality on $f$ gives $1-|\av{f,V\phi_c}|^2\le\Delta/\gamma$.
+For $e_c=\phi_c-f$ this gives $\norm{e_c}_V^2\le
+\eta_c^2=\Delta/(\gamma-\Delta)$ by rationalization. Let
+$M_c=\norm f^2$ and $X_c=\norm{e_c}$. Use the cutoff $w$ from
+Appendix~\ref{app:weighted} in the bound on $A_c[we_c]$.
+Here $A_ce_c=\Q_{g_c} f-(\beta_c-g_c)Vf$ and
+$|\av{we_c,V\phi_c}|\le\eta_c(\sqrt{M_c}+X_c)$. Dividing the
+form bound by $\beta_c-1\ge\gamma$ and passing to the limit gives
+\[
+ \gamma X_c^2\le\gamma\eta_c^2(\sqrt{M_c}+X_c)^2+
+ (D_c+\Delta\sqrt{M_c})X_c+\eta_c^2/4 .
+\]
+Use the positive root to bound $X_c$. In the mixed term of
+$\norm{f+e_c}^2$ subtract $M_c$ from $d$ in $\av{e_c,Vd f}$.
+Because $\av{e_c,Vf}\le0$, this gives
+\[
+ B_c^{-1}\le M_c+2\eta_c\sqrt{\av{f,df}-M_c^2}+X_c^2 .
+\]
+The integer trial and norm bounds of Appendix~\ref{app:data} give
+\begin{equation}
+ 0.911028210655250<1/\beta_c<0.911028224078377,\qquad
+ B_c>0.245036691319253 .
+ \label{eq:crit}
+\end{equation}
+Only $1.097<\beta_c<1.097661$ and $B_c>0.245$ enter the density proof.
+
+
+\section{Finite inequalities and reproducible data}
+\label{app:data}
+
+\subsection{Trial family and exact moments}
+
+For three distances obeying the triangle inequalities, put
+$a=(r+d-s)/2$, $b'=(s+d-r)/2$ and $c=(r+s-d)/2$.
+These perimetric coordinates run independently over the positive
+octant. They give $r=a+c$, $s=b'+c$, $d=a+b'$ and volume
+$16\pi^2 J_0\dd a\dd b'\dd c$ with $J_0=rsd$. For positive rational
+rates $A,C$, let $\xi=Aa$, $\zeta=Ab'$ and $\chi=Cc$. Each trial is
+\begin{equation}
+ f=\expo^{-(\xi+\zeta+\chi)/2}
+   \sum_{i+j+k\le n}t_{ijk}L_i(\xi)L_j(\zeta)L_k(\chi),
+ \qquad t_{ijk}=t_{jik},
+ \label{eq:trial}
+\end{equation}
+where $L_j$ is the ordinary Laguerre polynomial. The integer data
+list $i\ge j$ in increasing total degree, then increasing $i$ and
+$j$. The trials belong to $H^2$ since the only second-derivative
+singularities are inverse distances and the exponential controls the
+tail. Normalization cancels the common factor $16\pi^2/(A^2C)$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Trial family & $n$ & $A$ & $C$ & Knots in $\beta$ or purpose\\
+\midrule
+h&34&2&4& $1$ (hydride comparison)\\
+i&20&2&4& $0.50,\ 0.56,\ 0.62,\ 0.68,\ 0.74,\ 0.79,\ 0.84$\\
+j&23&2&4& $0.84,\ 0.88,\ 0.92,\ 0.95,\ 0.975,\ 0.995$\\
+k&26&2&4& $0.995,\ 1.010,\ 1.024,\ 1.038,\ 1.052$\\
+l&32&1.75&3.5& $1.052,\ 1.060,\ 1.068,\ 1.075$\\
+m&36&1.5&3.5& $1.075,\ 1.083,\ 1.089$\\
+n&44&1.5&3.5& $1.089,\ 1.093,\ 1.096$\\
+o&52&1.25&3& $1.096,\ 1.097661$\\
+Threshold&100&0.9&3& Independent critical bound \eqref{eq:crit}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To compute the action on the polynomial part, use
+$zL_i=(2i+1)L_i-iL_{i-1}-(i+1)L_{i+1}$ and
+$L_i'=-\sum_{j<i}L_j$, including the derivative of the exponential.
+In the three distances the Laplacian acts as
+\begin{align*}
+ \Delta_x+\Delta_y={}&\partial_{rr}+\partial_{ss}+2\partial_{dd}
+ +\tfrac2r\partial_r+\tfrac2s\partial_s+\tfrac4d\partial_d\\
+ &+\frac{r^2+d^2-s^2}{rd}\partial_{rd}
+ +\frac{s^2+d^2-r^2}{sd}\partial_{sd}.
+\end{align*}
+Multiplication by $J_0$ removes the denominators. Thus degree $n+3$
+suffices. Ordinary orthogonality computes the mass, energy and
+distance moments. The contact uses $a=c=0$ so that $L_i(0)=1$.
+
+\subsection{Bounds for the three residual norms}
+
+Let $P_R$ denote the polynomial part of $J_0$ times the residual
+of the unnormalized trial. After division by the trial mass in the
+chosen normalization, the three squared norms in
+Appendix~\ref{app:weighted} integrate $P_R^2$ with weights
+$1/J_0$, $1/(rs)$ and $d/(rs)$, respectively, against the product
+exponential measure. To remove these denominators we use the following
+bounds.
+
+\begin{itemize}
+\item For the first norm split $P_R=\xi P_1+\zeta P_2+\chi P_3$
+by successive differences from the value at zero along each axis.
+The final constant is zero. Apply the triangle inequality with
+$\xi^2/J_0\le A^2/s\le A^2\sqrt{AC}/(2\sqrt{\zeta\chi})$,
+its exchanged counterpart, and
+$\chi^2/J_0\le C^2/d\le C^2A/(2\sqrt{\xi\zeta})$.
+\item For the second, multiply
+$a+c\ge3(a^2c/4)^{1/3}$ and its counterpart for $b'$ to obtain
+$rs\ge9(ab'c/4)^{2/3}$.
+\item For the third use $d/(rs)\le1/r+1/s$ and the square-root
+bounds on each factor in the first item.
+\end{itemize}
+The resulting powers are separable. For $\alpha=1/2$ or $2/3$ use
+\[
+ L_j=\sum_{i=0}^j\frac{(\alpha)_{j-i}}{(j-i)!}L_i^{(-\alpha)},\qquad
+ \int_0^\infty z^{-\alpha}\expo^{-z}(L_i^{(-\alpha)}(z))^2\dd z
+ =\Gamma(1-\alpha)\frac{(1-\alpha)_i}{i!},
+\]
+where $(a)_i$ is the rising factorial. These are the Laguerre
+connection and orthogonality identities, also obtained by comparing
+generating functions. The bounds $\Gamma(1/3)\le3$ by log convexity
+and $\pi<355/113$ leave rational operations and outward bounds
+on roots. For the threshold trial only the second and third norms are
+needed, using $V$-normalization and the residual $\Q_{g_c} f$.
+
+\subsection{Certifying a full interval of radii}
+
+For \eqref{eq:slice} let $f_r,f_s,f_d$ denote partial derivatives of
+\eqref{eq:trial} with the other distances fixed. The chain rule gives
+the polynomial
+\begin{align*}
+ Q=\expo^{\xi+\zeta+\chi}\big[&
+ J_0(L^2f^2-f_r^2-f_s^2-2f_d^2)\\
+ &-s(r^2+d^2-s^2)f_rf_d-r(s^2+d^2-r^2)f_sf_d\big].
+\end{align*}
+The bracket is $J_0(L^2 f^2-|\nabla_{x,y} f|^2)$. Integrate $Q$
+against $\exp(-Ab')\dd b'$ to obtain $\bar Q(a,c)$. At fixed $r$
+put $a=rt$, $c=r(1-t)$. Up to positive factors the required sign
+is that of
+\[
+ r^{-1}\int_0^1\bar Q(rt,r(1-t))\expo^{(C-A)rt}\dd t .
+\]
+The constant coefficient of $\bar Q$ vanishes. A monomial $v a^i c^j$
+contributes at exponential order $k$ the term
+\[
+ v\,\frac{(C-A)^k}{k!}\frac{(i+k)!\,j!}{(i+j+k+1)!}\,r^{i+j+k-1}.
+\]
+For a lower bound retain orders through 28 and, for $v<0$, add
+order 29 divided by $1-0.9(C-A)/30$. This bounds the remaining
+series by its successive term ratio. For the resulting polynomial
+$P$ of degree $n_P$, positivity of all coefficients of
+$(1+z)^{n_P}P(0.9z/(1+z))$ proves positivity through $0.9$,
+including the limiting endpoint by the leading coefficient.
+The check includes the sign of the constant used for normalization.
+
+\subsection{Certifying a full interval of couplings}
+
+On each interval take $\beta=\beta_0+t\Delta\beta$ and
+$f=(1-t)f_0+t f_1$ with $0\le t\le1$. The endpoints are rescaled
+by positive rational factors to nearly equal norms. Normalize this
+interpolant to get $\phi$. For the local test, check the two endpoint
+polynomials and the mixed polynomial $Q(f_0+f_1)-Q(f_0)-Q(f_1)$
+separately. Their coefficients in the quadratic interpolation are
+nonnegative. For normalized moments, expand numerator and denominator
+in the Bernstein basis of equal degree. Positive denominator
+coefficients turn the quotient into a convex combination of the
+coefficient ratios. The degree is three for $\Q_\beta$ and two for
+the mass before degree elevation.
+
+For the residual let $i_0,i_1$ be endpoint Rayleigh quotients,
+$i_c=(1-t)i_0+t i_1$ and $\Delta i=i_1-i_0$. The exact identity
+\begin{align*}
+ (\Q_\beta-i_c)f={}&(1-t)(\Q_{\beta_0}-i_0)f_0+
+ t(\Q_{\beta_1}-i_1)f_1\\
+ &+t(1-t)(\Delta\beta V+\Delta i)(f_1-f_0)
+\end{align*}
+reduces the interpolation error to norms of the difference of two
+known trials. For the unweighted norm apply Hardy and exchange symmetry
+to bound $\norm{Vh}\le2\sqrt{\av{h,Th}}$ for $h=f_1-f_0$.
+The two weighted squares use only the moments of $V,1,d,d^2$.
+Use $t(1-t)\le1/4$, divide by the lower norm bound, and add
+$|i-i_c|$ times the weighted norm of $\phi$. The difference of
+quotients is bounded by the same Bernstein procedure.
+
+Finally split $[0,0.9]$ into 16 equal closed intervals. Bound
+$\sqrt b$ at the right endpoint and $1/b$ at the left, discarding
+the $1/b$ alternatives in the first interval. For $J(b)$ use
+$\sum_{k=0}^{11}(-2b)^k/(k!(k+3))$ at the right endpoint, a
+lower bound by Taylor's theorem. The largest upper bound in
+\eqref{eq:ball} is less than $2.939517$ on the full cover.
+It occurs in family n on $[1.093,1.096]$, while the last interval
+of family o gives less than $2.753761$ using $\mu=0$.
+
+\clearpage
+\subsection{Reproduction of the bounds and figures}
+The supplementary archive contains the integer arrays and two
+independent arithmetic checks. With the listed Python dependencies,
+run \texttt{python -I -B threshold/certify.py} for \eqref{eq:crit}
+and \texttt{python -I -B certify.py} for the core and exterior bounds.
+The latter reconstructs the moments and checks the supplied tables.
+For example, on $[1.093,1.096]$ the estimates give $X_e<0.01693$,
+$G_e<0.02896$, $H_e<0.11419$ and $M>1.31052$.
+The calculation retains unrounded bounds in \eqref{eq:core}.
+These calculations verify finite inequalities. The spectral and
+regularity arguments above enter analytically.
+
+Figure~\ref{fig:hydride} uses the hydride comparison trial. At each
+fixed $r$ the same substitution $a=rt$, $c=r(1-t)$ reduces the
+density to quadrature over $t$ and $b'$. We use 54 Gauss--Legendre
+nodes and 37 Gauss--Laguerre nodes, respectively. The figure script
+also checks radial normalization and repeats selected slices with 72
+Legendre nodes. Solving for the crossing and integrating the difference
+of radial probabilities up to it gives $0.29205$ with both 40 and
+70 Legendre nodes. The plotted quadrature values do not enter the proof.
+
+\begingroup
+\small
 \bibliographystyle{plain}
 \bibliography{references}
+\endgroup
 \end{document}

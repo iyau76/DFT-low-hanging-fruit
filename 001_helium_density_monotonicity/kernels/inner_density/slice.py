@@ -87,6 +87,7 @@ def prove(d,L,R,K=28,pair=None):
     rho,kin=pair
     p=rho*L.numerator**2-kin*L.denominator**2
     c=integrate(p,d['C']-d['A'],R,K)
+    assert c[0] > 0, "The normalization must preserve the sign of the slice bound"
     val=bernstein_min(c,R)
     return F(int(val.numerator),int(val.denominator))/F(int(c[0].numerator),int(c[0].denominator))
 

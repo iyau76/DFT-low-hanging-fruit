@@ -1,6 +1,6 @@
 # 如何增加一个问题
 
-每个三位编号对应一个可单独陈述的物理问题。相关推论可以先放在 notes，附在同一证明中使用的小引理一般沿用该题编号。已有编号不因排序变化而重排。
+每个三位编号对应一个可单独陈述的物理问题。题名采用学术陈述句或名词短语，README.md 首行与 claim.json 的 title 一致。参阅[写作与审读标准](WRITING.md)。相关推论可以先放在 notes，附在同一证明中使用的小引理一般沿用该题编号。已有编号不因排序变化而重排。
 
 ## 一项结果需要什么
 
@@ -24,4 +24,4 @@ python tools/check.py --papers
 
 ## 公开前
 
-先核对作者、贡献、引用、数据许可、AI 参与说明和发行许可，再按 [Hexagon](https://hexagonmath.org/about) 或 [arXiv](https://info.arxiv.org/help/submit_tex.html) 的最新规则处理。打包脚本只生成 TeX 文字与书目，依赖代码或长篇补证的稿件还需要可引用的补充材料入口。
+先核对作者、贡献、引用、数据许可、AI 参与说明和发行许可，再按 [Hexagon](https://hexagonmath.org/about) 或 [arXiv](https://info.arxiv.org/help/submit_tex.html) 的最新规则处理。有插图的稿件把 make_figures.py、矢量 PDF 和 SVG 或 PNG 预览放入 figures/。脚本将该目录、计算内核及依赖表随 TeX 和书目一起打包。新增条目若需要其他数据文件，应一并补入 tools/check.py 并验证解包重绘。投稿时根据接收方要求将复算代码与数据作为补充材料另附。
