@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\title{A finite-field dipole-orthogonal response test in the helium dimer}
+\author{}
+\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+Let the electronic Hamiltonian be $H+\sum_i t_i O_i$ with the nuclei fixed. The variational ground-state energy is concave in $t$; wherever twice differentiable, $K=-E''\succeq0$. This follows because the minimum of affine expectation values is concave. For background on density response see Ref.~\cite{gross}.
+Consider the response restricted to uniform electric potentials $\mathbf r$ and a smooth bias $b$:
+\[
+K=\begin{pmatrix}A&v\\v^T&d\end{pmatrix},\quad A\succ0.
+\]
+Uniform-field induced densities determine $A,v$, whereas the dipole polarizability determines $A$. Completing the square gives
+\[
+(u,s)^TK(u,s)=(u+A^{-1}vs)^TA(u+A^{-1}vs)
++s^2(d-v^TA^{-1}v).
+\]
+Consequently, $w=b-\mathbf r^TA^{-1}v$ has vanishing cross response with every uniform field, while $K(w,w)=d-v^TA^{-1}v\ge0$. Every nonnegative last term is compatible with the same $A,v$ in an abstract positive semidefinite matrix. This algebra alone gives no upper bound on $d$ and does not show that all such completions are physically realizable by Coulomb systems.
+
+\paragraph{Finite numerical witness.}
+The archived development calculation is all-electron FCI in aug-cc-pVDZ for He$_2$ at a fixed separation of 5.6 bohr. Define $b=\operatorname{erf}(r_A)/r_A-\operatorname{erf}(r_B)/r_B$ in atomic units. Cylindrical symmetry allows the equivalent transverse direction to be omitted. The archived extrapolated density contractions give $d\simeq0.19123738$ and $v^TA^{-1}v\simeq0.00271615$. The remaining fraction is approximately $98.5797\%$. With the coefficient of $b$ fixed at unity, the combination is $w\simeq b+0.03117127 z$ (retaining a tiny transverse term in the calculation).
+
+Direct recomputation of the finite differences from the archived seven field points yields:
+\begin{center}
+\begin{tabular}{ccc}
+step & density response & energy curvature\\\hline
+0.002 &0.188521412&0.188521321\\
+0.001 &0.188521277&0.188521250\\
+0.0005&0.188521243&0.188521232
+\end{tabular}
+\end{center}
+The smallest-step dipole derivative norm is below $1.27\times10^{-8}$. The finite-field reciprocity discrepancy is approximately $1.19\times10^{-7}$. An integer/rational certificate contracts the archived binary64 density data exactly as stored and verifies the interval $98.57\%$--$98.59\%$ for both the projection and direct field. Decimal energy data are rounded in the archive. A residual convergence diagnostic and step comparison supply numerical evidence; no certified bound on the true zero-step error, ground-state isolation, or basis incompleteness is available.
+
+The ratio describes a designed perturbation in one finite-basis calculation. It requires the measured bias self-response for its denominator. Its use is to probe the part of a static response left unconstrained by uniform-field density labels.
+An independent floating-point replication started from the nuclear coordinates, regenerated the one-electron operators and retained all three dipole directions. For each operator we used central differences of the density at steps $10^{-3}$ and $5\times10^{-4}$ and extrapolated by $(4K_{h/2}-K_h)/3$. Symmetrizing the dipole block gave a fraction of $0.98579698$. A separate solve along the compensated direction gave $0.98579704$ at the smaller step. These are numerical checks of the finite-basis calculation.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "001",
+  "title": "电子密度从核到远处一直下降吗？",
+  "kind": "解析证明与区间界",
+  "statement": "n′(0+) = −2Zn(0)，所有 r > 0 有 −2Zn(r) < n′(r) < 0。",
+  "hypotheses": [
+    "三维固定点核双电子库仑体系",
+    "正排斥、可归一正基态，含临界态",
+    "径向体密度"
+  ],
+  "requires": [
+    "006"
+  ],
+  "check": "23 个内区面板与 22,200 个外区格",
+  "manual": "路径角比较、谱投影、残差到逐点导数、006 的谱论输入",
+  "output": "CERTIFIED: small-beta constants, 22200 exterior cells and 23 inner panels conditional on the critical inputs in 006",
+  "formalized": false
+}

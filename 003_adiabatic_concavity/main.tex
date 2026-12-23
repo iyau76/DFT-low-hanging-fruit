@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Quantitative concavity along the fixed-density Coulomb adiabatic connection}
+\author{}
+\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+The constrained-search functional is concave in the coupling parameter as an infimum of affine functions \cite{kusakabe,laestadius}. We establish a uniform positive modulus on each compact coupling interval. The search domain is the usual finite-kinetic-energy fermionic domain \cite{lewin}.
+\begin{theorem}
+Fix $N\ge2$, a spin-summed density $n$ represented by a finite-kinetic-energy state on $(\mathbb R^3)^N$, and a compact interval $J\subset\mathbb R$. For the pure-state or unrestricted fixed-$N$ ensemble search
+\[
+ F(\lambda)=\inf_{\Gamma\mapsto n}\langle T+\lambda V\rangle_\Gamma,\quad
+ T=-\tfrac12\sum_i\Delta_i,\quad V=\sum_{i<j}|r_i-r_j|^{-1},
+\]
+there exists $\mu>0$ such that for every $x,y\in J$, $0\le\theta\le1$,
+\[
+ F((1-\theta)x+\theta y)\ge(1-\theta)F(x)+\theta F(y)
+ +\tfrac12\mu\theta(1-\theta)(y-x)^2.
+\]
+\end{theorem}
+\begin{proof}
+Rescale space so that the mass outside the unit ball is at most $1/2$. Under $r=Rr'$, energies scale by $R^{-2}$ and couplings by $R$, so the quadratic modulus is invariant.
+
+Combine spin and ensemble labels into a Hilbert-valued amplitude $\Psi$ (with ensemble components $\sqrt{p_\alpha}\psi_\alpha$). Set $P=\|\Psi\|^2$, $u=\sqrt P$. The norm chain rule gives $\|\nabla u\|_2^2\le2T$ and $\|u\|_2=1$. Hardy's inequality in one particle coordinate and Cauchy--Schwarz give $V\le2q\sqrt{2T}$, $q=\binom N2$. For $\Lambda=\max_J|\lambda|$, completion of the square gives
+$T+\lambda V\ge T/2-4\Lambda^2q^2$. If $E$ is the maximum on $J$ of the energy of a feasible trial state, all unit-error near-minimizers satisfy $T\le K=\max(1,2(E+1)+8\Lambda^2q^2)$.
+
+Write $D=B_1^N$, $Q=B_2^N$, $U=|D|$, $C=|Q|$, $d=3N$. The union bound gives $\int_D P\ge1/2$. Average $u$ over the translated cube $[-\ell,\ell]^d$, where $\ell=(32dK)^{-1/2}$. The translation bound $\|u(\cdot+z)-u\|_2\le|z|\|\nabla u\|_2$ and Jensen give $\|u-\bar u\|_2^2\le1/16$, while $\|\bar u\|_\infty\le(2\ell)^{-d/2}$. Thus for $M=4(2\ell)^{-d}$, $\int_{P>M}P\le4\|u-\bar u\|_2^2\le1/4$. Set $h=P/(M+P)$ and $m=1/(8MU)$. On $P\le M$, $h\ge P/(2M)$, hence $\mathbb E_Dh\ge m$.
+
+Split a configuration into $X=r_1$ and $Y=(r_2,\ldots,r_N)$. Use independent uniform $X_i,Y_j$ in the corresponding factors of $D$, and write $h_{ij}=h(X_i,Y_j)$. Twice applying Jensen,
+\[
+ \mathbb E\prod_{ij}h_{ij}
+ =\mathbb E_{X_1,X_2}(\mathbb E_Y h(X_1,Y)h(X_2,Y))^2
+ \ge (\mathbb E_Y(\mathbb E_Xh)^2)^2\ge m^4.
+\]
+Let $A=V_{11}+V_{22}-V_{12}-V_{21}$, with internal $Y$ interactions cancelling. Write $d_{ija}=|X_i-y_{ja}|$, $a=2,\ldots,N$. Fix every variable except $y_{12}$, and use polar coordinates centered at $X_1$ with polar axis $X_2-X_1$. For $r=|y_{12}-X_1|$, $D_X=|X_2-X_1|$ and polar cosine $s$, the only varying term at fixed $r$ is
+$-(r^2+D_X^2-2rD_Xs)^{-1/2}$.
+On the interval where $|X_2-y_{12}|\le2$ its derivative in $s$ has magnitude at least $rD_X/8$. Thus the angular set where $|A|\le\alpha$ has cosine length at most $16\alpha/(rD_X)$. Integrating $2\pi r^2dr$ over $0<r<2$ bounds the volume by $64\pi\alpha/D_X$. The exceptional collisions have zero volume. Spherical integration gives, at $|X_1|=p\le1$,
+\[
+ \int_{B_1}\frac{dX_2}{|X_2-X_1|}
+ =4\pi\left(\frac{p^2}{3}+\frac{1-p^2}{2}\right).
+\]
+Since $\mathbb E p^2=3/5$, $\mathbb E D_X^{-1}=6/5$, and $\Pr(|A|\le\alpha)\le288\alpha/5$. Put $k=4(N-1)$, $\alpha=m^4/400$, $\epsilon=(m^4/(4k))^{1/3}$. Each collision neighborhood $d_{ija}<\epsilon$ has probability at most $\epsilon^3$. Deleting all these neighborhoods and $|A|\le\alpha$ leaves four-corner weight at least $m^4/2$.
+
+Define $B=\prod_{i=1}^{2N}\min(1,(2-|r_i|)_+)$ over the coordinates of the two configurations and
+\[
+ S=B\frac{\epsilon}{k} A\prod_{ija}\min(1,d_{ija}/\epsilon).
+\]
+Each of its $k$ terms is a product of bounded Lipschitz factors, after replacing $\epsilon d^{-1}\min(1,d/\epsilon)$ by $\min(1,\epsilon/d)$. Each distance is $\sqrt2$-Lipschitz, and each truncated factor has derivative bound $1/\epsilon$. Consequently $|S|\le1$, $\operatorname{Lip}S\le L=2N+\sqrt2 k/\epsilon$, and $AS\ge0$. Row or column exchange reverses the sign of $S$.
+
+Set $J_0=C^{-1}\int S h_{12}h_{21}h_{22}\,dX_2dY_2$ and $g_0=(1-h_{11})J_0$. The integral is supported in $Q$ in each configuration. Then $Pg_0=M C^{-1}\int S\prod h_{ij}\,dX_2dY_2$. Integrating in either $X_1$ or $Y_1$ gives zero by row or column exchange, respectively. Average $g_0$ over particle permutations to obtain a symmetric $g$ with zero perturbation of every one-particle marginal. The symmetry of $P,V$ and the four changes of variables give
+\[
+ I=\int PVg=\frac{M}{4C}\int AS\prod h_{ij}\,d\omega
+ \ge I_0=\frac{MU^2\epsilon\alpha^2m^4}{8Ck}>0.
+\]
+Here the integral on the surviving region of $D\times D$ has $B=1$ and $AS\ge\epsilon\alpha^2/k$.
+
+The function $h(u)$ is bounded and in $H^1$, with $|h'|\le2/\sqrt M$, $u|h'|\le1/2$, and $u(1-h)\le\sqrt M/2$. Each $h_{ij}$ is locally $H^1$ after a coordinate projection, as follows by smooth approximation on bounded products. The integrand defining $J_0$ is compactly supported $H^1$, so differentiation under integration follows by Fubini in the weak derivative formula. The derivative of $S$ contributes at most $L$ pointwise. For the derivative on $h_{12}$, Jensen and exchange of $Y_1,Y_2$ give
+\[
+ \int_Q\left(C^{-1}\int_Q |\nabla_X h(X_1,Y_2)|\,dz_2\right)^2dz_1
+ \le \int_Q|\nabla_X h|^2 .
+\]
+The $h_{21}$ term has the corresponding bound with $Y$. Multiplication by $u(1-h)$ makes each of these contributions at most $\|\nabla u\|_2$. The derivative of the prefactor contributes at most $\|\nabla u\|_2/2$. Thus $\|u\nabla g\|_2\le L+3\sqrt{2K}$ after permutation averaging.
+
+For $|t|\le1/2$, set $\Psi_t=\sqrt{1+tg}\Psi$. The scalar factor is symmetric, so the fermionic subspace is preserved. The zero marginal perturbation preserves normalization and density. The product belongs to $H^1$: truncate the Hilbert-valued amplitude radially, use the weak product rule, then pass to the limit with $u|\nabla g|\in L^2$. For ensembles the multiplication sends $\Gamma$ to $M_t\Gamma M_t$, where $M_t$ multiplies by $\sqrt{1+tg}$. This is positive trace-class with trace one, and form traces equal the summed component energies by monotone spectral truncation. Expansion gives
+\[
+ T_t=T+tD_0+\frac{t^2}{8}\int\frac{P|\nabla g|^2}{1+tg},
+ \quad D_0=\frac12\int g\|\nabla\Psi\|^2+\frac14\int\nabla P\cdot\nabla g.
+\]
+The cross term is integrable by Cauchy--Schwarz. Set $\kappa=(L+3\sqrt{2K})^2/4$, so the remainder is at most $\kappa t^2$. Also $V_t=V+tI$.
+
+At $\lambda_0=(1-\theta)x+\theta y$, take a $\delta$-near-minimizer ($0<\delta\le1$) with its direction $g$ above. For either endpoint $\lambda_0+s$, use $t=-bs$ where
+\[
+ b=\min\left(\frac1{2\max(1,\operatorname{diam} J)},\,\frac{I_0}{2\kappa}\right)>0.
+\]
+Then
+\[
+ F(\lambda_0+s)\le F(\lambda_0)+\delta
+ +s[V-b(D_0+\lambda_0 I)]-\tfrac12 bI_0s^2 .
+\]
+The weighted average of the two endpoint estimates cancels the linear term. The weighted average of $s^2$ is $\theta(1-\theta)(y-x)^2$. Let $\delta\to0$ to obtain the conclusion with $\mu=bI_0$.
+\end{proof}
+Any supergradients $W_x,W_y$ satisfy $W_x-W_y\ge\mu(y-x)$ for interior $x<y$ of the interval (use a slightly larger compact interval when needed at endpoints). Uniform scaling $n_\gamma(r)=\gamma^3 n(\gamma r)$ gives $F_\lambda[n_\gamma]=\gamma^2 F_{\lambda/\gamma}[n]$. Taking the right derivative at zero, the theorem on $[0,1]$ gives $F_1[n_\gamma]-F_0[n_\gamma]-\gamma F'_+(0)[n]\le-\mu/2$ for $\gamma\ge1$.
+
+On the whole positive half-axis a fixed positive modulus would force the nonnegative Coulomb slope below zero. A modulus uniform in densities is also impossible: as $\gamma\downarrow0$, any fixed feasible trial state gives $0\le F_\lambda[n_\gamma]\le\gamma^2T+\gamma V$ on $[0,1]$. The one-electron case is affine, as is a search restricted to exactly $N$ one-particle spin orbitals. Fixing a rank-$N$ one-particle occupied projector likewise uniquely fixes the Slater determinant and yields an affine curve.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

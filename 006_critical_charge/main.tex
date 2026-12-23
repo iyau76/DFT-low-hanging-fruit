@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\br}[1]{\langle #1\rangle}
+\title{A weighted residual enclosure for the two-electron binding threshold}
+\author{}\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+As the nuclear charge decreases, the two-electron eigenvalue meets the one-electron threshold. Although the ordinary spectral gap closes, a comparison with the hydrogen negative ion still bounds the dimension of a positive subspace. We exploit this fact twice, first to enclose the critical charge and then to bound the Coulomb expectation in the normalized threshold state. The computation uses the integer coefficients of one trial function.
+\end{abstract}
+
+\section{The spectral comparison}
+Consider a fixed point nucleus and two nonrelativistic electrons in atomic units, without external fields. Let $Z_c$ be the infimum of charges with energy strictly below $-Z^2/2$. For an account of high precision variational estimates see \cite{drake}. In coordinates $x,y$ scaled by $Z$ put $r=|x|,\ s=|y|,\ d=|x-y|$, and define
+\[
+ V=1/d,\quad q_b=\tfrac12(\Delta_x+\Delta_y)+1/r+1/s-1/2-bV,
+ \qquad b=1/Z,\quad \beta=1/Z_c .
+\]
+Binding means $q_b$ has a positive direction. The spatial ground state is symmetric. Use the existence of a normalizable critical state \cite{threshold} and the one-bound-state theorem for the hydride ion \cite{hill}. Thus $A=-q_\beta\ge0$ has a zero mode $\phi$, and $q_1$ has positive index one. Normalize $\phi$ and a real symmetric trial $\psi$ by $\norm{f}_V^2=\br{f,Vf}=1$. Put $B=1/\norm{\phi}_2^2$. This is the expectation of $1/d$ in the ordinary normalized state, in scaled coordinates.
+
+\begin{theorem}
+With the integer trial specified in the accompanying data, the following bounds hold:
+\[
+ 0.911028210655250<Z_c<0.911028224078377,\qquad
+ B>0.245036691319253 .
+\]
+\end{theorem}
+\begin{proof}
+Write $g=\br{\psi,q_0\psi}>1$, $\gamma=g-1$, $\delta^2=\norm{\sqrt d\,q_g\psi}_2^2$, and $D=\norm{d q_g\psi}_2$.
+If $u\perp V\phi$ then $q_1[u]\le0$ by the index bound, since $q_1\phi=(\beta-1)V\phi$. Decomposition along $\phi$ gives
+\[
+ A[u]\ge(\beta-1)(\norm{u}_V^2-|\br{u,V\phi}|^2)
+\]
+for any form-domain $u$. Further,
+$q_1[f]\le|\br{f,q_1\psi}|^2/\gamma$
+by subtracting the $q_1$-projection onto $\psi$. Since $q_1\psi=q_g\psi+\gamma V\psi$ and $\br{\psi,q_g\psi}=0$, weighted Cauchy--Schwarz gives $q_1[f]\le(\delta^2+\gamma^2)\norm f_V^2/\gamma$. Testing the critical state and then the trial yields
+\[
+ 0\le p=\beta-g\le\Delta=\delta^2/\gamma .
+\]
+
+Choose the sign of $\phi$ to make $a=\br{\phi,V\psi}\ge0$. Then $1-a^2\le\Delta/\gamma$. For $e=\phi-\psi$ this gives $\norm e_V^2\le\eta^2=\Delta/(\gamma-\Delta)$ when $\Delta<\gamma$. To remove the weight set $M=\norm\psi_2^2$, $X=\norm e_2$ and $w=\min(\sqrt d,\sqrt L)$. Integration by parts gives
+\[
+ A[we]=\br{w^2e,Ae}+
+ \tfrac12\int (|\nabla_xw|^2+|\nabla_yw|^2)e^2 .
+\]
+At the diagonal one can first replace $\sqrt d$ by $\sqrt{d+\epsilon}-\sqrt\epsilon$, then pass to the limit using $e^2/d$ as a majorant for the derivative term. The cost is at most $\eta^2/4$. Also $Ae=q_g\psi-pV\psi$ and $|\br{we,V\phi}|\le\eta(\sqrt M+X)$. The form bound for $we$, followed by monotone convergence as $L$ increases, yields
+\[
+ \gamma X^2\le\gamma\eta^2(\sqrt M+X)^2+
+ (D+\Delta\sqrt M)X+\eta^2/4 .
+\]
+Use the positive quadratic root as an upper bound for $X$. Finally $\br{e,V\psi}\le0$. Subtract $M$ from $d$ inside $\br{e,Vd\psi}$ to obtain
+\[
+ B^{-1}\le M+2\eta\sqrt{\br{\psi,d\psi}-M^2}+X^2.
+\]
+The centered moment keeps this estimate useful without solving a second variational problem. The finite evaluations below give the reported inequalities.
+\end{proof}
+
+\section{Exact evaluation of the trial and remainder bounds}
+Set $r=a+c,\ s=b'+c,\ d=a+b'$ with $a,b',c\ge0$. Write $x_1=u a,\ x_2=u b',\ x_3=v c$, with $u=9/10,\ v=3$. The volume factor is $J=rsd$ up to a constant which cancels. Use $\exp(-\sum x_i/2)$ times a polynomial $P$ in the product Laguerre basis of total degree 100. The supplied coefficients are ordered by total degree, then first and second indices in increasing order with the first at least the second. Reflect across the diagonal to complete the tensor. A common normalization is immaterial. The trial belongs to $H^2$ since each inverse-distance singularity in its second derivatives is locally square integrable.
+
+For the unnormalized trial let $H,W$ be the polynomial parts of $KJq_0\psi,KJV\psi$ before normalization, $K=2\cdot9^3\cdot40^2$. They are obtained by the coordinate chain rule using
+$xL_j=(2j+1)L_j-(j+1)L_{j+1}-jL_{j-1}$ and $L'_j=-\sum_{k<j}L_k$.
+The derivative includes the exponential. Only multiplications raise degree, by at most three in total. Put $h=P\cdot H$, $w=P\cdot W$, $R=wH-hW$. Ordinary orthogonality gives $g=h/w$, $M=(dP)\cdot W/w$ and $\br{\psi,d\psi}=(dP)\cdot(dW)/w$ in the normalized trial. For $j=0,1$ the integrals giving $\delta^2,D^2$ respectively are
+\[
+ (Kw^3)^{-1}\int e^{-\sum x_i}R^2\,d^j/(rs)\,d^3x .
+\]
+For $j=0$, AM--GM gives $rs\ge9(ab'c/4)^{2/3}$. For $j=1$, $d/(rs)\le 1/r+1/s$, with $1/s\le\sqrt{uv}/(2\sqrt{x_2x_3})$ and an equal contribution from $1/r$ by symmetry.
+For each weighted axis use
+\[
+ L_j=\sum_{i=0}^j\frac{(\alpha)_{j-i}}{(j-i)!} L_i^{(-\alpha)},\qquad
+ \norm{L_i^{(-\alpha)}}^2_{x^{-\alpha}e^{-x}}=
+ \Gamma(1-\alpha)\frac{(1-\alpha)_i}{i!}.
+\]
+Use $\alpha=2/3$ on all three axes or $1/2$ on the last two. Removing the gamma factors, the respective rational norm sums are multiplied by upper bounds $342/25$ and $110/21$, since $\Gamma(1/3)\le3$ by log convexity, $(4u^2v)^{2/3}<114/25$, $\pi<22/7$ and $\sqrt{uv}<5/3$. All polynomial operations use integers with common denominators. Rational square roots are bounded above by adding one unit after integer truncation on a grid of spacing $10^{-24}$. The optimization of the trial plays no role in the error bounds.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T^3}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title{A positive correlation curvature between disjoint spin probes}
+\author{}
+\date{}
+\maketitle
+\begin{abstract}
+We exhibit a finite-coupling, continuum two-electron witness for a nonlocal correlation spin Hessian after full exchange subtraction. Explicit lattice bounds certify the sign without truncating the physical response space.
+\end{abstract}
+\section{Statement}
+Spin kernels of electron gases are known to be nonlocal, including the extensively studied two-dimensional case \cite{davoudi2001}. Here the question is a strict sign for a specific separated-support test in a finite three-dimensional system.
+
+Use normalized Haar measure on $\T=(\mathbb R/2\pi\mathbb Z)^3$ and the Hamiltonian
+\[
+ H_\lambda=-\tfrac12(\Delta_x+\Delta_y)+\lambda V(x-y),
+ \qquad V_p=|p|^{-2}\ (p\ne0),\quad V_0=0.
+\]
+There is one electron of each spin. The positive ground state $g(x-y)$ is normalized with $n=2$, $m=0$. Write $K_\lambda$ for the spin Hessian of the constrained-search functional at fixed total density $n=2$, acting on zero-average magnetizations. Let $f(x)=\sin(4x_1)$ when $|x_1|\le\pi/4$ and zero otherwise, and $f_s=\rho*f$ where $\rho$ is an even smooth probability density supported on $[-10^{-3},10^{-3}]$. Set $j_s(x)=f_s(x_1-\pi)$.
+\begin{theorem}
+For $0<\lambda\le10^{-9}$,
+\[
+ \langle f_s,(K_\lambda+\Delta/8+\lambda V/2) j_s\rangle
+ >0.018\lambda^2.
+\]
+Here $V$ in the Hessian denotes convolution. The expression in parentheses is the correlation Hessian in the spin-restricted single-orbital reference with complete exact exchange. Any twice differentiable finite-derivative semilocal correlation functional gives zero in this test.
+\end{theorem}
+\section{Full inverse response}
+Write $D=-\Delta$, so $(D+\lambda V)g=Eg$ in the relative coordinate. A spin field couples as $-[b(x)-b(y)]$. In the total-momentum sector $q\ne0$, define
+\[
+ B_qg=(e^{iqx}-e^{iqy})g,quad d_q(p)=\tfrac12(|p|^2+|p-q|^2),
+ \quad T_q=d_q+\lambda V-E.
+\]
+The Fourier representation of $V$ in $T_q$ is convolution in momentum. Second-order ground-state perturbation yields
+$\chi(q)=2\langle B_qg,T_q^{-1}B_qg\rangle$. Since the ground-state transform gives
+\[
+ \|B_qg\|^2=2-2(g^2)_q,\qquad
+ \langle B_qg,T_qB_qg\rangle=|q|^2,
+\]
+Cauchy--Schwarz yields $\chi(q)\ge2\|B_qg\|^4/|q|^2$. In the weak-coupling region below it is positive and comparable to $|q|^{-2}$. Thus $K=\chi^{-1}$ is defined as a form on $H^1$.
+
+For a smooth real zero-average direction $h$, set $b=Kh$ and
+$u=(H-E)^{-1}(b(x)-b(y))g$ orthogonal to $g$. Then $u$ is exchange antisymmetric and $4\int gu\,dy=h$. The probability interpolation
+\[
+ \psi_t=(g^2+2tgu)^{1/2}
+\]
+has exact density sum $2$, magnetization $th$ and norm one. It is admissible for small $t$ since $g$ is bounded below and $u$ is bounded. Indeed sectorwise $H^2$ relative-coordinate estimates from the free resolvent and bounded relative perturbation grow at most polynomially in $q$, whereas smooth $b$ has rapidly decreasing coefficients. The interpolation has derivative $u$ in the energy form domain (by the product and chain rules with positive lower bound). Its energy increment is $t^2\langle u,(H-E)u\rangle+o(t^2)=t^2\langle h,Kh\rangle/2+o(t^2)$. The ground-state energy in external field $tb$ supplies the reverse inequality via its Legendre variational bound. Polarization establishes the fixed-density mixed Hessian.
+
+At fixed $n=2$, $n_\uparrow=1+m/2$, $n_\downarrow=1-m/2$, the two real orbitals are square roots of these densities. Their kinetic Hessian has symbol $|q|^2/8$. Hartree is independent of $m$ and $E_x=-\lambda\sum_\sigma(n_\sigma|V|n_\sigma)/2$ gives symbol $-\lambda V_q/2$. All spin derivatives of a finite-order local integrand give zero between $f_s$ and $j_s$, whose supports have distance at least $\pi/2-0.002$.
+
+\section{Expansion and lattice bounds}
+Put $\epsilon_q=|q|^2/2$, $c_q=(g^2)_q$ and $r_q=(T_q-\epsilon_q)B_qg$. The resolvent identity using the first moment above gives
+\[
+ \chi(q)=\frac4{\epsilon_q}-\frac{8c_q}{\epsilon_q}
+ +\frac{2}{\epsilon_q^2}\langle r_q,T_q^{-1}r_q\rangle.
+\]
+The commutator coefficient is
+$(r_q)_p=q\cdot(p-q)g_{p-q}+q\cdot p\,g_p$.
+In $g=1+\lambda a+\lambda^2 d+O(\lambda^3)$, the nonzero-mode coefficients are $a_p=-|p|^{-4}$ and $d_p=-(V*a)_p/|p|^2$, with $a_0=0$. Expanding the scalar reciprocal yields
+\begin{align*}
+ K_\lambda(q)&=|q|^2/8-\lambda V_q/2+\lambda^2 K_2(q)+O(\lambda^3),\\
+ K_2(q)&=2/|q|^6-(V*a)_q/2+|q|^2(a*a)_q/4\\
+ &\quad-\tfrac18\sum_p\frac{[q\cdot(p-q)a_{p-q}+q\cdot p\,a_p]^2}{d_q(p)}.
+\end{align*}
+All sums converge absolutely. Let $S=\sum_{p\ne0}|p|^{-4}$. Summing the cube of radius 8 by exact rationals and bounding the remaining shells by $26/8$ gives $S<19$. The positive convolution terms are bounded by $S/2$ and $S$, respectively, using $|q|^2\le2(|p|^2+|p-q|^2)$ and nonzero lattice lengths at least one. The last term has absolute value at most $2\sum_p|p|^2 a_p^2/3$ by $d_q\ge|q|^2/4$, the square-of-sum bound and cubic symmetry. These sign-aware estimates give $|K_2(q)|<32$ uniformly.
+
+For $q\in\mathbb N$, only axial modes occur. The unsmoothed coefficient is
+$f_q=-4i\sin(q\pi/4)/(\pi(16-q^2))$ for $q\ne4$, with $f_4=-i/8$. Hence the coefficient is a sum of $2(-1)^q|f_q|^2K_2(qe_1)$.
+The integer certificate evaluates the first $24$ modes, each summing the cube $|p|_\infty\le32$ with terms rounded down in units $10^{-16}$. For cube radius $N$ and $s=1-q/(N+1)>0$, shell radius $j>N$ has at most $26j^2$ sites, and $|p-qe_1|\ge sj$. Integration of inverse powers gives the positive tails
+\[
+ \frac{26}{6N^3s^2},\quad
+ \frac{26q^2}{20N^5s^4},
+\]
+and a negative term with magnitude at most
+$13(1+s^{-3})^2/(3N^3)$. The omitted axial modes contribute at most
+\[
+ \frac{1024}{3\pi^2 24^3(1-16/25^2)^2}.
+\]
+The mollification changes the sum by at most $32\eta^2\|f'\|^2=64\eta^2$ because $1-|\widehat\rho_q|^2\le q^2\eta^2$ (average of $1-\cos$ against two independent shifts).
+An alternating Machin series bounds $\pi$. The resulting rational inequalities establish
+\[
+ 0.0197<\langle f_s,K_2j_s\rangle<0.0253.
+\]
+\section{Uniform finite-coupling remainder}
+On $|\lambda|\le 10^{-3}$, the free relative resolvent on $|z|=1/2$ has norms $\ell^2\to\ell^1$ at most $2\sqrt{1+S}<9$ and $D(D-z)^{-1}$ at most 2. Multiplication by $V$ maps bounded functions to $L^2$ with norm at most $\sqrt S<5$. The Riesz projection applied to the constant function gives
+\[
+ \|\tilde g-1\|_{\ell^1}\le48|\lambda|,
+ \quad \|D\tilde g\|_2\le11|\lambda|.
+\]
+Indeed the resolvent difference is bounded using geometric ratio $45|\lambda|$, and contour radius $1/2$, with free resolvent on the constant having norm 2. Bilinear normalization by $(\int\tilde g^2)^{-1/2}$ is analytic since the normalization integral differs from one by at most $96|\lambda|+2304|\lambda|^2$. The normalized branch obeys
+$\|g-1\|_\infty\le112|\lambda|$, $\|Dg\|_2\le12|\lambda|$ (equivalently use that the Riesz projection is bilinearly symmetric and idempotent, so $\int\tilde g^2=\tilde g_0$, giving the sharper normalization estimate). The zero-mode equation gives $|E|\le631|\lambda|^2$ via $\|V\|_2<5$ and $g_0\ge1-112|\lambda|$ in modulus. For real $\lambda$ the branch is strictly positive and therefore the ground state.
+
+Also $\|d_q^{-1}\|_{2\to1}<9$ since $d_q(p)\ge |p|^2/2$ and $d_q(0)\ge1/2$. Thus $\|(\lambda V-E)d_q^{-1}\|\le45|\lambda|+4|E|<0.05$ and $\|T_q^{-1}\|\le5/|q|^2$. For real $\lambda$ positivity follows by continuity and this inverse bound. Bilinear continuation of the formulas to the complex disk gives $\|r_q\|_2\le24|q||\lambda|$. Integration by parts in $D(g^2)$ gives $|q|^2|c_q|\le30|\lambda|$ using $\|g\|_2\le1+112|\lambda|$, $\|Dg\|_2$ and $\|\nabla g\|_2\le\|Dg\|_2$.
+Consequently
+\[
+ \left|\frac{\epsilon_q\chi(q)}4-1\right|
+ \le\frac{60|\lambda|+2880|\lambda|^2}{|q|^2}
+ \le\frac{63|\lambda|}{|q|^2},
+ \qquad |K_\lambda(q)-|q|^2/8|\le9|\lambda|.
+\]
+Cauchy's coefficient estimate bounds the cubic-and-higher remainder uniformly by $9\times10^6|\lambda|^3/(1-1000|\lambda|)$. Since $\|f_s\|\|j_s\|\le1/8$, division by $\lambda^2$ gives a worst endpoint correction less than $0.00113$. The strict lower bound $0.018$ follows, with the exact endpoint arithmetic included in the certificate.
+
+\section{Scope}
+The result isolates correlation after exchange subtraction. It supplies a model-specific regression probe for any semilocal approximation with the stipulated reference and exchange. It certifies neither a material-scale error nor a sign beyond the stated interval.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

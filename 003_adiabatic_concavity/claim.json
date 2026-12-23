@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "003",
+  "title": "保持密度时，排斥能下降得有多快？",
+  "kind": "解析证明",
+  "statement": "每个紧耦合区间上，固定密度的 Fλ 具有正强凹模量，模量可依赖密度、粒子数和区间。",
+  "hypotheses": [
+    "N≥2",
+    "三维库仑相互作用",
+    "具有有限动能代表，纯态或固定 N 系综"
+  ],
+  "requires": [],
+  "check": "四构型消项、梯度代价和显式常数",
+  "manual": "Sobolev 乘积、零边缘扰动及可行性、近极小态的一致估计",
+  "output": "CERTIFIED: exact shell, exclusion, gradient-cost, four-corner signs and quadratic interpolation constants",
+  "formalized": false
+}

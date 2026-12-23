@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "005",
+  "title": "两片零净磁化的薄层会相互影响吗？",
+  "kind": "弱耦合反例",
+  "statement": "指定方向的关联混合曲率大于 0.018 λ²，有限阶二次可微半局域项给零。",
+  "hypotheses": [
+    "三维周期库仑盒，两个电子，定总密度",
+    "指定相离零均值扰动，扣除非相互动能与精确交换",
+    "0 < λ ≤ 10⁻⁹"
+  ],
+  "requires": [],
+  "check": "二阶系数、格点尾项与弱耦合余项",
+  "manual": "连续空间逆响应、谱投影及固定密度 Legendre 变换",
+  "output": "CERTIFIED: cross curvature > 0.018 lambda^2 for 0 < lambda <= 10^-9 under the analytic bounds in main.tex",
+  "formalized": false
+}

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "007",
+  "title": "无穷多条正指数曲线能叠成氦吗？",
+  "kind": "表示不可能性",
+  "statement": "Z≥3/2 时，精确基态体密度不能由正指数混合逐点逼近。",
+  "hypotheses": [
+    "固定核双电子、三维非相对论、无外场",
+    "正权重纯指数，含核点的逐点收敛"
+  ],
+  "requires": [],
+  "check": "核处矩恒等式、能隙和五点判据首项",
+  "manual": "核处导数定理、指数可积性和 Bernstein 表示定理",
+  "output": "CERTIFIED: three cusp identities, Coulomb moment, gap for Z >= 3/2 and cubic test coefficient",
+  "formalized": false
+}

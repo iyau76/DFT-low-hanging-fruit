@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "004",
+  "title": "偶极几乎不变，电子云还会重排吗？",
+  "kind": "有限场数据复算",
+  "statement": "He₂ 在 5.6 bohr、aug-cc-pVDZ 全电子 FCI 下，消去偶极可见分量后，指定偏置保留约 98.58% 自响应。",
+  "hypotheses": [
+    "固定核、18 轨道",
+    "两中心平滑势差与均匀场的线性组合",
+    "存档有限步长数据"
+  ],
+  "requires": [],
+  "check": "He₂ · 5.6 bohr · aug-cc-pVDZ，保留 98.57%–98.59%",
+  "manual": "有限场截断、基组误差和原始 FCI 求解误差未认证",
+  "output": "CERTIFIED: archived He2 aug-cc-pVDZ finite-field rational contractions and direct residual response (98.57--98.59 percent); no continuum or zero-step error bound",
+  "formalized": false
+}

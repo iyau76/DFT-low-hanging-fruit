@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "006",
+  "title": "核电荷降到多少会失去第二个电子？",
+  "kind": "加权残差界",
+  "statement": "0.911028210655250 < Zc < 0.911028224078377，缩放坐标下临界排斥期望 B > 0.245036691319253。",
+  "hypotheses": [
+    "三维双电子、无限核质量",
+    "非相对论、无外场、库仑相互作用",
+    "能量严格低于电离阈值定义束缚"
+  ],
+  "requires": [],
+  "check": "100 次试探态、临界电荷与排斥期望",
+  "manual": "Hill 指数计数、临界态存在、加权乘子极限和坐标积分",
+  "output": "CERTIFIED: trial forms, weighted residual bounds and threshold inequalities",
+  "formalized": false
+}

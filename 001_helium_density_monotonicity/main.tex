@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Strict radial density bounds for two-electron Coulomb atoms}
+\author{}
+\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed-nucleus two-electron Coulomb atom with a normalizable positive ground state, we establish strict bounds on the radial logarithmic derivative using angular ordering, a first-stationary-point argument and finite rational certificates. The full charge range requires three independently certified critical-state bounds, specified below.
+\end{abstract}
+\begin{theorem}
+Let $H=-\tfrac12(\Delta_x+\Delta_y)-Z/|x|-Z/|y|+\lambda/|x-y|$,
+where $Z,\lambda>0$, and suppose a normalized positive ground state $\Psi$ exists.
+For the volume electron density $n(R)=2\int|\Psi(R\omega,y)|^2dy$,
+\[
+ -2Zn(R)<n'(R)<0\quad(R>0),\qquad n'(0+)=-2Zn(0).
+\]
+The upper derivative bound uses the critical-state estimates
+$Z_c\ge 0.91102821$, $Z_c^{-1}>1.097$, and
+$\langle |x-y|^{-1}\rangle_c\ge 0.245$ in nuclear-charge-scaled coordinates
+for unit repulsion. These estimates are external inputs to the arithmetic artifact.
+\end{theorem}
+The electron density away from the nucleus is analytic and has a cusp at the nucleus
+\cite{analytic,cusp}. Earlier numerical work addressed the global cusp inequality
+at Hartree--Fock and correlated-wave-function levels \cite{angulo,arias}.
+\section{Angular comparison}
+Put $r=|x|$, $s=|y|$, $u=-\hat x\cdot\hat y$ and
+$F=e^{Z(r+s)}\Psi$. We first show $F$ is nondecreasing in $u$ and
+that $\int_v^1 F\,du$ is nondecreasing in each radius for every $v$.
+In a finite directional graph with edge factors nonnegative and nondecreasing
+in dot products, integrate all but two endpoints. Reflect directions in a plane
+through the origin: for fixed positive-hemisphere representatives, each edge has
+same-side and opposite-side factors $a\ge b\ge0$.
+Its symbol is $(a+b)/2+(a-b)\eta_i\eta_j/2$ with $\eta_i=\pm1$.
+Summing over internal signs retains only even internal degrees, so the
+integrated endpoint symbol has the form $A+B\eta_i\eta_j$, $B\ge0$.
+Choosing the reflection to compare two endpoint angles proves monotonicity of the
+remaining kernel.
+For time-discretized Feynman--Kac paths, with the second electron's directions
+reversed, the angular transition is proportional to $e^{Jt}$,
+$J=rs/h$. Its normalization is $\sinh(J)/J$; increasing $J$ increases
+the expectation of any nondecreasing remaining angular kernel by
+likelihood-ratio ordering. The regularized interaction edge is
+\[
+ W(t)=\exp[-h\lambda(r^2+s^2+2rst+\eta^2)^{-1/2}].
+\]
+Its radial derivative changes sign at most once from negative to positive.
+Its unweighted angular average derivative is nonnegative by subharmonicity
+of $e^{-h\lambda(|z+s\nu|^2+\eta^2)^{-1/2}}$.
+Subtracting the remaining kernel's value at the sign change proves the
+corresponding weighted derivative is nonnegative. Each radius can therefore
+be increased independently. The radial transition is proportional to
+$s^2e^{-(r^2+s^2)/(2h)}\sinh(rs/h)/(rs/h)$. Its monotone likelihood
+ratio survives positive terminal reweighting, allowing monotone coupling
+at each time step. Adding a fixed edge $\mathbf1_{u\ge v}$ gives the
+claimed cap ordering.
+The limit of regularized paths is justified by finite exponential moments
+of Coulomb Kato integrals. The positive spectral-bottom projection exists
+in $L^2$ even at threshold; a fixed positive-time semigroup maps $L^2$
+to $L^\infty$ by the heat kernel and Cauchy--Schwarz. Thus the comparison
+passes to the ground-state representative. Convexity using the old
+nondecreasing $F$ as the weight gives coordinatewise monotonicity of
+$\int F^2du$.
+\section{Strict lower derivative bound}
+Write $A=\int_{-1}^1Fdu$ and
+$\mathcal D=(\partial_r^2+\partial_s^2)/2+(r^{-1}-Z)\partial_r+(s^{-1}-Z)\partial_s$.
+For $r>s>0$, $V=(r^2+s^2+2rsu)^{-1/2}$,
+\[
+ \mathcal D A_r=(r^{-2}-E-Z^2)A_r+
+ \lambda\int(V_rF+VF_r)du .
+\]
+At any interior zero of $A_r\ge0$, the left-hand side is nonnegative.
+But $V_r<0$ and, with $G(v)=\int_v^1 F_rdu\ge0$,
+$\int VF_rdu=V(-1)A_r+\int V_uGdu\le0$, a contradiction.
+Likewise $\tfrac12\partial_r\int F^2du=F(-1)A_r+\int F_uGdu>0$.
+At each fixed $r>0$ integrate on $s\in[r/4,r/2]$ to obtain a strict
+positive derivative contribution to $e^{2Zr}n(r)$; the complementary
+contribution is nonnegative by comparison. The cusp equality follows
+from the local flux identity and Coulomb cusp regularity.
+\section{Strict upper derivative bound}
+Scale lengths by $Z$, put $\beta=\lambda/Z$, and
+$m^2(r)=4\pi\int\psi(r\omega,y)^2dy$.
+The outer argument uses $v=rm$ and $I=-E/Z^2-1/2\ge0$:
+\[
+ v''\ge2(I+k-1/r)v,\qquad
+ k=\min\{3/8,\beta r/(1+r^2)\}.
+\]
+The estimate for $k$ follows from the hydrogenic gap, a rank-one
+projection and Jensen's bound $\langle |x-y|\rangle_{1s}\le r+1/r$.
+A comparison $q$ satisfying $q'+q^2\le2(I+k-1/r)$ and $q<1/r$
+implies $v'\le qv$: a positive $v'-qv$ would force growth incompatible
+with $v\in L^2$, using the specified tail of $q$. For $\beta\le1/2$ the
+explicit rational function
+$q=(696/r+278/r^2-640-22/r^3)/1000$
+works for $r\ge2/5$. The remaining inner estimate from the hydrogenic
+spectral gap and weighted residual gives a flux bound
+$R^2mm'<R^2(0.318-0.337)$ for $R\le2/5$.
+These constants and the positivity of the exterior polynomial are
+verified by exact rational arithmetic.
+For larger $\beta$, the product trial energies and critical-state
+inputs yield the piecewise-affine lower bound on $I$
+used in the outer certificate. For $\beta\ge1.097$ one uses
+$I\ge0$ and monotonicity of $k$ in $\beta$.
+On $0<r\le0.9$, a first stationary point $u$ of $m$ would force
+\[
+ 3\le \frac{u}{P}\int_{r<u}|\nabla_{x,y}\psi|^2
+ +2u(1/2+I+(\beta-1)_+),\qquad P=\int_{r<u}\psi^2.
+\]
+The inequality uses the decreasing density before this point,
+conditional angular ordering, and $\langle1/|x-y|\rangle_x\le1$
+in scaled units.
+For a unit trial $\phi$ and error $e=\psi-\phi$ put
+$X=\|e\|$, $G=\|\nabla_xe\|$, $H=\|Te\|$,
+$B^2=2\sqrt2 GH$, $M=\sqrt{4\pi}\|\phi(0,\cdot)\|-B$.
+The local kinetic certificate gives
+\[
+ \sqrt{u/P}\|\nabla\psi\|_{r<u}
+ \le L\sqrt u+
+ \frac{L\min(2G/\pi,X/u,B\sqrt{u/3})+
+ \sqrt2\min(2H/\pi,G/u)}
+ {M\sqrt{\int_0^1t^2e^{-2ut}dt}},\quad L=5/4.
+\]
+The weights $W=m_*+k/d$ are selected so that $q_\beta-j+W$
+has at most one positive direction, using the hydrogenic gap and
+Hill's theorem \cite{hill}. A negative-semidefinite Schur complement
+bounds the residual in the weighted orthogonal complement; localization
+with $\sqrt d$ produces the unweighted error even at threshold.
+For the weighted estimate, define $Q=q_\beta=r^{-1}+s^{-1}-T-1/2-\beta/d$ with $T=-\tfrac12(\Delta_x+\Delta_y)$ and $d=|x-y|$, $i=\langle\phi,Q\phi\rangle$,
+$R_\phi=(Q-i)\phi$, $p=I-i\ge0$, $j=\max(i,0)$,
+$\epsilon=j-i$, $D=\langle\phi,W\phi\rangle$,
+$\sigma=\|W^{-1/2}R_\phi\|$ and
+$\ell^2=\langle\phi,W^{-1}\phi\rangle-1/D$.
+The one-positive-direction condition and $D>\epsilon$ imply, for
+$z\perp W\phi$,
+\[
+ (Q-j)[z]\le-\alpha\|z\|_W^2,\qquad
+ \alpha=1-\frac{(\sigma+\epsilon\ell)^2}{D-\epsilon}>0.
+\]
+Normalize the exact eigenvector to $\langle\psi,W\phi\rangle=D$,
+so that $e\perp W\phi$. Cauchy--Schwarz and the eigenvalue equation
+give an initial estimate $\eta=\|e\|_W\le2(\sigma+\epsilon\ell)/\alpha$.
+If the initial bound has $\ell\eta<1$, iteratively sharpen using
+\[
+ p\le\frac{\sigma\eta}{1-\ell\eta},\qquad
+ \eta\le\frac{\sigma}{\alpha(1-\ell\eta)}.
+\]
+When $m_*>0$, $X\le\eta/\sqrt{m_*}$. At threshold, let
+$\bar d=\langle d\rangle_\phi$, $d_2=\langle d^2\rangle_\phi$,
+$D_R=\|dR_\phi\|$. The Schur complement on $\min(\sqrt d,\sqrt N)e$,
+followed by monotone convergence, gives
+\[
+\begin{split}
+ kX^2\le {}&\eta^2\left[
+ \frac{\left(\sqrt{k+2m_*\bar d+m_*^2d_2/k}
+ +(D_R+\epsilon\sqrt{d_2})/\sqrt k\right)^2}{D-\epsilon}
+ +\frac1{4k}\right]\\
+ &+(D_R+p\sqrt{d_2})X ,
+\end{split}
+\]
+where the $1/(4k)$ term is the localization cost.
+Hardy's inequality and the hydrogenic form bound then imply
+\[
+\begin{split}
+ G&\le X+\sqrt{(1/2-i)X^2+\bar p},\\
+ H&\le\|R_\phi\|+\bar p(1+X)+(1/2+|i|)X
+       +\sqrt{8+4\beta^2+8(1-\beta)_+}\,G .
+\end{split}
+\]
+Here $\bar p$ is a certified bound on $p$.
+The witness polynomials and residual bounds are integrated exactly on
+23 continuous panels of $\beta\in[1/2,1.097661]$;
+with 16 radial subdivisions on each panel the right-hand-side bound in
+the stationary-point inequality is strictly less than three.
+The first-point contradiction completes the upper derivative bound.
+\section{Reproducibility}
+Run \texttt{python -I -B certify.py} alongside the integer witnesses.
+It rebuilds the rational moments, residuals, local kinetic polynomial
+checks, and $22200$ exterior grid steps. It does not prove the three
+external critical-state estimates or the analytical lemmas automatically.
+Derivations of the weighted Schur-complement and slice polynomial
+certificates are provided in the accompanying proof files.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

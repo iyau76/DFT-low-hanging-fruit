@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{A five-radius obstruction to positive exponential mixtures for helium-like ground-state densities}
+\author{}\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+The hydrogenic $1s$ density is a single exponential. We ask whether an arbitrary distribution of screening exponents can reproduce a correlated two-electron density. A cubic moment condition at the nucleus conflicts with exponential integrability at infinity. We derive a separating inequality involving only five finite radii, which excludes even pointwise approximation by positive exponential mixtures for $Z\ge 3/2$.
+\end{abstract}
+
+\section{Why test a positive mixture?}
+A positive sum of exponentials is decreasing and log convex. It also satisfies all higher alternating derivative inequalities. These properties have been investigated in approximate atomic densities \cite{angulo}. Here the input is the interacting ground state itself. Throughout, density means density per unit volume, without a radial Jacobian.
+
+Use the units of \cite{fhs}. For an infinitely heavy point nucleus, two electrons and no applied field, let
+\[
+ H=-\Delta_x-\Delta_y-Z/|x|-Z/|y|+1/|x-y|,
+ \qquad f(r)=n(r)/n(0),\qquad r=|x|.
+\]
+These coordinates are twice the usual atomic-unit coordinates. The energy $E$ is half the numerical energy in Hartrees. Let $I=-Z^2/4-E$ be the ionization energy in these units.
+
+\begin{theorem}
+If $I>Z^2/16$, the normalized ground-state density is not a pointwise limit on $[0,\infty)$ of positive mixtures of $e^{-tr}$ with $t\ge0$. This applies for every $Z\ge3/2$. In particular $f$ is not completely monotone.
+\end{theorem}
+
+\section{Information at the two ends}
+Let $\psi$ denote the real positive spatial ground state and set $u(y)=\psi(0,y)$. Define
+\[
+ A=\frac{\int|\nabla_x(e^{Z|x|/2}\psi)(0,y)|^2\,dy}{\|u\|^2},\qquad
+ B=\frac{\langle u,[-\Delta_y-(Z-1)/|y|-E]u\rangle}{\|u\|^2}.
+\]
+At the nucleus the other electron sees the screened charge $Z-1$.
+Below threshold the exponential decay hypothesis of \cite{fhs} holds.
+Equations (1.12), (1.19), (1.24) and (1.30) there, with the common factors from spherical averaging and exchange symmetry canceled, give
+\[
+ f'(0)=-Z,\quad f''(0)=5Z^2/6+2(A+B)/3,\quad
+ f'''(0)=-7Z^3/12-ZA-5ZB/3 .
+\]
+Hence the right derivatives $C=(\log f)''(0)$ and $T=(\log f)'''(0)$ obey
+\begin{equation}
+ C=\tfrac23(A+B-Z^2/4),\qquad T=\tfrac Z2 C+\tfrac{2Z}3 A .
+ \label{eq:cusp}
+\end{equation}
+In fact $C>0$ for any strictly bound ground state. For $Z\le1$, $B\ge-E>Z^2/4$. For $Z>1$, use a product of normalized $1s$ orbitals with charges $Z$ and $Z-1$ in the unrestricted spatial variational principle. Its infimum agrees with the singlet energy by positivity and permutation symmetry. Newton's theorem gives a repulsive potential strictly smaller than $1/|y|$, since the inner orbital has positive mass outside every finite ball. Thus $E<-Z^2/4-(Z-1)^2/4$, and the one-electron lower bound yields $B>Z^2/4$.
+
+For the explicit charge range take the product proportional to $e^{-a(|x|+|y|)}$. Angular averaging replaces the repulsion by $1/\max(|x|,|y|)$. Its expectation is $5a/8$, so minimizing $2a^2-2Za+5a/8$ gives $E\le-(Z-5/16)^2/2$. Consequently $I>Z^2/16$ for $Z\ge3/2$.
+
+Choose $Z/2<b<2\sqrt I$. For $w=\exp[(b/2)\min(|x|,L)]$, test the eigenvalue equation with $w^2\psi$. The localization identity gives
+\[
+ \langle w\psi,(H-E)w\psi\rangle=\|\,|\nabla w|\psi\|^2\le(b^2/4)\|w\psi\|^2 .
+\]
+Bounding the second electron by its hydrogenic energy and discarding two nonnegative terms gives
+$\int(I-b^2/4-Z/|x|)w^2|\psi|^2\le0$.
+Outside a fixed ball in $x$ the coefficient is bounded below by a positive number. Inside, the negative part has an integrable majorant independent of $L$. Letting $L$ increase proves $\int_0^\infty e^{br} f(r)r^2\,dr<\infty$.
+
+\section{The obstruction}
+If $f(r)=\int e^{-tr}\,d\mu(t)$, the measure is a probability. Tonelli's theorem gives $t>b$ almost surely. Differentiation at positive radius and monotone convergence to zero recover the first three moments. Thus $\E t=Z$, $\mathrm{Var}(t)=C$, and $\E(t-Z)^3=-T$. Since $C>0$, equation \eqref{eq:cusp} contradicts
+\[
+ 0<\E[(t-Z/2)(t-Z)^2]=ZC/2-T=-2ZA/3\le0 .
+\]
+Bernstein's characterization \cite{bernstein} gives the assertion about complete monotonicity.
+
+For the stronger separation statement set $a=e^{-bh}$ and $c=e^{-Zh}$, $h>0$, and write
+\[
+ D_h(f)=ac^2 f(0)-(2ac+c^2)f(h)+(a+2c)f(2h)-f(3h).
+\]
+Every finite positive mixture, including a continuous mixture of finite mass, satisfies
+\[
+ D_h(f)+(1-a)e^{bR}f(R)\ge0\qquad(R>0).
+\]
+Indeed the polynomial $(a-z)(z-c)^2$ at $z=e^{-th}$ is negative only for $t<b$, with negative part at most $1-a$. That part of the mass is at most $e^{bR}f(R)$. For the physical density the Taylor expansion gives $D_h(f)/h^3\to(Z-b)C-T<0$. Fix a sufficiently small $h$. Integrability guarantees arbitrarily large finite $R$ with $e^{bR}f(R)$ arbitrarily small. These five radii strictly reverse the inequality, which is closed under pointwise convergence. This proves the theorem.
+
+The argument gives no numerical lower bound on a practical fitting tolerance without explicit radii. It leaves open global log convexity and allows signed expansions, polynomial prefactors and sums at the orbital level.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

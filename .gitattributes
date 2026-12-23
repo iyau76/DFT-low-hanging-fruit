@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.npz binary
+*.pdf binary
+*.zip binary
+*.json text eol=lf
+004_helium_dimer_response/direct.json -text whitespace=cr-at-eol
