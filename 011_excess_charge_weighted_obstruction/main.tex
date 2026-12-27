@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\|#1\|}
+\DeclareMathOperator{\Tr}{Tr}
+
+\title{Weighted Coulomb Excess-Charge Bounds, Universal Single-Electron Removal Obstruction, and Continuous-\texorpdfstring{$Z$}{Z} Lithium Binding}
+\author{ChatGPT}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the maximum number $N_c(Z)$ of nonrelativistic spin-$1/2$ electrons strictly bound by a fixed point nucleus of charge $Z>0$ through the geometry of position-weighted electron removal. First, we obtain the exact weighted Coulomb repulsion constant $1/\beta_s = 1 + s^{-1}e^{-2aL}$ on $1 < s \le 3.1$, extending spherical optimality strictly beyond the $s=3$ Legendre threshold via a support-diameter bound ($T < 5.21$) and dipole Fourier positivity, while proving strict spherical-symmetry breaking at $s=5$ and $\lim_{s\to\infty}\beta_s = 1/2$. Second, we construct a rotationally invariant, compactly supported antisymmetric pure state satisfying all single-electron position-weighted removal inequalities simultaneously whenever $N = 4m$ and $Z > cN - 10/9$ with $c = 1 - (17-3\sqrt{29})/36 \approx 0.976542$ ($N/Z \to 1.024022\dots > 1$), showing that single-electron removal tests alone cannot yield asymptotic neutrality without conditional ion-rearrangement energy. Third, combining a universal scaled radial Neumann spectral problem with five exact bivariate Bernstein repulsion certificates and the $s\in\{3,3.1\}$ constants yields explicit finite-$Z$ upper bounds tightening the Hundertmark--Pattakos--Schulz summary formula across every integer $Z\ge 4$. Finally, conditional on two three-electron energy bounds of Shelley, Yang, and Tartakovsky (2026), exact integer-interval verification of their $150$-term Gaussian trial state establishes $E_3(Z)-E_4(Z) > 1.5\times 10^{-7}\,\mathrm{Ha}$ on $[2.98705,3]$, hence $N_c(Z)\ge 4 > Z+1$ for real $Z\in[2.98705,3)$.
+\end{abstract}
+
+\section{Introduction}
+
+For $N$ spin-$1/2$ electrons in $\R^3$ interacting with a fixed nucleus of charge $Z>0$, the nonrelativistic Hamiltonian in Hartree atomic units is
+\begin{equation}\label{eq:ham}
+ H_N(Z) = \sum_{i=1}^N \Bigl(-\frac12\Delta_i - \frac{Z}{r_i}\Bigr) + \sum_{1\le i<j\le N}\frac{1}{d_{ij}},
+ \qquad r_i = |x_i|,\quad d_{ij} = |x_i - x_j|,
+\end{equation}
+acting on the antisymmetric space $\bigwedge^N L^2(\R^3;\mathbb{C}^2)$ with spectral bottom $E_N(Z) := \inf\sigma(H_N(Z))$. The maximal strictly bound electron count is
+\begin{equation}\label{eq:nc}
+ N_c(Z) := \max\{N \in \mathbb{N} : E_N(Z) < E_{N-1}(Z)\}.
+\end{equation}
+Note 006 fixed $N=2$ and localized the critical nuclear charge $Z_c(2)$. Here we reverse the question: fix $Z$ and ask both how sharply $N_c(Z)$ can be bounded from above by position-weighted electron removal and what intrinsic geometric barriers limit this entire method.
+
+Lieb's classic inequality $N_c(Z) < 2Z+1$~\cite{lieb1984} tests the eigenvalue equation against $r_i\Psi$ and discards the non-negative ion excitation operator $H_{N-1}(Z)-E_{N-1}(Z)$. Asymptotic neutrality $N_c(Z)/Z\to 1$ as $Z\to\infty$ was proved by Lieb, Sigal, Simon, and Thirring~\cite{lsst1988}, whereas the sharpest explicit finite-$Z$ bounds using higher radial weights $r_i^s$ were advanced by Nam ($N_c(Z)<1.22Z+3Z^{1/3}$)~\cite{nam2012} and Hundertmark, Pattakos, and Schulz (HPS, summary bound $N_c(Z)<1.1185Z+4Z^{1/3}$)~\cite{hps2025}. Increasing the weight exponent $s$ emphasizes outer electrons, where nuclear screening is strongest, but introduces an angular trade-off: outer electrons can correlate on opposite hemispheres to reduce mutual repulsion while staying at fixed radii.
+
+This note resolves four tightly coupled questions around this trade-off:
+\begin{enumerate}
+ \item \emph{Exact weighted repulsion geometry (Section~\ref{sec:geom}).} What is the sharp constant $\beta_s$ in the $r^s$-weighted pair-repulsion ratio, how far past $s=3$ does spherical symmetry remain optimal, and where does it fail?
+ \item \emph{Universal obstruction to single-electron removal (Section~\ref{sec:obs}).} Can clever radial or nonradial single-electron weights $w(x_i)$ push the removal method all the way to $N_c/Z\to 1$? We prove the answer is \emph{no}: a single rotationally invariant antisymmetric pure state defeats every nonnegative single-electron weight simultaneously up to $N/Z \to 1.024022\dots > 1$.
+ \item \emph{Explicit finite-$Z$ bounds (Section~\ref{sec:finite}).} Re-injecting a simple energy upper bound $E_{N-1}\le U$ into the $s=2$ removal identity produces a single $Z$-independent radial spectral problem and five exact bivariate Bernstein certificates covering all real $Z\ge 4$, paired with the exact $s\in\{3,3.1\}$ constants for large $Z$.
+ \item \emph{Continuous-$Z$ binding above $Z+1$ (Section~\ref{sec:li}).} Near $Z=3$, convexity of $F_3(Z)=\sqrt{-E_3(Z)}$ combined with the $150$-term four-electron trial state of Shelley, Yang, and Tartakovsky~\cite{syt,sytdata} exhibits an explicit interval $[2.98705,3)$ where $N_c(Z)\ge 4 > Z+1$, limiting continuous-$Z$ extrapolations of $N_c(Z)<Z+1$~\cite{hofacker}.
+\end{enumerate}
+
+Every numerical inequality, spectral index, bivariate polynomial positivity test, and four-electron Rayleigh quotient is checked by the standalone script \texttt{certify.py} in exact integer/rational or $160$-bit Arb ball arithmetic.
+
+\section{Exact weighted repulsion constant and symmetry breaking}\label{sec:geom}
+
+Following HPS~\cite[Eq.~(4.1)]{hps2025}, define for $s>1$
+\begin{equation}\label{eq:beta}
+ \beta_s := \inf_{\mu}
+ \frac{\displaystyle\iint_{\R^3\times\R^3}\frac{|x|^s+|y|^s}{2|x-y|}\,d\mu(x)\,d\mu(y)}
+      {\displaystyle\int_{\R^3}|x|^{s-1}\,d\mu(x)},
+\end{equation}
+where $\mu$ ranges over Borel probability measures on $\R^3$ with finite $(s-1)$-th moment and finite Coulomb energy. Write $\beta_s^{\mathrm{rad}}$ for the infimum restricted to spherically symmetric measures.
+
+\begin{theorem}[Exact $\beta_s$ on {$(1,3.1]$} and symmetry breaking at $s=5$]\label{thm:geom}
+For $s>1$, set $a=(s-1)/2$, $b=a+1$, $k=\sqrt{ab}$, and $L=k^{-1}\arctan\sqrt{b/a}$. Then
+\begin{equation}\label{eq:beta_exact}
+ \frac{1}{\beta_s^{\mathrm{rad}}} = 1 + \frac{e^{-2aL}}{s},
+\end{equation}
+attained uniquely (up to dilation) by the spherically symmetric log-shell density on $t=\ln r$:
+\begin{equation}\label{eq:mu_rad}
+ \frac{d\mu_{\mathrm{rad}}}{dt}
+ = \frac{e^{-at}\cos(kt)}{\int_{-L}^L e^{-au}\cos(ku)\,du}\,\mathbf{1}_{[-L,L]}(t).
+\end{equation}
+For all $1 < s \le 3.1$, spherical symmetry is globally optimal: $\beta_s = \beta_s^{\mathrm{rad}}$ (giving $B_3 := 1/\beta_3 < 1.086326$ and $B_{3.1} := 1/\beta_{3.1} < 1.082856$). Conversely, at $s=5$ a dipole perturbation strictly lowers the ratio ($\beta_5 < \beta_5^{\mathrm{rad}}$), and globally $\lim_{s\to\infty}\beta_s = 1/2$ whereas $\lim_{s\to\infty}\beta_s^{\mathrm{rad}} = 1$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/weighted_geometry.pdf}
+\caption{Geometry of weighted Coulomb repulsion. \textbf{a}: Exact optimal log-radius densities $d\mu_{\mathrm{rad}}/dt$ from \eqref{eq:mu_rad} for $s=2,3,3.1$; higher $s$ compresses the shell support $[-L,L]$ and skews mass toward inner radii. \textbf{b}: Exact repulsion constant $\beta_s = \beta_s^{\mathrm{rad}}$ on the certified spherical region $1 < s \le 3.1$ (shaded), the radial curve $\beta_s^{\mathrm{rad}}\to 1$ beyond $s=3.1$, the universal obstruction ceiling $c\approx 0.976542$ from Theorem~\ref{thm:obs}, the full-space high-$s$ limit $1/2$, and the $s=5$ dipole symmetry-breaking witness.}
+\label{fig:geom}
+\end{figure}
+
+\begin{proof}
+\emph{Step 1 (Exact radial solution).} By Newton's shell theorem, the spherical average of $|x-y|^{-1}$ is $1/\max(r,r')$. Switching to $t=\ln r$ and defining the weighted positive measure $d\nu(t) = e^{at}\,d\mu_{\mathrm{rad}}(t)$ with moments $M_\pm = \int e^{\pm at}\,d\nu(t)$, scale invariance becomes translation invariance. For $t\ge u$, $(e^{a(t-u)}+e^{-b(t-u)})/2$ subtracts from $\cosh(a(t-u))$ to give $\beta_s^{\mathrm{rad}} = 1 - \max_\nu D(\nu)$, where
+\begin{equation}\label{eq:deficit}
+ D(\nu) = \frac{\iint K(t-u)\,d\nu(t)\,d\nu(u)}{2M_+ M_-},
+ \qquad K(z) = e^{-a|z|} - e^{-b|z|}.
+\end{equation}
+Normalizing $M_+=M_-=1$ enforces tight exponential tails $\nu(\R\setminus[-R,R])\le 2e^{-aR}$, so a maximizer $\nu$ exists. Varying by point masses gives the Euler--Lagrange inequality $F(t) := V_a(t) - V_b(t) - 2D\cosh(at) \le 0$ with $V_c := e^{-c|\cdot|}*\nu$ and equality on $\operatorname{supp}\nu$. Compactness of $\operatorname{supp}\nu$ follows from boundedness of $V_a-V_b$; no atoms occur because an atom at $t$ would create a positive slope jump $2(b-a)\nu\{t\}$ in $F'$. On any bounded gap in $\operatorname{supp}\nu$, $(-\partial_t^2+a^2)F = (b^2-a^2)V_b > 0$ contradicts $F\le 0$ by the maximum principle, so $\operatorname{supp}\nu = [t_-, t_+]$.
+
+Applying $(-\partial_t^2+a^2)$ on $(t_-, t_+)$ kills $\cosh(at)$ and gives $\nu = \frac12(a+b)V_b\,dt$, so $\nu$ has a continuous density $p = \frac12(a+b)V_b$. Applying $(-\partial_t^2+b^2)$ then produces the Robin harmonic oscillator
+\begin{equation}\label{eq:robin}
+ p'' + ab\,p = 0, \qquad p'(t_-) = b\,p(t_-), \qquad p'(t_+) = -b\,p(t_+).
+\end{equation}
+Positivity excludes nodes, and $M_+=M_-$ centers the interval at $0$, giving $t_\pm = \pm L$ and $p(t) = A\cos(kt)$. Evaluating $V_a(L)=e^{-aL}$ and $V_b(L)=2A\cos(kL)/s$ in $F(L)=0$ gives $D = (1 + s e^{2aL})^{-1}$, establishing \eqref{eq:beta_exact}--\eqref{eq:mu_rad}.
+
+\emph{Step 2 (Extending spherical optimality to $3 < s \le 3.1$).} With angular coordinates $\omega\in S^2$, $h=|t-u|$, and $\xi=\omega\cdot\omega'$, the Legendre expansion of the numerator kernel
+\[
+ W_s(h,\xi) = \frac{e^{ah}+e^{-bh}}{2\sqrt{1 - 2e^{-h}\xi + e^{-2h}}}
+\]
+has $\ell$-th coefficient $B_\ell(h) = \tfrac12\bigl(e^{-(\ell-a)h}+e^{-(\ell+b)h}\bigr)$. Every mode $\ell \ge a$ is positive definite on $\R\times S^2$, which settles all $\ell\ge 1$ for $1<s\le 3$ and all $\ell\ge 2$ for $3 < s \le 3.1$. Only the dipole mode $\ell=1$ (with $\delta := a-1 \in (0, 0.05]$ and $g := a+2 \in (3, 3.05]$) has a growing exponential $e^{\delta h}$.
+
+Restricting $\nu$ to a compact log-interval containing $[-L,L]$ and normalizing $M_\pm = 1$, first variation gives $D_*\cosh(at) = \int (\cosh(ah)-W_s(h,\xi))\,d\nu(u,\omega')$ a.e. Maximizing over antipodal angles yields $\cosh(ah)-W_s(h,\xi) \le \tfrac12 e^{\delta h}$. Using $\int d\nu \le 1$, $\int e^{a|u|}d\nu\le 2$, and H\"older's inequality gives $D_* e^{|t|} \le 2^{\delta/a}$. Since $D_* \ge D_{\mathrm{rad}}(s) \ge D_{\mathrm{rad}}(3.1)$ (as $2aL$ increases in $s$), the support diameter is bounded by
+\begin{equation}\label{eq:diam}
+ \operatorname{diam}_t(\operatorname{supp}\nu) \le 2\ln\Bigl(\frac{2^{1/21}}{D_{\mathrm{rad}}(3.1)}\Bigr) < 5.21 =: T.
+\end{equation}
+Extending $e^{\delta|t|}+e^{-g|t|}$ from $[-T,T]$ as a $2T$-periodic function gives Fourier coefficients proportional to $\frac{\delta((-1)^n e^{\delta T}-1)}{\delta^2+w^2} + \frac{g(1-(-1)^n e^{-gT})}{g^2+w^2}$ at $w=n\pi/T$. Even modes are positive; odd modes are minimized at $w_0 = \pi/T$ since $(\delta^2+w^2)/(g^2+w^2)$ increases with $w$, and Stage~1 of \texttt{certify.py} verifies
+\[
+ \frac{3.05}{3.05^2+w_0^2} > \frac{0.05(1+e^{0.05T})}{0.05^2+w_0^2}
+\]
+in $160$-bit Arb arithmetic. Hence the periodic kernel is positive definite and agrees with $2B_1(h)$ on all support differences $h\le T$. Regularizing the Legendre sum by $\rho^\ell$ ($\rho\uparrow 1$) and letting the cutoff interval expand to $\R$ yields $\beta_s = \beta_s^{\mathrm{rad}}$ on $(1,3.1]$.
+
+\emph{Step 3 (Symmetry breaking at $s=5$ and high-$s$ limit).} Multiplying the angular density of \eqref{eq:mu_rad} by $1 + \varepsilon f(t)\omega_z$, where $f$ is supported on narrow intervals near $\pm L$ with opposite normalized $\nu$-masses, preserves all radial moments and adds an $\ell=1$ energy proportional to $2B_1(0) - 2B_1(2L) = 2 - e^{2(a-1)L} - e^{-2(a+2)L}$. At $s=5$, Stage~1 certifies this quantity is strictly negative ($\approx -0.0505 < 0$). Finally, $(r-r')(r^{s-1}-r'^{s-1})\ge 0$ and the triangle inequality give $\beta_s\ge 1/2$, while placing mass $1-p$ on an inner cap at radius $h<1$ and mass $p$ on the antipodal outer cap at radius $1$, taking $s\to\infty$, $p\downarrow 0$, shrinking the caps, and sending $h\uparrow 1$ gives $\limsup_{s\to\infty}\beta_s \le 1/2$.
+\end{proof}
+
+\section{Universal obstruction to single-electron weighted removal}\label{sec:obs}
+
+For any nonnegative, smooth, compactly supported single-electron position weight $w:\R^3\to[0,\infty)$, testing the ground-state eigenvalue equation against $w(x_i)\Psi$ and dropping $H_{-i}-E_{N-1}\ge 0$ gives the necessary binding condition
+\begin{equation}\label{eq:rem}
+ \mathcal{R}_w(\Psi) := \operatorname{Re}\Bigl\langle\Psi,\sum_{i=1}^N w(x_i)\Bigl(-\frac12\Delta_i - \frac{Z}{r_i} + \sum_{j\ne i}\frac{1}{d_{ij}}\Bigr)\Psi\Bigr\rangle \le 0.
+\end{equation}
+
+\begin{theorem}[Universal counterexample to all single-electron removal inequalities]\label{thm:obs}
+Let $h := 6-\sqrt{29} \in (0,1)$ and $c := 1 - (3h-1)/36 \approx 0.976542$. For every integer $N = 4m \ge 4$ and real $Z$ satisfying
+\begin{equation}\label{eq:obs_cond}
+ Z > cN - \frac{10}{9},
+\end{equation}
+there exists a smooth, compactly supported, normalized, rotationally invariant antisymmetric pure state $\Psi \in \bigwedge^N L^2(\R^3;\mathbb{C}^2)$ satisfying $\mathcal{R}_w(\Psi) \le 0$ simultaneously for every nonnegative locally bounded measurable weight $w:\R^3\to[0,\infty)$.
+\end{theorem}
+
+Choosing $Z = \lceil cN\rceil$ yields $N/Z \to 1/c \approx 1.024022 > 1$: even with exact kinetic energy, Pauli antisymmetry, and simultaneous access to \emph{every} position weight $w$, condition~\eqref{eq:rem} alone cannot establish asymptotic neutrality, let alone $N_c(Z)\le Z+C$.
+
+\begin{proof}
+Place $qN = 3N/4$ inner electrons on the sphere of radius $h$ with angular distribution $(1 + e\cdot\omega)\,d\sigma(\omega)$ and $pN = N/4$ outer electrons on the unit sphere with the antipodal bias $(1 - e\cdot\omega)\,d\sigma(\omega)$, where $d\sigma$ is normalized surface measure on $S^2$ and $e\in S^2$ is a shared axis. By the Legendre expansion of $|x-y|^{-1}$, two shells of radii $r,r'$ and dipole amplitudes $A,B$ have mean repulsion $r_>^{-1}(1 + \frac{AB}{9}\frac{r_<}{r_>})$. Thus the expected weighted repulsion $r_i\sum_{j\ne i}d_{ij}^{-1}$ experienced by an inner or outer electron is
+\[
+ S_{\mathrm{in}} = N\Bigl[\frac{10}{9}q + ph\Bigl(1-\frac{h}{9}\Bigr)\Bigr] - \frac{10}{9}, \qquad
+ S_{\mathrm{out}} = N\Bigl[\frac{10}{9}p + q\Bigl(1-\frac{h}{9}\Bigr)\Bigr] - \frac{10}{9}.
+\]
+Setting $S_{\mathrm{in}}=S_{\mathrm{out}}$ yields $h^2 - 12h + 7 = 0$, uniquely solved on $(0,1)$ by $h=6-\sqrt{29}$, with common value $cN - 10/9$ (verified symbolically in Stage~1 of \texttt{certify.py}).
+
+To make the state pure, rotationally invariant, and antisymmetric while keeping the antipodal angular correlations, average the probability density over the shared axis $e$ and insert an $SO(3)$-invariant antisymmetric nodal factor within each shell:
+\[
+ F_\varepsilon(\omega) := \int_{S^2}\prod_{i=1}^N\bigl[1+\sigma_i(1-\varepsilon)e\cdot\omega_i\bigr]\,d\sigma(e),
+ \quad
+ A_\varepsilon(\omega) := C_\varepsilon\sqrt{F_\varepsilon(\omega)}\prod_{\substack{i<j\\ \sigma_i=\sigma_j}}\tanh\!\Bigl(\frac{s_i-s_j}{\varepsilon}\Bigr),
+\]
+where $\sigma_i = +1$ (inner), $\sigma_i = -1$ (outer), and $s_i = \omega_i\cdot\sum_{j=1}^N \omega_j$. Because $N\ge 4$, $s_i-s_j$ is nonvanishing real-analytic on $(S^2)^N$, so $|A_\varepsilon|^2 \to F_0$ a.e.\ with $C_\varepsilon\to 1$. Axis averaging preserves all pair distances $d_{ij}$, so for small fixed $\varepsilon>0$ both shell expectations lie within $\eta/4$ of $cN - 10/9$, where $\eta := Z - cN + 10/9 > 0$.
+
+Thicken the two spheres into disjoint narrow radial shells carrying smooth compactly supported radial factors $u(r)/r$ with $u(r)\propto \exp(-1/[(r-a)(b-r)])$ (for which $-u''/(2u)$ is bounded above) and antisymmetrize across the two disjoint shells using identical spins. By continuity of the angularly averaged $r_i/d_{ij}$, narrowing the shells yields $\langle -Z/r_i + \sum_{j\ne i}d_{ij}^{-1}\rangle_{\mathrm{ang}} \le -\eta/(2r_i)$ at every radius tuple, while the local kinetic density has a uniform finite upper bound $K$. Dilating all coordinates by $R>0$ scales the kinetic upper bound as $K/R^2$ and the negative potential upper bound as $-\eta/(2R)$. For sufficiently large $R$, the integrand is strictly negative at every radial configuration, so $\mathcal{R}_w(\Psi)\le 0$ holds for every nonnegative radial weight $w$, and by rotational invariance of $\Psi$ for every nonnegative position weight $w$ as well.
+\end{proof}
+
+\begin{remark}
+Evaluating the continuous two-shell measure directly in \eqref{eq:beta} gives the constant ratio $c$ for every nonnegative radial weight, hence $\beta_s \le c < 1$ for all $s\ge 1$. Recovering the omitted conditional ion-rearrangement energy $H_{-i}-E_{N-1}$ is therefore essential to break through the $N/Z \approx 1.024$ barrier.
+\end{remark}
+
+\section{Explicit finite-\texorpdfstring{$Z$}{Z} upper bounds for all real \texorpdfstring{$Z\ge 4$}{Z >= 4}}\label{sec:finite}
+
+To regain energy information omitted by pure removal inequalities, we add a positive multiple of $\langle H_N(Z) - U\rangle < 0$ (where $U \ge E_{N-1}(Z)$ is an explicit variational energy upper bound) to the $s=2$ removal inequality, choosing the coupling $\lambda = 9/Z^2$ so that all nuclear charges share a single scaled one-body operator.
+
+\begin{theorem}[Uniform explicit upper bounds for $Z\ge 4$]\label{thm:finite}
+For every real $Z\ge 4$,
+\begin{equation}\label{eq:finite_all}
+ N_c(Z) < \min\left\{
+ \begin{aligned}
+  &1.25Z+2,\; 1.20Z+2.7,\; 1.19Z+3.2,\; 1.18Z+4.2,\\
+  &B_3 Z + 3.65 Z^{1/3},\; B_{3.1} Z + 3.79 Z^{1/3}
+ \end{aligned}\right\},
+\end{equation}
+where $B_3 = 1/\beta_3 < 1.086326$ and $B_{3.1} = 1/\beta_{3.1} < 1.082856$. The first four bounds are completely self-contained; the final two use HPS Lemmas~5.9 and~A.8~\cite{hps2025}.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Strict integer upper bounds on $N_c(Z)$ across the periodic table from Theorem~\ref{thm:finite} versus the HPS summary formula $1.1185Z+4Z^{1/3}$~\cite{hps2025}. Note that element-specific bounds exist for single atoms (e.g.\ Hu~\cite{hu2026} also obtains $N_c(4)\le 6$ including threshold states).}
+\label{tab:finite}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+$Z$ & 4 & 5 & 6 & 7 & 8 & 10 & 26 & 54 & 92 & 1000 \\
+\midrule
+HPS summary & 10 & 12 & 13 & 15 & 16 & 19 & 40 & 75 & 120 & 1158 \\
+Theorem~\ref{thm:finite} & 6 & 8 & 9 & 10 & 11 & 14 & 33 & 67 & 112 & 1120 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/excess_bounds.pdf}
+\caption{Finite-$Z$ and continuous-$Z$ excess-charge results. \textbf{a}: Certified integer excess bound $\lfloor N_c^{\mathrm{ub}}(Z)\rfloor - Z$ from Theorem~\ref{thm:finite} compared with Nam~\cite{nam2012} and the HPS summary bound~\cite{hps2025} across $4\le Z\le 92$. \textbf{b}: Exact integer-interval lower bound $A(Z)^2 - B(Z)^2 \le E_3(Z)-E_4(Z)$ near $Z=3$ from Theorem~\ref{thm:li} (conditional on Shelley--Yang--Tartakovsky $E_3(2),E_3(3)$ bounds), certifying $N_c(Z)\ge 4 > Z+1$ throughout $Z\in[2.98705,3)$.}
+\label{fig:bounds}
+\end{figure}
+
+\begin{proof}
+\emph{Step 1 (Universal scaled operator and radial spectral index).} Assume $N\ge 7$ is strictly bound ($E_N < E_{N-1}$). Testing against two opposite-spin $1s$ orbitals with exponent $\zeta = Z - 5/16$ gives $E_{N-1} \le -(Z-5/16)^2 =: U$. Adding $\lambda\langle H_N - U\rangle < 0$ with $\lambda = 9/Z^2$ to the $s=2$ removal inequality yields
+\begin{equation}\label{eq:combined}
+ 0 > \Bigl\langle \sum_{i=1}^N h_i + \sum_{1\le i<j\le N}\frac{r_i^2+r_j^2+\lambda}{d_{ij}} - Z\sum_{i=1}^N r_i - \lambda U\Bigr\rangle,
+ \qquad h = -\frac12\nabla\cdot(r^2+\lambda)\nabla - \frac32 - \frac{\lambda Z}{r}.
+\end{equation}
+Rescaling $x = r/\sqrt{\lambda}$ turns $h$ into the $Z$-independent operator $-\frac12\nabla_x\cdot(1+x^2)\nabla_x - \frac32 - \frac{3}{x}$. For angular momentum $\ell$, substituting $t=\ln x$ and $y(t) = \sqrt{x(1+x^2)}\phi(x)$ converts the quadratic form of $2(h+\tau)$ on $C_c^\infty(0,\infty)$ into $\int_\R(|y'|^2 + Q|y|^2)\,dt$ with $Q = (\ell+\frac12)^2 - \frac{6x}{1+x^2} + v(2\tau-v)$, $v=x^2/(1+x^2)$. Splitting at $x=2^{\pm 24}$ (where both Neumann tails are nonnegative) and applying an exact integer piecewise-linear Poincar\'e lower bound plus downward-rounded Schur elimination on $2048$ cells per octave (Stage~2 of \texttt{certify.py}) proves that the number of radial eigenvalues of $h$ below $-\tau$ is at most $0$ ($\ell=0, \tau=4.55$), $1$ ($\ell=0, \tau=0.88$), $2$ ($\ell=0, \tau=0.38$), and $0$ ($\ell=1, \tau=0.38$, hence for all $\ell\ge 1$). By the Pauli principle,
+\begin{equation}\label{eq:pauli}
+ \Bigl\langle\sum_{i=1}^N h_i\Bigr\rangle \ge -2(4.55) - 2(0.88) - (N-4)(0.38) = -0.38N - 9.34.
+\end{equation}
+
+\emph{Step 2 (Exact bivariate Bernstein pairwise certificates).} Write $v = 4rr'/(r+r')^2 \in [0,1]$, $y = (1+\cos\theta)/2 \in [0,1]$, and $Q = 1 - vy$, so $d = (r+r')\sqrt{Q}$. Whenever polynomials $M(v,y)$ and $C(v,y)$ satisfy
+\begin{equation}\label{eq:pair_ineq}
+ 1 - \frac{v}{2} - C^2 Q \ge \sqrt{Q}\,M \qquad \text{on } [0,1]^2,
+\end{equation}
+AM--GM yields $(r^2+r'^2+\lambda)/d \ge (r+r')M + 2\sqrt{\lambda}\,C$. We expand
+\[
+ M = m + \sum b_j D_{k_j,d_j}(v)P_{\ell_j}(2y-1), \qquad
+ C = c + \sum e_j v^{k_j'} P_{\ell_j'}(2y-1)
+\]
+with nonnegative coefficients, where
+\[
+ D_{k,d}(\operatorname{sech}^2 u) \propto \operatorname{sech}(u)(-\partial_u^2)^d\operatorname{sech}^{2k-1}u
+\]
+is normalized to $1$ at $u=0$. Because $(r+r')^{-p}$ is a Laplace integral of exponentials and multiplying a nonnegative Fourier density by frequency powers preserves positivity, every term $(r+r')D_{k,d}P_\ell$ and $v^{k'}P_{\ell'}$ is a positive-definite kernel. Summing over all $i<j$ and subtracting diagonal terms gives
+\[
+ \sum_{1\le i<j\le N}\frac{r_i^2+r_j^2+\lambda}{d_{ij}} \ge Z_*(N)\sum_{i=1}^N r_i + N\sqrt{\lambda}\,G(N),
+\]
+where $Z_*(N) = m(N-1) - \sum b_j$ and $G(N) = c(N-1) - \sum e_j$. Stage~3 of \texttt{certify.py} verifies $|C|<0.7$ and proves $(1-v/2-C^2Q)^2 - QM^2 \ge 0$ globally on $[0,1]^2$ by exact integer bivariate Bernstein subdivision for five certificates (two explicit forms $G_1, G_2$ and three multi-mode forms in \texttt{modes.json}). For $4\le Z \le Z_*(N)$, \eqref{eq:combined}--\eqref{eq:pauli} contradict $D_N(Z) := 3NG(N)/Z + 9(1-5/(16Z))^2 - 0.38N - 9.34 > 0$, whose positivity follows from strictly positive coefficients of $Z_*^2 D_N(Z_*)$ in $N-N_0$. Checking the envelope across $N\ge 7$ proves the first four linear bounds in \eqref{eq:finite_all}.
+
+\emph{Step 3 (Large-$Z$ analytic bounds via $\beta_3$ and $\beta_{3.1}$).} Let $R = (N^{-1}\langle\sum r_i^2\rangle)^{1/2}$ and $T = -E_N$ (by the virial theorem). Dropping repulsion gives $T \le (3N/2)^{1/3}Z^2$, while testing the isotropic harmonic oscillator at frequency $\omega>0$ gives $T + \frac12\omega^2 NR^2 \ge \frac34(3N)^{1/3}N\omega$. Optimizing $\omega$ yields $R^{-1} < 1.399\,ZN^{-2/3}$. Using $T_{i,s} \ge -\frac18(s^2-1)r_i^{s-2}$ and power-mean inequalities gives $A_{N,s} < Z(1 + c_s N^{-2/3})$ with $c_s = 1.399(s^2-1)/8$. Applying HPS Lemmas~5.9 and~A.8~\cite{hps2025} at $r = 0.73(N/B_s)^{-1/3} < 0.2$ for $Z\ge 50$ ($1 < t = N/(B_s Z) < 1.25$ from the $1.19Z+3.2$ bound) reduces $(N-B_s Z)/Z^{1/3}$ to a function convex in $\ln t$. Stage~4 of \texttt{certify.py} checks both endpoints $t\in\{1,1.25\}$ in $160$-bit Arb arithmetic, certifying $3.65$ ($s=3$) and $3.79$ ($s=3.1$), and verifies by concavity that both expressions exceed $1.25Z+2$ on $4\le Z\le 50$.
+\end{proof}
+
+\section{Continuous-\texorpdfstring{$Z$}{Z} four-electron binding near lithium}\label{sec:li}
+
+While $N_c(Z)\le Z+1$ is conjectured for every integer nuclear charge $Z\in\mathbb{N}$, the situation changes for non-integer real $Z$: because $\mathrm{Li}^-$ ($N=4, Z=3$) is strictly bound, continuity forces $N_c(Z)\ge 4 > Z+1$ slightly below $Z=3$. Quantifying this window rigorously requires a lower bound on the three-electron threshold $E_3(Z)$ and an upper bound on $E_4(Z)$.
+
+\begin{theorem}[Certified binding window exceeding $Z+1$, conditional]\label{thm:li}
+Assume the two computer-assisted three-electron lower bounds reported in Shelley, Yang, and Tartakovsky~\cite[Sections~5--6]{syt}:
+\begin{equation}\label{eq:syt_ext}
+ E_3(2) \ge -2.903724674, \qquad E_3(3) \ge -7.493955380.
+\end{equation}
+Then for every real $Z \in [2.98705, 3]$,
+\begin{equation}\label{eq:li_gap}
+ E_3(Z) - E_4(Z) > 1.5\times 10^{-7}\,\mathrm{Ha},
+\end{equation}
+and at $Z = 2.99$, $E_3(2.99) - E_4(2.99) > 6.956\times 10^{-4}\,\mathrm{Ha}$. Consequently, $N_c(Z)\ge 4 > Z+1$ for all $Z \in [2.98705, 3)$, so any universal continuous-$Z$ bound $N_c(Z) \le Z + C$ ($Z\ge 1$) requires $C \ge 1.01295$.
+\end{theorem}
+
+\begin{proof}
+Rescaling all coordinates by $s>0$ in any normalized antisymmetric state $\Psi$ gives $\langle\Psi_s, H_n(Z)\Psi_s\rangle = s^2 T_\Psi - s(ZV_\Psi - W_\Psi)$, where $T_\Psi, V_\Psi, W_\Psi$ are the kinetic, unit-charge nuclear attraction, and electron repulsion expectations. Optimizing $s>0$ and taking the supremum over $\Psi$ yields
+\begin{equation}\label{eq:convex_F}
+ F_n(Z) := \sqrt{-E_n(Z)} = \sup_{\Psi}\frac{(ZV_\Psi - W_\Psi)_+}{2\sqrt{T_\Psi}},
+\end{equation}
+which holds across the entire spectrum without assuming a bound state. As a supremum of affine functions, $F_3$ is convex on $[2,3]$ and hence lies below its secant chord:
+\[
+ F_3(Z) \le (3-Z)\sqrt{2.903724674} + (Z-2)\sqrt{7.493955380} =: B(Z).
+\]
+For $F_4(Z)$, we take the $150$-term explicitly correlated Gaussian (ECG) trial state from~\cite[Appendix~E]{syt} (\texttt{li\_witness.json}, reproduced verbatim from~\cite{sytdata}, CC~BY~4.0, SHA-256 verified inside \texttt{certify.py}). Stage~5 evaluates all $4$-electron overlap, kinetic, and Coulomb matrix elements across the four same-spin permutations in exact pure-integer interval arithmetic (bounding $\pi$ via Machin's formula to $36$ decimal digits), enclosing $T\approx 7.496191465$, $V\approx 5.895818994$, $W\approx 2.694245278$, and $E_4(3)\in[-7.497020241,-7.497020240]$. This furnishes the affine supporting lower bound $F_4(Z) \ge A(Z) := (ZV_{\mathrm{lo}} - W_{\mathrm{hi}})/(2\sqrt{T_{\mathrm{hi}}})$. Since $A(Z)-B(Z)$ is affine and strictly positive at both endpoints $Z=2.98705$ and $Z=3$, Stage~5 multiplies $\min(A-B)$ and $\min(A+B)$ to certify $E_3(Z)-E_4(Z) = F_4(Z)^2 - F_3(Z)^2 > 1.5\times 10^{-7}\,\mathrm{Ha}$ uniformly on $[2.98705,3]$ and $> 6.956\times 10^{-4}\,\mathrm{Ha}$ at $Z=2.99$.
+\end{proof}
+
+\begin{remark}
+In Hofacker's recursive energy-bound framework~\cite[Eq.~(13), Theorem~2.1]{hofacker}, setting the binding hypothesis $f(Z)=Z+1$ requires $E_4(3)=E_3(3)$ (and even restricting to $Z<3$ followed by continuity fails because $N_c(Z)\ge 4$ throughout $[2.98705,3)$). Theorem~\ref{thm:li} does not refute the numerical lower bounds tabulated in~\cite{hofacker}, which remain open to independent proof, but it rules out deriving them from $N_c(Z)<Z+1$ on continuous $Z$.
+\end{remark}
+
+\section{Discussion}
+
+Taken together, Theorems~\ref{thm:geom}--\ref{thm:li} map the exact frontier of single-electron weighted removal. On the constructive side, exact solution of the radial Robin oscillator and finite-diameter dipole positivity push the sharp constant $\beta_s$ past $s=3$ to $s=3.1$, and pairing $s=2$ removal with a single scaled Pauli spectral bound gives clean finite-$Z$ bounds beating the HPS summary formula throughout $Z\ge 4$. On the structural side, Theorem~\ref{thm:obs} shows that no purely single-electron position weight can breach $N/Z \approx 1.024022$. Breaking that barrier requires tracking the conditional ion-rearrangement cost
+\[
+ K_M(R,t) := \inf\sigma(H_M + t\,n_R) - E_M, \qquad t = \frac{1}{|x|+R},
+\]
+where $n_R$ counts electrons inside radius $R$: $K_M(R,t)$ is concave and monotone in $t$ without requiring a spectral gap, turning ion screening into a local external-potential problem. Determining the exact critical exponent $s_*\in(3.1, 5)$ at which $\beta_s$ first loses spherical symmetry also remains an attractive open question.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

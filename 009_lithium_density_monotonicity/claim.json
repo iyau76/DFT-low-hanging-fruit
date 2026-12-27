@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "009",
+  "title": "中性锂三维基态电子密度的全空间严格单调性",
+  "kind": "解析证明与区间界",
+  "statement": "中性锂（N=Z=3）非相对论费米基态具有唯一 L=0 球对称电子体密度，且在全部正半径上满足 rho'(r) < 0。",
+  "hypotheses": [
+    "固定点核 Z=3、三个自旋 1/2 电子、三维非相对论、无外场",
+    "采用 Shelley–Yang–Tartakovsky (2026) 的三电子氦算符谱下界 T-2V+W >= -2.903724674 作为外部输入"
+  ],
+  "requires": [],
+  "check": "Li+ Hylleraas Temple 界、Li 三电子 ECG 上界、外区 98,600 段整数 Riccati 垒、H^-1 残差及 165 段球面通量桥",
+  "manual": "外部三电子氦谱界、九维高斯热核与径向切片原始 C++ 球积分输出（存档于 li_certificates.json）、H^2 迹恒等式与原子密度正性定理。",
+  "output": "CERTIFIED: neutral lithium global density monotonicity (core [0,0.03], flux bridge [0.03,2.14], Riccati tail [2.14,infty)) given the external three-electron He bound",
+  "formalized": false
+}

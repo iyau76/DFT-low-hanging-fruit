@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "012",
+  "title": "有限粒子数与周期基准下大核电荷原子交换渐近项的不可辨识性",
+  "kind": "解析证明与符号区间核验",
+  "statement": "构造满足平移、旋转、均匀坐标缩放与 Lieb–Oxford 界且具 O(delta^4) 慢变周期展开的非局域交换增强因子；对任意有限 N_0、任意有限组正周期密度与任意 (eta, C_0)，均存在在所有质量 <= N_0 的密度及各周期密度一致邻域上与 PBEsol 恒等、而在相互作用大 Z 中性原子上实现指定 Z ln Z 与 Z 项的泛函。",
+  "hypotheses": [
+    "固定点核、三维非相对论、自旋 1/2 中性库仑原子旋转不变非极化基态系综密度 n_Z",
+    "定理本身完全无条件；将慢变周期系数 10/81 等同于精确交换二阶梯度展开需引用响应理论结论"
+  ],
+  "requires": [],
+  "check": "精确三维 Yukawa 核归一化与傅里叶乘子、均匀气不变量 N_UEG=8/3、缩放与有限质量截断、160 位 Arb 慢变周期 O(delta^4) 展开及 Scott 核质量发散",
+  "manual": "Solovej–Spitzer Scott 激发预算、Feynman–Kac 局域 Weyl 收敛、Gilbarg–Trudinger 亚解逐点界、相干波包二进壳层误差与内带单调扫描。",
+  "output": "CERTIFIED: exact Yukawa kernels (W2=1, W3=1/4, N_UEG=8/3), scaling and finite-mass/periodic cutoffs, slow-periodic GE2 remainder O(delta^4), and arbitrary large-Z (eta, C_0) non-identifiability.",
+  "formalized": false
+}

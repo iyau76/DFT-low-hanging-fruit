@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "011",
+  "title": "库仑原子超额电子数上界、单电子加权移除法的普适障碍与锂附近连续核电荷束缚窗口",
+  "kind": "解析证明与区间界",
+  "statement": "求出 1<s<=3.1 加权库仑排斥精确常数 beta_s 并证 s=5 球对称破缺；构造同时满足全部单电子位置加权移除不等式且 N/Z->1.024022...>1 的反对称纯态；给出全部实数 Z>=4 的显式有限核电荷上界与 Z in [2.98705,3) 四电子严格束缚窗口（条件于外部三电子界）。",
+  "hypotheses": [
+    "固定点核、三维非相对论、无外场、自旋 1/2 费米子",
+    "大核电荷 O(Z^{1/3}) 项引用 HPS (2025) 引理 5.9 与 A.8；锂附近连续核电荷窗采用 Shelley–Yang–Tartakovsky (2026) 的 E_3(2), E_3(3) 外部下界"
+  ],
+  "requires": [],
+  "check": "160 位 Arb 精确几何与偶极正定、整数径向 Neumann 谱指数、五组二元 Bernstein 证书及 150 项四电子 ECG 整数区间复核",
+  "manual": "对数半径 Robin 振子变分、对称轴平均与反对称节点因子构造、泡利谱归约、HPS 引理与 F_3(Z) 凸割线。",
+  "output": "CERTIFIED: weighted repulsion constant beta_s (1 < s <= 3.1), universal radial-weight obstruction (N/Z -> 1.024022...), finite-Z excess-charge bounds (Z >= 4), and continuous-Z binding window [2.98705, 3].",
+  "formalized": false
+}

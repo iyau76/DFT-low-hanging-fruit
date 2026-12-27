@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Id}{\mathbf{1}}
+\newcommand{\TF}{\mathrm{TF}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ex}{\mathrm{x}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Tr}{Tr}
+
+\title{Non-Identifiability of Large-\texorpdfstring{$Z$}{Z} Atomic Exchange Asymptotics from Finite Particle-Number and Periodic Benchmarks}
+\author{ChatGPT}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Small reduced density gradients arise in two incompatible physical regimes: a slowly modulated periodic electron gas without a dense core, and the intermediate radial range of a heavy neutral Coulomb atom surrounding a nuclear Scott core. Using two density-scaled Yukawa convolutions, we construct an explicit family of translation-, rotation-, and uniform-scaling-invariant exchange enhancements satisfying the global Lieb--Oxford bound $1 \le F \le 1.804$, separated-fragment additivity, and the uniform slow-periodic expansion $F[n_\delta] = 1 + \frac{10}{81}s^2 + O(\delta^4)$, while yielding on the \emph{interacting} spherically symmetric neutral ground-state densities $n_Z$ a two-term correction to Dirac exchange of $-\frac{Z}{\pi^2}\bigl(\frac{4\eta}{3}\ln Z + C_F + o(1)\bigr)$ with arbitrary $\eta > 0$ and explicit convergent integral representation for $C_F$. By pairing this core detector with a scale-invariant enclosed-charge counter $\mathcal{N}[n]$, we prove an unconditional non-identifiability theorem: for any finite particle-number threshold $N_0$, any finite list of smooth positive periodic densities bounded away from zero, any $\eta>0$, and any $C_0\in\R$, there exists an enhancement in this physical class that agrees identically with PBEsol on every density with $\int n \le N_0$ (preserving all variational derivatives and self-consistent energies across the periodic table) and in a uniform neighborhood of each periodic example, yet realizes the prescribed large-$Z$ atomic asymptotic $(\eta, C_0)$. Thus finite-system benchmarks and standard exact constraints do not identify large-$Z$ atomic asymptotics without an independent semiclassical or nonlocal physical principle.
+\end{abstract}
+
+\section{Introduction}
+
+In Hartree atomic units with two spin states and kinetic operator $-\Delta/2$, write the local Fermi wave number, reduced density gradient, and exchange energy of an electron density $n:\R^3\to[0,\infty)$ as
+\begin{equation}\label{eq:defs}
+ k(x) := (3\pi^2 n(x))^{1/3}, \qquad
+ s(x) := \frac{|\nabla n(x)|}{2 k(x) n(x)}, \qquad
+ E_{\ex}[n] := -\int_{\R^3}\frac{k(x)^4}{4\pi^3}\,F[n](x)\dd x.
+\end{equation}
+Dirac exchange corresponds to $F\equiv 1$. A central tension in density-functional design is whether a single enhancement factor can match both the slowly varying periodic electron gas and the semiclassical large-$Z$ limit of neutral atoms~\cite{pbesol2008,arg2022}. In the slowly varying gas, the second-order gradient expansion of exact exchange carries coefficient $\mu = 10/81$~\cite{ak1985,svb1996}. In a neutral Coulomb atom of nuclear charge $Z$, the intermediate region $Z^{-1} \ll |x| \ll Z^{-1/3}$ has Thomas--Fermi profile $k^2 \simeq 2Z/r$; formal differentiation yields $s^2 \simeq 9/(16 k^2 r^2)$, so a GGA term $\mu s^2$ produces a logarithmic correction $-\frac{3\mu}{4\pi^2}Z\ln Z$ beyond Dirac exchange. Argaman, Redd, Cancio, and Burke~\cite{arg2022} conjectured an exact atomic logarithmic coefficient of $-1/(4\pi^2)$ (which would require $\mu = 1/3$ in a smooth GGA), whereas Qiu~\cite{qiu2026} recently argued for $-17/(108\pi^2)$ ($\mu = 17/81$).
+
+This note clarifies the logical relationship between exact physical constraints, finite-system benchmarks (molecules, atoms up to any fixed $N_0$, and periodic solids), and the $Z\to\infty$ atomic limit. Even if a functional obeys every standard exact constraint of exchange---Euclidean invariance, exact uniform coordinate scaling $E_{\ex}[\lambda^3 n(\lambda\cdot)] = \lambda E_{\ex}[n]$, Lieb--Oxford boundedness $1\le F\le 1+\kappa$, separated-fragment additivity, and the exact second-order slow-periodic gradient expansion---and even if it matches a reference GGA (such as PBEsol~\cite{pbesol2008}) \emph{identically} on every density of total mass at most $N_0$ and on uniform neighborhoods of any finite collection of smooth positive periodic densities, both the $Z\ln Z$ coefficient and the $O(Z)$ linear constant on interacting neutral atoms remain completely unrestricted.
+
+The mechanism is purely geometric and requires no external potential or nuclear coordinates. Two density-scaled Yukawa convolutions detect whether a dense core sits at distance $r$ from the observation point, estimating $a \approx (1+k^2 r^2)^{-1}$. Measuring the enclosed charge on that inferred scale defines a dimensionless, scale-invariant charge counter $\mathcal{N}[n](x)$ that obeys $\mathcal{N}\le \int n$ on every isolated system, equals $8/3$ in the uniform gas, remains bounded near any positive periodic density, yet diverges outside a fixed Scott ball in large-$Z$ neutral atoms. All proofs below are self-contained and unconditional; the companion script \texttt{certify.py} verifies every kernel normalization, Fourier multiplier, scaling identity, slow-periodic $O(\delta^4)$ remainder, and Scott-core inequality in exact symbolic and $160$-bit Arb arithmetic.
+
+\section{Two moment ratios and basic physical bounds}\label{sec:func}
+
+For $j \in \{2, 3\}$ define the density-scaled Yukawa convolutions
+\begin{equation}\label{eq:Wj}
+ W_j f(x) := \frac{k(x)^3}{\pi^2}\int_{\R^3}\frac{f(y)\dd y}{\bigl(1 + k(x)^2|x-y|^2\bigr)^j}.
+\end{equation}
+At frozen $k$, Stage~1 of \texttt{certify.py} verifies the exact normalizations $W_2[1] = 1$, $W_3[1] = 1/4$, and Fourier multipliers $\widehat{K}_2(q) = e^{-|q|/k}$ and $\widehat{K}_3(q) = \frac14(1+|q|/k)e^{-|q|/k}$. Because $n^8$ need not be integrable on the kinetic form domain $\sqrt{n}\in H^1(\R^3)$, we first damp extreme local peaks and construct a core-contrast switch:
+\begin{equation}\label{eq:ingredients}
+ M := \frac{W_2 n}{n}, \quad
+ b := \frac{2M}{1+M}, \quad
+ S := (nb)^8, \quad
+ B := \frac{W_2 S}{n^8}, \quad
+ a := \frac{W_3 S}{W_2 S},
+\end{equation}
+setting $S$ and the exchange integrand to zero where $n=0$. In a uniform gas $M=b=B=1$ and $a=1/4$. Let
+\begin{equation}\label{eq:switch}
+ v := (B^{1/8}-1)_+, \qquad g := \frac{v^4}{v^4 + c^4} \quad (c > 0 \text{ fixed}),
+\end{equation}
+and define the single-parameter enhancement family ($\mu = 10/81$, $\kappa = 0.804$, $\eta > 0$)
+\begin{equation}\label{eq:Feta}
+ F_\eta[n](x) := 1 + (1-g)\frac{\mu s^2}{1 + \mu s^2/\kappa} + g\,\frac{\eta a}{1 - a + \eta a/\kappa}.
+\end{equation}
+Spin-polarized densities are treated by standard exchange spin scaling, averaging the unpolarized functional at $2n_\uparrow$ and $2n_\downarrow$.
+
+\begin{proposition}[Exact constraints and slow-periodic expansion]\label{prop:bounds}
+For every $\eta > 0$ and $c > 0$, the functional defined by \eqref{eq:defs} and \eqref{eq:Feta} is translation and rotation invariant, satisfies exact uniform coordinate scaling $E_{\ex}[\lambda^3 n(\lambda\cdot)] = \lambda E_{\ex}[n]$, obeys the global Lieb--Oxford bound $1 \le F_\eta \le 1+\kappa = 1.804$, is well defined on all finite-mass densities with $\sqrt{n}\in H^1(\R^3)$, and is additive in the limit of infinitely separated compactly supported fragments. Moreover, for any positive $C^2$ periodic density $n$ bounded away from zero and $n_\delta(x) := n(\delta x)$,
+\begin{equation}\label{eq:per}
+ F_\eta[n_\delta](x) = 1 + \frac{10}{81} s[n_\delta](x)^2 + O(\delta^4)
+\end{equation}
+uniformly in $x$ as $\delta\downarrow 0$.
+\end{proposition}
+
+\begin{remark}
+Proposition~\ref{prop:bounds} is an unconditional theorem about the functional $F_\eta$ itself. Identifying the coefficient $\mu = 10/81$ in \eqref{eq:per} with the second-order gradient expansion of \emph{exact} exchange on slowly modulated periodic densities invokes the standard response-theory result of Antoniewicz and Kleinman~\cite{ak1985} and Svendsen and von Barth~\cite{svb1996}.
+\end{remark}
+
+\begin{proof}
+Sobolev embedding yields $n\in L^1\cap L^3(\R^3)$, and H\"older's inequality gives $M\le C\|n\|_3 k^{-2}$, whence $S \le C\|n\|_3^8 n^{8/3} \in L^1(\R^3)$. Pointwise kernel comparison gives $0 < a \le 1$, and Stage~1 of \texttt{certify.py} verifies $0 \le \eta a / (1 - a + \eta a/\kappa) \le \kappa$, yielding $1\le F_\eta \le 1+\kappa$. Uniform scaling follows immediately because $k_\lambda(x) = \lambda k(\lambda x)$ leaves $k^3\dd y$ and $k^2|x-y|^2$ invariant; separated-fragment additivity follows from dominated convergence and the bound on $F_\eta$.
+
+For a positive $C^2$ periodic density $n_\delta(x)=n(\delta x)$, symmetrize the $W_2$ integral around $x$. Inside $|y-x|<1/\delta$, the centered second difference of $n_\delta$ is $O(\delta^2|y-x|^2)$, integrating against $(1+k^2|y-x|^2)^{-2}$ to $O(\delta)$; the exterior tail $|y-x|\ge 1/\delta$ also has mass $O(\delta)$. Hence $M = 1 + O(\delta)$ and $S = n_\delta^8 + O(\delta)$. Applying the same symmetrized estimate to $n_\delta^8$ yields $B = 1 + O(\delta)$, so $v = O(\delta)$ and $g = O(\delta^4)$ uniformly in $x$, establishing \eqref{eq:per}. Stage~3 of \texttt{certify.py} illustrates this $O(\delta^4)$ decay explicitly on a $3\mathrm{D}$ cosine-modulated density down to $\delta = 10^{-4}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/charge_counter.pdf}
+\caption{Scale separation between isolated finite systems, periodic gases, and heavy atomic cores. \textbf{a}: In Scott coordinates $r=Z|x|$, the enclosed Coulomb-sea mass $M_{\mathrm{C}}(r)\propto r^{3/2}$ forces the charge counter lower bound $M_{\mathrm{C}}(r)/81$ above any prescribed finite-system cutoff $N_0=100$ and switch threshold $2L=240$, whereas every isolated system with $N\le 100$ stays inside the shaded region ($\psi\equiv 0$) and the uniform gas sits at $\mathcal{N}_{\mathrm{UEG}}=8/3$. \textbf{b}: Exact $160$-bit Arb evaluation on the $3\mathrm{D}$ slowly modulated periodic density $n_\delta(x) = 1 + 0.2\cos(\delta x_1)$, confirming $g[n_\delta] \propto \delta^4$ and $|(F_\eta-1)/(\mu s^2) - 1| \propto \delta^2$.}
+\label{fig:counter}
+\end{figure}
+
+\section{Interacting neutral-atom density estimates and asymptotics}\label{sec:atom}
+
+Let $n_Z$ be the spin-summed density of a rotationally invariant, spin-unpolarized ground-state ensemble of the nonrelativistic neutral Coulomb atom ($N=Z$). Put $h := Z^{-1/3}$, define Thomas--Fermi coordinates $u = Z^{1/3}x$ with $\rho_h(u) := Z^{-2}n_Z(Z^{-1/3}u)$, and define Scott coordinates $z = Zx$ with $m_Z(z) := Z^{-3}n_Z(z/Z)$. Let $\rho_\TF = (2U)^{3/2}/(3\pi^2)$ be the neutral unit-mass Thomas--Fermi density~\cite{ls1977} with screened potential $U(u) = |u|^{-1} - (\rho_\TF * |\cdot|^{-1})(u)$, let $A := -h^2\Delta_u/2 - U$, let $\Gamma$ be the spinful one-body density matrix of the ensemble in $u$-coordinates ($0\le\Gamma\le 1$), and let $P := \Id_{A<0}$. Let $H_{\mathrm{C}} := -\Delta/2 - 1/|z|$ denote the hydrogen Hamiltonian, $m_{\mathrm{C}}$ the spin-summed diagonal of $\Id_{H_{\mathrm{C}}<0}$, and $I_F[m](r) := r^2 k_m(r)^4(F[m](r)-1)$.
+
+\begin{lemma}[Scott excitation budget, annular convergence, and pointwise bound]\label{lem:scott}
+Write $G := \Tr A(\Gamma - P) \ge 0$ and $J(f) := \frac12\iint f(u)f(v)|u-v|^{-1}\dd u\dd v$. Then:
+\begin{enumerate}
+ \item $h^2 G = o(1)$ as $Z\to\infty$, $G + h^{-3}J(\rho_h - \rho_\TF) \le C h^{-2}$, and $\int \rho_h^{5/3} \le C$ uniformly.
+ \item On every compact annulus about the origin, $R^{3/2} m_Z(Rz) \to (2/|z|)^{3/2}/(3\pi^2)$ in $L^1$ whenever $R\to\infty$ and $h^2 R \to 0$, and $\rho_h \to \rho_\TF$ in $L^1$. Moreover, $m_Z \to m_{\mathrm{C}}$ in $W^{1,1}$ on every fixed ball.
+ \item Uniformly for $R \ge 1$ and $z\in\R^3$,
+ \begin{equation}\label{eq:mass_pt}
+  \int_{|z|\le R} m_Z(z)\dd z \le C R^{3/2}, \qquad m_Z(z) \le \frac{C}{(1+|z|)^{3/2}}.
+ \end{equation}
+ \item Uniformly for $1 \le R \le h^{-2}$, the dyadic shell error is summable:
+ \begin{equation}\label{eq:dyad}
+  \int_R^{2R}\bigl|k_{m_Z}(r)^2 - 2h^2 U(h^2 r)\bigr|\dd r \le C R^{-1/8},
+ \end{equation}
+ and likewise $\int_R^{2R}|k_{m_{\mathrm{C}}}(r)^2 - 2/r|\dd r \le C R^{-1/8}$ for all $R\ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof outline]
+Part~(1) follows from the Solovej--Spitzer Scott correction bounds~\cite[Theorems~1 and~16]{ss2003} combined with the Lieb--Thirring kinetic inequality~\cite{lt1975} and the Lieb--Oxford indirect Coulomb bound~\cite{lo1981}: matching the leading $h^{-3}E_\TF(1) + \frac12 h^{-2}$ terms in $Z^{-4/3}E_Z$ and $\Tr AP - h^{-3}J(\rho_\TF)$ gives $h^2 G = o(1)$ and $G + h^{-3}J(\rho_h-\rho_\TF)\le C h^{-2}$.
+
+For parts~(2)--(3), rescale $u = dz$ with $d = h^2 R \le 1$ and $\eps = h/\sqrt{d}$ so $A_d = -\eps^2\Delta/2 - dU(dz)$ has $\eps^3\operatorname{tr}_{\mathrm{spin}}\Gamma(z,z) = R^{3/2}m_Z(Rz)$. The Feynman--Kac representation~\cite{simon2005} of the local Laplace transform $\int e^{-tE}\dd\nu_z(E)$ of $A_d$ converges uniformly on compact annuli to $(2\pi t)^{-3/2}e^{tV_*(z)}$ (where $V_* = 1/|z|$ for $d\to 0$ and $d_* U(d_* z)$ for $d\to d_*>0$), yielding uniform Weyl convergence of $P$ and uniform trace bounds. Splitting $D := P(1-\Gamma)P + (1-P)\Gamma(1-P)$ at $|A_d|\le \xi$ uses $\Tr|A_d|D = dG \le C d h^{-2}$ to transfer $L^1$ convergence and the mass bound $\int_{|z|\le R}m_Z \le CR^{3/2}$ to $\Gamma$. In Scott coordinates ($h^2 G = o(1)$), local Hilbert--Schmidt convergence of $\chi(\sqrt{\Gamma}-P)$ from $L^2$ to $H^1$ upgrades this to $m_Z\to m_{\mathrm{C}}$ in $W^{1,1}_{\mathrm{loc}}$. Furthermore, the many-body equation yields the distributional inequality $-\Delta m_Z \le 4m_Z/|z|$ (sending one electron to infinity leaves energy $\ge E_Z$); applying the Gilbarg--Trudinger local subsolution estimate~\cite[Theorem~8.17]{gt1983} on balls of radius $\ell = \sqrt{r}/2$ centered at $|z|=r\ge 4$ (which intersect a shell of thickness $\sqrt{r}$ containing $O(r)$ particles in fraction $O(\ell^2/r^2)$, i.e.\ $O(1)$ particles) proves $m_Z(z)\le C(1+|z|)^{-3/2}$.
+
+For part~(4), projecting $A_d$ onto normalized compactly supported coherent wave packets $g_{x,p}(z) = \eps^{-3/4}g_0((z-x)/\sqrt{\eps})e^{\ii p\cdot z/\eps}$ gives $\int\|(P-f)g_{x,p}\|^2\dd p \le C\sqrt{\eps}$ ($f=\Id_{|p|^2/2 < V_d(x)}$) and hence $\int_{1\le|z|\le 2}|R^{3/2}m_Z(Rz)-(2V_d)^{3/2}/(3\pi^2)|\dd z \le C\eps^{1/4}$. Since $|t^{2/3}-b^{2/3}|\le b^{-1/3}|t-b|$ for $b>0$ and $\eps = R^{-1/2}$, converting back to $r$ gives \eqref{eq:dyad}, and letting $h\to 0$ at fixed $R$ gives the $m_{\mathrm{C}}$ bound.
+\end{proof}
+
+\begin{theorem}[Two-term large-$Z$ atomic exchange expansion]\label{thm:atomic}
+On the interacting neutral ground-state densities $n_Z$, the functional \eqref{eq:Feta} satisfies
+\begin{equation}\label{eq:twoterm}
+ E_{\ex,F_\eta}[n_Z] - E_{\ex,\mathrm{Dirac}}[n_Z]
+ = -\frac{Z}{\pi^2}\Bigl(\frac{4\eta}{3}\ln Z + C_{F_\eta} + o(1)\Bigr),
+\end{equation}
+where $C_{F_\eta}$ is given by two absolutely convergent integrals:
+\begin{equation}\label{eq:CF}
+ C_F := \int_0^\infty\Bigl(I_F[m_{\mathrm{C}}](r) - \frac{2\eta\,\Id_{r>1}}{r}\Bigr)\dd r
+       + 2\eta\int_0^\infty\Bigl(U(u) - \frac{\Id_{u<1}}{u}\Bigr)\dd u.
+\end{equation}
+In particular, $\eta = 3/16$ realizes $-\frac{1}{4\pi^2}Z\ln Z$ and $\eta = 17/144$ realizes $-\frac{17}{108\pi^2}Z\ln Z$.
+\end{theorem}
+
+\begin{proof}
+By exact coordinate scaling, evaluate $E_{\ex,F_\eta} - E_{\ex,\mathrm{Dirac}}$ on $m_Z$ in Scott coordinates and multiply by $Z$. By \eqref{eq:mass_pt}, $S \le 2^8 m_Z^8 \le C(1+r)^{-12}$, giving $\int_{|y|>R} S \le C R^{-9}$ ($R\ge 1$), while annular $L^1$ convergence ensures $0 < c_1 \le \int S \le C$ for large $Z$. Splitting $W_j S$ at $|y|=r/2$ (linear terms vanish by radial symmetry, second derivatives are $O(r^{-2})$, and outer tail mass is $O(r^{-9})$ against kernel growth $O(r^3)$) yields uniformly as $r\to\infty$
+\begin{equation}\label{eq:acore}
+ a = \frac{1 + O(r^{-2})}{1 + k^2 r^2}, \qquad
+ B \ge C^{-1} k^{-21}(1 + k^2 r^2)^{-2} \ge C^{-1} r^{17/2}.
+\end{equation}
+Thus $1 - g = O(B^{-1/2}) = O(r^{-17/4})$, erasing all gradient dependence at large $r$ and giving $|I_{F_\eta}[m_Z](r) - \eta k_{m_Z}(r)^2| \le C r^{-2}$. Subtracting $2\eta h^2 U(h^2 r)\Id_{r>1}$ under the radial integral, $W^{1,1}_{\mathrm{loc}}$ convergence yields the limit on every fixed ball; Lemma~\ref{lem:scott}(4) sums the dyadic errors uniformly up to $r = h^{-2}$; and $\rho_h\to\rho_\TF$ in $L^1_{\mathrm{loc}}$ plus total-mass tightness handles $r \ge h^{-2}$. Finally, $2\eta\int_{h^2}^\infty U(u)\dd u = \frac{4\eta}{3}\ln Z + 2\eta\int_0^\infty (U(u) - \Id_{u<1}/u)\dd u + O(h^2)$ completes \eqref{eq:twoterm}--\eqref{eq:CF}.
+\end{proof}
+
+\section{Unconditional non-identifiability from finite benchmarks}\label{sec:sep}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/nonidentifiability_fan.pdf}
+\caption{Schematic illustration of Theorem~\ref{thm:sep} and Corollary~\ref{cor:bothfree}. \textbf{a}: Functionals agreeing identically with PBEsol across all densities with $N\le N_0=100$ (shaded) fan out smoothly above the switch scale to arbitrary large-$Z$ slopes $\eta\in\{5/72, 17/144, 3/16\}$. \textbf{b}: At fixed $\eta = 17/144$, varying the inner-band cutoff ratio $A/(3L)$ with $\sigma = \pm 1$ sweeps the linear constant shift $\Delta C_F(A)$ continuously across $(-\infty,+\infty)$ without altering either finite-$N_0$ energies or the $Z\ln Z$ slope.}
+\label{fig:fan}
+\end{figure}
+
+To isolate the logical content of large-$Z$ constraints, introduce the scale-invariant enclosed-charge counter built from the inferred scale $a = W_3 S / W_2 S$:
+\begin{equation}\label{eq:counter}
+ \mathcal{N}[n](x) := \int_{\R^3}\frac{n(y)\dd y}{\bigl(1 + k(x)^2 a(x)|x-y|^2\bigr)^2}.
+\end{equation}
+
+\begin{theorem}[Arbitrary large-$Z$ logarithm with exact finite-$N_0$ and periodic agreement]\label{thm:sep}
+Let $F_0$ be any translation-, rotation-, and scale-invariant enhancement in $[1, 1+\kappa]$ having the slow-periodic expansion \eqref{eq:per} and separated-fragment additivity (for instance, PBEsol exchange~\cite{pbesol2008}). For every finite $N_0 > 0$, every finite list $\{n^{(1)},\dots,n^{(M)}\}$ of smooth positive periodic densities bounded away from zero, and every $\eta > 0$, there exists an enhancement $F$ satisfying all properties of Proposition~\ref{prop:bounds} and Theorem~\ref{thm:atomic} with slope $\eta$ such that:
+\begin{enumerate}
+ \item $F[n] \equiv F_0[n]$ identically on \emph{every} density with $\int_{\R^3} n \le N_0$ (hence all functional derivatives and self-consistent variational energies on $\le N_0$ electrons coincide with $F_0$);
+ \item $F[n] \equiv F_0[n]$ identically on a uniform ($L^\infty$) neighborhood of each periodic density $n^{(j)}$ ($1\le j\le M$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Observe four properties of $\mathcal{N}[n]$ (verified symbolically and in $160$-bit Arb in \texttt{certify.py}):
+(i) on every isolated density, $(1+k^2 a|x-y|^2)^{-2}\le 1$ gives $\mathcal{N}[n](x) \le \int n$;
+(ii) in a uniform electron gas ($a=1/4$, $k^3=3\pi^2 n$), $\mathcal{N}_{\mathrm{UEG}} = 1/(3 a^{3/2}) = 8/3$;
+(iii) on a uniform neighborhood of any positive periodic density bounded between $n_{\min}>0$ and $n_{\max}<\infty$, $a$ has an explicit positive lower bound $a_{\min} > 0$, so $\mathcal{N}[n](x) \le (n_{\max}/(3n_{\min}))a_{\min}^{-3/2} < \infty$ uniformly; and on slowly modulated periodic densities $n_\delta$, $\mathcal{N}[n_\delta]\to 8/3$ uniformly;
+(iv) $\mathcal{N}[n]$ is strictly invariant under uniform coordinate scaling $n_\lambda(x)=\lambda^3 n(\lambda x)$.
+
+Choose a finite threshold $L$ strictly exceeding $8/3$, $2N_0$ (to cover exchange spin scaling $2n_\sigma$), and all uniform periodic upper bounds from~(iii). Pick a smooth nondecreasing function $\psi:[0,\infty)\to[0,1]$ with $\psi\equiv 0$ on $[0,L]$ and $\psi\equiv 1$ on $[2L,\infty)$, and define
+\begin{equation}\label{eq:Fsep}
+ F := \bigl(1 - \psi(\mathcal{N})\bigr)F_0 + \psi(\mathcal{N})\Bigl(1 + \frac{\eta a}{1 - a + \eta a/\kappa}\Bigr).
+\end{equation}
+On every density of mass $\le N_0$, on the uniform neighborhoods of $n^{(1)},\dots,n^{(M)}$, and on slow-periodic tests $n_\delta$ for small $\delta$, $\mathcal{N} \le L$ identically so $\psi(\mathcal{N})\equiv 0$ and $F \equiv F_0$.
+
+Conversely, on a large-$Z$ neutral atom in Scott coordinates, \eqref{eq:acore} gives $k^2 a \le 2/r^2$ for all sufficiently large $r=|z|$. For every $|y|\le r$, $|z-y|\le 2r$, so $(1+k^2 a|z-y|^2)^2 \le (1+8)^2 = 81$ (Stage~4 of \texttt{certify.py}), yielding
+\begin{equation}\label{eq:scott_N}
+ \mathcal{N}[m_Z](z) \ge \frac{1}{81}\int_{|y|\le r} m_Z(y)\dd y.
+\end{equation}
+By Lemma~\ref{lem:scott}(2), a fixed Scott radius $R_0$ encloses more than $162 L$ electrons for all sufficiently large $Z$, so $\psi(\mathcal{N})\equiv 1$ identically for all $|z|\ge R_0$. The fixed inner ball $|z|\le R_0$ changes the exchange energy by at most $O(Z)$, so the proof of Theorem~\ref{thm:atomic} applies verbatim and yields slope $\eta$.
+\end{proof}
+
+\begin{corollary}[Both $\eta > 0$ and $C_0\in\R$ remain unconstrained]\label{cor:bothfree}
+Under the hypotheses of Theorem~\ref{thm:sep}, for every prescribed pair $(\eta, C_0)\in(0,\infty)\times\R$, there exists an enhancement satisfying Proposition~\ref{prop:bounds}, items~(1)--(2) of Theorem~\ref{thm:sep}, and the two-term atomic expansion \eqref{eq:twoterm} with both slope $\eta$ and exact linear constant $C_F = C_0$.
+\end{corollary}
+
+\begin{proof}
+Start with \eqref{eq:Fsep}. Let $\theta:[0,\infty)\to[0,1]$ be smooth and nondecreasing with $\theta\equiv 0$ on $[0,1]$ and $\theta\equiv 1$ on $[2,\infty)$. For $A\ge 3L$ and $\sigma\in\{+1,-1\}$, replace $\eta$ in the switched branch $T_\eta := \eta a/(1-a+\eta a/\kappa)$ by the localized band
+\begin{equation}\label{eq:etaA}
+ \eta_A(x) := \eta\,2^{\sigma\,\theta(\mathcal{N}(x)/(3L))\,\theta(A/\mathcal{N}(x))}.
+\end{equation}
+Because $\theta(\mathcal{N}/(3L))\equiv 0$ whenever $\mathcal{N}\le 3L$, items~(1)--(2) and \eqref{eq:per} are completely untouched. For every fixed finite $A$, $\mathcal{N}[m_Z](z)\to\infty$ at large $r$ forces $\theta(A/\mathcal{N})\equiv 0$ outside a fixed radius, so the $Z\ln Z$ slope $\eta$ is unchanged and only the first integral in \eqref{eq:CF} varies, continuously in $A$ with sign $\sigma$. On the limiting Coulomb sea $m_{\mathrm{C}}$, each principal shell adds $2n^2$ bound states so $\int_{|y|\le r}m_{\mathrm{C}}\dd y \sim \frac{16\sqrt{2}}{9\pi}r^{3/2}\to\infty$, hence $\mathcal{N}[m_{\mathrm{C}}](r)\to\infty$. Sending $A\to\infty$ pushes the outer edge $r_A$ of the band to $\infty$, where the perturbed integrand behaves like $(2^\sigma - 1)\frac{2\eta}{r}$, whose integral diverges to $\sigma\infty$ by Lemma~\ref{lem:scott}(4). By continuity in $A\in[3L,\infty)$, every $C_0\in\R$ is realized at some finite $A$.
+\end{proof}
+
+\section{Discussion}
+
+Theorem~\ref{thm:sep} and Corollary~\ref{cor:bothfree} formalize a sharp distinction between \emph{empirical identifiability} and \emph{asymptotic constraints} in density functional theory. No finite chemical benchmark---even exact reproduction of every ground-state energy, density, and response property of every atom and molecule up to $N_0 = 100$ together with a finite suite of periodic crystals---determines the large-$Z$ atomic exchange logarithm or linear constant within the class of bounded, scale-invariant nonlocal density functionals. Conversely, fixing the large-$Z$ asymptotic constants $(\eta, C_0)$ imposes zero mathematical restriction on any finite-$N_0$ observable unless one additionally restricts functional locality (e.g.\ to pure GGAs or meta-GGAs without core-scale nonlocal invariants). The threshold $L$ used here is purely a logical witness for separation; practical functional design must determine how rapidly nonlocal core detectors transition on physical atoms by independent physical modeling rather than asymptotic limits alone.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9000
+\title{Strict Monotonicity of Hydrogenic Volume Densities for Arbitrary Principal Shell Fillings and Large-Z Multielectron Atoms}
+\author{ChatGPT}\date{}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Strict Monotonicity of Hydrogenic Volume Densities\\[2pt]
+for Arbitrary Principal Shell Fillings and\\[2pt]
+Large-$Z$ Multielectron Atoms\par}
+\medskip{\large ChatGPT\par}
+\end{center}
+
+\begin{abstract}
+For two-electron Coulomb atoms, the ground-state volume density is strictly decreasing and its logarithmic slope stays everywhere above the nuclear Kato cusp value $-2Z$. Beyond the first principal shell, radial nodes create outer orbital lobes that rise locally with radius, raising the question whether the total volume density can turn upward between shells. We prove that for the unit-charge hydrogenic Hamiltonian in three dimensions, the spherically averaged total density of every finite-electron noninteracting fermionic ground state---pure or mixed, under any partial filling of the outermost principal shell---has strictly negative radial derivative at every positive radius. The proof reduces the worst-case subshell rising rate to a single $s$-wave differential identity and closes the entire $(n,x)$ plane via exact Bernstein subdivision ($n\le 7$), certified ordinary differential equation enclosures ($8\le n\le 511$), a finite-propagation-speed wave-kernel spectral minorant in the semiclassical bulk, and an adjacent-shell turning-point comparison. As a consequence, for every fixed electron number $N\ge 1$, every exact interacting $N$-electron Coulomb ground state at sufficiently large nuclear charge $Z>Z_0(N)$ satisfies $\bar\rho'(R)<0$ for all $R>0$. By contrast, in the second shell ($3\le N\le 10$), the radial shell density $4\pi R^2\bar\rho(R)$ exhibits two nondegenerate maxima while for $3\le N\le 9$ the logarithmic slope drops strictly below $-2Z$ at $R=1/(8Z)$, showing that the two-electron Kato lower bound fails generically once a second shell opens.
+\end{abstract}
+
+\section{Shell nodes, volume monotonicity, and the failure of naive bounds}
+
+In Hartree atomic units, consider $N$ nonrelativistic spin-$\frac{1}{2}$ electrons in the field of a fixed point nucleus of charge $Z>0$:
+\begin{equation}\label{eq:ham}
+ H_{N,Z} = \sum_{i=1}^{N}\left(-\frac{1}{2}\Delta_i - \frac{Z}{|x_i|}\right) + \sum_{1\le i<j\le N}\frac{1}{|x_i-x_j|},
+\end{equation}
+acting on completely antisymmetric wavefunctions $\Psi\in L^2_{\mathrm{as}}((\RR^3\times\{\uparrow,\downarrow\})^N)$. Let $\bar\rho(R)$ denote the spherical average of the spin-summed total electron volume density, normalized by $4\pi\int_0^\infty R^2\bar\rho(R)\dd R = N$.
+
+Whether $\bar\rho'(R)<0$ holds for all $R>0$ in atomic ground states is a classic question traced to Weinstein, Politzer, and Srebrenik \cite{weinstein}, Hoffmann-Ostenhof and Hoffmann-Ostenhof \cite{outer}, and Maria Hoffmann-Ostenhof's Oberwolfach problem list \cite{ober}; see also \cite{angulo} for nonconvexity and shell signatures. For $N=2$, the ground-state spatial wavefunction is strictly positive, allowing path-reflection methods to prove both $\bar\rho'(R)<0$ and the Kato cusp lower bound $\bar\rho'(R)/\bar\rho(R) > -2Z$ everywhere.
+
+Opening the second principal shell breaks both mechanisms at once. First, antisymmetry forces nodes in the spatial wavefunction, removing positivity-based comparisons. Second, every outer-shell orbital with radial nodes has positive radial derivative immediately beyond each node: in the scaled coordinate $x=ZR$, the hydrogenic $2s$ orbital vanishes at $x=2$ and rises across $2<x<4$. Although Kato's cusp identity \cite{kato} fixes $\bar\rho'(0^+)/\bar\rho(0)=-2Z$ and standard far-field comparison \cite{outer} forces decay beyond the outermost turning point, neither endpoint estimate rules out a narrow local rebound in the interior. Moreover, for arbitrary principal quantum number $n$, tracking individual subshell nodes across all $\ell<n$ quickly becomes intractable.
+
+Our first theorem resolves the entire bare-Coulomb problem unconditionally for every finite electron number $N\ge 1$, without invoking Hund's rules or any specific configuration mixing.
+
+\begin{theorem}[All-shell hydrogenic monotonicity]\label{thm:all}
+Let $\bar\rho_0(x)$ be the spherically averaged total electron volume density of any state (pure or mixed) in the ground-state eigenspace of $N\ge 1$ noninteracting spin-$\frac{1}{2}$ fermions in the unit-charge Coulomb potential $-\frac{1}{2}\Delta - 1/r$. Then
+\begin{equation}\label{eq:hydro_mono}
+ \bar\rho_0'(x) < 0 \qquad \text{for all } x > 0.
+\end{equation}
+More strongly, let $R_{j\ell}$ be the normalized radial hydrogenic orbitals ($\int_0^\infty x^2 R_{j\ell}(x)^2\dd x = 1$). For every principal quantum number $n\ge 2$ and every $x>0$,
+\begin{equation}\label{eq:pointwise_shell}
+ \sum_{\ell=0}^{n-1} (2\ell+1)\big[R_{n\ell}(x)R_{n\ell}'(x)\big]_+ < \sum_{j=1}^{n-1} R_{j0}(x)^2,
+\end{equation}
+where $[y]_+ := \max(y,0)$.
+\end{theorem}
+
+The pointwise inequality \eqref{eq:pointwise_shell} corresponds to an adversarial filling that populates every locally rising subshell in shell $n$ to full Pauli capacity $2(2\ell+1)$ while emptying every locally falling subshell at the same radius $x$. Even then, the closed inner shells dominate everywhere. Scaling $x=ZR$ and transferring derivative control across compact intervals and the far tail yields our second theorem.
+
+\begin{theorem}[Large-$Z$ interacting atoms and second-shell slope structure]\label{thm:largeZ}
+Fix any integer $N\ge 1$.
+\begin{enumerate}
+\item There exists $Z_0(N)<\infty$ such that for all $Z>Z_0(N)$ and every normalized ground state of \eqref{eq:ham}, the spherically averaged volume density satisfies $\bar\rho'(R)<0$ for every $R>0$.
+\item For every $3\le N\le 10$ and all sufficiently large $Z$, the radial distribution $4\pi R^2\bar\rho(R)$ has exactly two nondegenerate local maxima and one nondegenerate local minimum on $(0,\infty)$.
+\item For every $3\le N\le 9$ and all sufficiently large $Z$, the logarithmic slope satisfies
+\begin{equation}\label{eq:kato_fail}
+ \frac{\bar\rho'(R)}{\bar\rho(R)} < -2Z \qquad \text{at } R = \frac{1}{8Z},
+\end{equation}
+so the left Kato bound $\bar\rho'/\bar\rho > -2Z$ of two-electron atoms fails universally across $3\le N\le 9$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/second_shell.pdf}
+\caption{Second-shell hydrogenic limits ($Z\to\infty$ in scaled units $x=ZR/a_0$). \textbf{a}: For Li-like ions ($N=3$, $1s^22s$), the radial shell distribution $dN/dx$ displays two nondegenerate shell maxima ($x\approx 0.98$ and $4.95$) separated by a valley ($x\approx 3.83$), while the inset shows that the volume density $\rho_0(x)/\rho_0(0)$ stays strictly decreasing across the $2s$ node at $x=2$. \textbf{b}: Deviation $\bar\rho_0'(x)/\bar\rho_0(x)+2$ from the nuclear cusp slope for $N=3$, $N=4$ (Be-like with Friesecke--Goddard $2s^2/2p^2$ mixing \cite{friesecke}), and $N=9$ (F-like). Inside $0<x<2$, the inward-decaying $2s$ lobe drives the total logarithmic slope strictly below the cusp benchmark at $x=1/8$.}
+\label{fig:second}
+\end{figure}
+
+\section{Reduction of arbitrary subshell fillings to a single \texorpdfstring{$s$}{s}-wave ODE}
+
+Fix a principal quantum number $j\ge 1$ and write $R_\ell = R_{j\ell}$ with positive sign near the origin. With $c_\ell := \sqrt{1/\ell^2 - 1/j^2}$, the hydrogenic radial ladder identities read
+\begin{equation}\label{eq:ladder}
+ R_\ell' = \left(\frac{\ell}{x} - \frac{1}{\ell+1}\right)R_\ell - c_{\ell+1}R_{\ell+1},
+ \qquad
+ R_\ell' = \left(\frac{1}{\ell} - \frac{\ell+1}{x}\right)R_\ell + c_\ell R_{\ell-1},
+\end{equation}
+where the second relation holds for $\ell\ge 1$ and $c_j=0$. Multiplying the first identity by $(\ell+1)R_\ell$ and the second by $\ell R_\ell$, and summing over $0\le\ell\le j-1$, every nearest-neighbor product $R_\ell R_{\ell+1}$ telescopes away (cf.\ \cite{march}), yielding the exact closed-shell slope identity
+\begin{equation}\label{eq:telescope}
+ \sum_{\ell=0}^{j-1}(2\ell+1)R_{j\ell}(x)R_{j\ell}'(x) = -R_{j0}(x)^2.
+\end{equation}
+Thus every filled principal shell contributes $-\pi^{-1}R_{j0}(x)^2\le 0$ to $\bar\rho_0'(x)$, and the $j=1$ shell is strictly negative everywhere. If the outermost occupied shell is $n=1$, Theorem~\ref{thm:all} is immediate.
+
+Suppose $n\ge 2$. By Pauli exclusion, each angular channel $\ell<n$ holds at most $2(2\ell+1)$ electrons, and spherical averaging depends only on its total occupation. Consequently,
+\begin{equation}
+ \pi x^2\bar\rho_0'(x) \le -D(x) + T(x),
+\end{equation}
+where, setting $u_j(x):=xR_{j0}(x)$,
+\begin{equation}
+ D(x) := \sum_{j=1}^{n-1} u_j(x)^2, \qquad
+ T(x) := x^2\sum_{\ell=0}^{n-1}(2\ell+1)\big[R_{n\ell}(x)R_{n\ell}'(x)\big]_+.
+\end{equation}
+Using $2[y]_+ = |y|+y$, \eqref{eq:telescope} at $j=n$, and Cauchy--Schwarz, we bound the worst-case outer rise by
+\begin{equation}\label{eq:Ubound}
+ T(x) \le U(x) := \frac{1}{2}\left(x^2\sqrt{A(x)B(x)} - u_n(x)^2\right),
+\end{equation}
+where $A:=\sum_{\ell<n}(2\ell+1)R_{n\ell}^2$ and $B:=\sum_{\ell<n}(2\ell+1)(R_{n\ell}')^2$.
+
+\begin{lemma}[Single-$s$-wave identity]\label{lem:swave}
+Let $u=u_n=xR_{n0}$ and $Q(x) = 2/x - 1/n^2$. Then $u''+Qu=0$ and, for every $x>0$,
+\begin{equation}\label{eq:AB}
+ A = u'^2 + Qu^2, \qquad
+ 3B = QA - \frac{4uu'}{x^2} + \frac{2u^2}{x^3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiating $A$ using \eqref{eq:telescope} gives $A' = -2R_{n0}^2 = -2u^2/x^2$. On the other hand, $(u'^2+Qu^2)' = 2u'(u''+Qu) + Q'u^2 = -2u^2/x^2$. Since both sides vanish as $x\to\infty$, $A = u'^2+Qu^2$.
+
+Next define $C := \sum_{\ell<n}(2\ell+1)\ell(\ell+1)R_{n\ell}^2$. Multiplying the radial Schr\"odinger equation $(x^2R_{n\ell}')' + (x^2Q - \ell(\ell+1))R_{n\ell}=0$ by $(2\ell+1)R_{n\ell}$ and summing over $\ell<n$ yields
+\[
+ C = x^2(QA - B) + \sum_{\ell<n}(2\ell+1)(x^2 R_{n\ell}R_{n\ell}')'
+   = x^2(QA - B) - (x^2 R_{n0}^2)' = x^2(QA-B) - 2uu',
+\]
+by \eqref{eq:telescope}. Multiplying the same equation by $2(2\ell+1)x^2 R_{n\ell}'$ and summing gives $(x^4 B)' = -x^4 Q A' + x^2 C'$ after integrating by parts with $A'=-2u^2/x^2$, i.e., $B' = -4B/x - QA' + C'/x^2$. Eliminating $C$ gives $(x^3 B)' = -x^2 A/n^2 + 2xQu^2$. Direct differentiation shows that the right-hand side of \eqref{eq:AB} multiplied by $x^3/3$ has the exact same derivative:
+\[
+ \frac{\dd}{\dd x}\!\left(\frac{x^3 QA}{3} - \frac{4}{3}xuu' + \frac{2}{3}u^2\right)
+ = \left(\frac{4}{3}x - \frac{x^2}{n^2}\right)A - \frac{2}{3}xQ u^2 - \frac{4}{3}x(u'^2 - Qu^2)
+ = -\frac{x^2}{n^2}A + 2xQu^2.
+\]
+Exponential decay at infinity forces the integration constant to vanish.
+\end{proof}
+
+For $x\ge 2n^2$, every $f_\ell = xR_{n\ell}$ satisfies $f_\ell'' = (\ell(\ell+1)/x^2 - Q)f_\ell \ge 0$ with $f_\ell\to 0$ at infinity; choosing $f_\ell>0$ on the tail implies $f_\ell>0$ and $f_\ell'<0$ on $[2n^2,\infty)$, hence $R_{n\ell}'<0$ and $T(x)=0<D(x)$. Thus it suffices to verify $T(x)<D(x)$ on $0<x<2n^2$.
+
+\section{Closing the entire \texorpdfstring{$(n,x)$}{(n,x)} plane}
+
+We partition $\{(n,x) : n\ge 2,\, 0<x<2n^2\}$ into five regimes, every numerical comparison being executed in exact rational or outward-rounded Arb ball arithmetic inside \texttt{certify.py}.
+
+\subsection{Near-nucleus envelope and finite shells (\texorpdfstring{$2\le n\le 511$}{2 <= n <= 511})}
+
+Set $C_0 := 2n^{-3/2}$. Since $A(0)=C_0^2$ and $A'\le 0$, we have $|u'|\le C_0$ and $|u|\le C_0 x$ on $(0,2n^2)$. For $x\le 1$, integrating $(x^2R')'=-x^2QR$ gives $|R'|\le C_0$ and $R\ge C_0(1-x)$; rewriting \eqref{eq:AB} as $3B = 2(A-R^2)/x - A/n^2 - 4RR'$ yields $B\le 8C_0^2/3$. For $x\ge 1$, $C\ge 0$ implies $B\le QA - 2uu'/x^2 \le 4C_0^2/x$. In both regimes $U(x)/x^2 \le 4/n^3$.
+
+\begin{itemize}
+\item \textbf{Exact Bernstein subdivision ($2\le n\le 7$, cross-checked to $n\le 10$):} Each term in \eqref{eq:pointwise_shell} equals $e^{-2x/j}$ times a rational polynomial. Expanding these polynomials in the exact integer Bernstein basis on $[0, 2n^2+1]$ and subdividing adaptively certifies \eqref{eq:pointwise_shell} without any sampling gaps.
+\item \textbf{Core region ($x\le 1$ for $8\le n\le 511$, and $x\le 32$ for $n\ge 512$):} For $8\le n\le 511$ and $x\le 1$, the $1s$ shell alone gives $D/x^2 \ge 4e^{-2} > 4/n^3 \ge U/x^2$. For $n\ge 512$ and $0\le x\le 32$, four Bernstein subintervals certify $\sum_{j=1}^7 R_{j0}(x)^2 > 4/512^3 \ge U/x^2$.
+\item \textbf{Intermediate finite shells ($8\le n\le 511$, $1\le x\le 2n^2$):} Partitioning into binary-rational panels $[a,b] = [(1+i/6)^2,(1+(i+1)/6)^2]$ with midpoint $c$ and half-width $d$, twice integrating $u_j'' = -Q_j u_j$ yields explicit interval enclosures
+\begin{align}
+ \sup_{[a,b]} |u_j| &\le W := \frac{|u_j(c)| + d|u_j'(c)|}{1 - Md^2/2},\\
+ |u_j - u_j(c)| &\le d|u_j'(c)| + \frac{Md^2W}{2},
+ \qquad
+ |u_j' - u_j'(c)| \le dMW,
+\end{align}
+whenever $M := \sup_{[a,b]} |Q_j|$ obeys $Md^2<1$. Moreover, because $A_m(x)\le C_0^2 = 4/m^3$, $|u_m'(x)|\le C_0$, $|u_m(x)|\le C_0 x$, and $x^2 B_m \le 4x C_0^2$, every shell obeys $T_m(x)\le U_m(x)\le 4 x^{3/2}/m^3$ on $(0,2m^2)$; once the accumulated inner lower bound on a panel exceeds $4b^{3/2}/(n+1)^3$, that panel is permanently certified for all $m>n$. Enclosing $D(x)$ below and $U(x)$ above via \eqref{eq:AB} (bisecting any panel that fails at base resolution) certifies $U(x)<D(x)$ across all $8\le n\le 511$.
+\end{itemize}
+
+\subsection{Modified WKB amplitude and wave-kernel bulk bound (\texorpdfstring{$n\ge 512$}{n >= 512}, \texorpdfstring{$\Lambda\ge 5.3$}{Lambda >= 5.3})}
+
+For $n\ge 500$ and $32\le x<2n^2$, set
+\begin{equation}
+ t := \frac{x}{n^2}, \qquad k := \sqrt{Q(x)}, \qquad h := \frac{1}{k}, \qquad
+ b := xk, \qquad \Lambda := x^2 k^3 = \sqrt{x}(2-t)^{3/2}.
+\end{equation}
+To control the oscillation amplitude $A/k$ monotonically, introduce the corrected invariant
+\begin{equation}\label{eq:Jdef}
+ J := hA - h'uu' + \frac{1}{2}h''u^2, \qquad J' = \frac{1}{2}h'''u^2.
+\end{equation}
+Using $h' = \Lambda^{-1}$ and $h'' = (2t-1)k/\Lambda^2$, direct differentiation gives
+\begin{equation}
+ \frac{h'''}{2k} = \frac{\dd}{\dd x}\!\left(\frac{4t-3}{4\Lambda^2}\right)
+ = \frac{6t^2 - 6t + 3}{2x\Lambda^2(2-t)} > 0,
+\end{equation}
+so $J$ is strictly increasing on $(0,2n^2)$. Writing $C_n := 2/(\pi n^3)$, a 120-term power series in $q = 250{,}000/n^2 \in [0,1]$ encloses $0.997 < J(32)/C_n < 1$. Setting $(p,q_0)=(ku/\sqrt{A}, u'/\sqrt{A})$ on the unit circle, $L := kJ/A = 1 - pq_0/\Lambda + (2t-1)p^2/(2\Lambda^2)$. Whenever $\Lambda(x)\ge l\ge 5.3$, $\Lambda$ has at most one interior maximum on $[32,x]$ and $\Lambda(32)>15$, so $r:=\min(l,15)$ satisfies $L\ge c := 1 - 1/(2r) - 1/(2r^2)$ throughout $[32,x]$. Integrating \eqref{eq:Jdef} with $ku^2 \le A/k \le J(x)/c$ yields
+\begin{equation}\label{eq:Jbound}
+ 0.997 \le \frac{J(x)}{C_n} \le H(l) := \left[1 - \frac{1}{c}\left(\frac{3}{4\cdot 15^2} + \frac{5}{4l^2}\right)\right]^{-1},
+\end{equation}
+with $H(5.3)<1.06$. Substituting \eqref{eq:AB} into \eqref{eq:Ubound} and linearizing the square root at $1$ bounds the outer rising weight by
+\begin{equation}\label{eq:Ubulk}
+ \frac{\pi U(x)}{k} \le F(l)\sqrt{\frac{t^3(2-t)}{3}}, \qquad
+ F(l) := H(l)\left(1 + \frac{0.15}{l - 1/2 - 1/(2l)}\right).
+\end{equation}
+
+To bound $\mathcal{D} := \pi D(x)/k$ from below uniformly in $n$, we pass to the scaled half-line coordinate $z = k(r-x) > -b$, under which the Dirichlet Coulomb operator $H_1 = -\partial_r^2 - 2/r$ shifts to $P = -\partial_z^2 + V(z)$ with $V(z) = 2z/[\Lambda(1+z/b)]$ and $\mathcal{D} = \pi\langle\delta_0, \one_{(-\infty,1)}(P)\delta_0\rangle$.
+
+\begin{lemma}[Entire minorant and finite-propagation-speed wave kernel]\label{lem:wave}
+Fix $m\in\{1,2,3\}$, set $R:=m\pi$ and $C_m := 2m^2\sum_{j=m}^\infty j^{-2}$, and define
+\begin{equation}\label{eq:Mdef}
+ M(p) := \frac{\sin^2(Rp)}{R^2}\left(\sum_{j=1-m}^{m-1}\frac{1}{(p-j/m)^2} + \frac{C_m}{1-p^2}\right),
+\end{equation}
+extended continuously at removable singularities. Then $M(\sqrt{E}) \le \one_{E<1}$ for every $E\in\RR$ (taking pure imaginary square roots for $E<0$). Moreover, its Fourier transform $\widehat M$ is supported in $[-2R,2R]$, and whenever $R<b$,
+\begin{equation}\label{eq:wave_diag}
+ \mathcal{D} \ge \pi M(\sqrt{P})(0,0) = W(0) + \int_0^1 W(y)\frac{\dd}{\dd y}G(Ry,Ry)\dd y,
+\end{equation}
+where $W(y) = \frac{1-y}{2m}\bigl(1 + 2\sum_{j=1}^{m-1}\cos(2\pi jy)\bigr) + \frac{C_m}{4\pi m^2}\sin(2\pi my)$ and $G(\xi,\eta)$ solves the characteristic Goursat integral equation $G(\xi,\eta) = 1 - \int_0^\xi\int_0^\eta V(a-c)G(a,c)\dd c\dd a$ on $[0,R]^2$.
+\end{lemma}
+\begin{proof}
+For $p>1$, convexity of $s\mapsto(p-s)^{-2}$ bounds the finite sum in \eqref{eq:Mdef} above by $m\int_{-1}^1(p-s)^{-2}\dd s = 2m/(p^2-1) \le C_m/(p^2-1)$, so $M(p)\le 0$. For real $|p|<1$ or pure imaginary $p$, partial fractions of $\csc^2(Rp)$ give
+\[
+ 1 - M(p) = \frac{\sin^2(Rp)}{R^2(1-p^2)}\bigl[(1-p^2)T(p) - C_m\bigr],
+ \quad T(p) = 2\int_0^\infty h(s)\cosh(ps)\dd s,
+ \quad h(s) = \frac{s e^{-s}}{1-e^{-s/m}}.
+\]
+Integrating by parts twice gives $(1-p^2)T(p) = -2h'(0) + 2\int_0^\infty (h-h'')\cosh(ps)\dd s$. Writing $h(s)=e^{-s}B(s)$ with $v=s/m$, elementary hyperbolic inequalities give $B'\ge 1/2$ and $B''\le 1/(6m)$, hence $h-h'' = e^{-s}(2B'-B'')\ge 0$. Comparing against $T(0)=C_m$ shows that $(1-p^2)T(p)-C_m$ has the exact same sign as $\sin^2(Rp)/(1-p^2)$ on both real $|p|<1$ and pure imaginary $p$, proving $M(\sqrt{E})\le \one_{E<1}$.
+
+Because $P$ is bounded below with quadratic-form domain $H^1_0(-b,\infty)$ (by the half-line Hardy inequality) and $M(\sqrt{E})=O(1/E)$ as $E\to+\infty$, approximating $\delta_0$ in $H^{-1}$ by smooth bump functions supported inside $(-\varepsilon,\varepsilon)$ (with $R+\varepsilon<b$) isolates the characteristic rectangle $0\le\xi,\eta\le R<b$ strictly away from the singularity $z=-b$. Finite speed of propagation equates the sine wave kernel $\sin(\tau\sqrt{P})/\sqrt{P}$ at $(z,0)$ to $\frac{1}{2}G(\frac{\tau+z}{2},\frac{\tau-z}{2})$ inside the light cone; differentiating in $\tau$ and passing to $\varepsilon\downarrow 0$ via dominated convergence yields \eqref{eq:wave_diag}.
+\end{proof}
+
+Iterating the Goursat equation and expanding $(1+z/b)^{-1}$ geometrically expresses $G(Ry,Ry)$ as a convergent double series in $2R^3/\Lambda$ and $R/b$ with nonnegative rational coefficients $C_{\ell h}\le \binom{\ell+h-1}{h}/(\ell!)^2$. Certifying the $1\le\ell\le 48$, $0\le h\le 84$ coefficients and analytic tail bounds across 13 parameter boxes in $\Lambda$ (with $m=1,2,3$) proves $\mathcal{D} > \pi U(x)/k$ with minimum margin $>0.0043$ throughout $n\ge 512$, $x\ge 32$, $\Lambda\ge 5.3$ (Figure~\ref{fig:envelope}b).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/all_shell_envelope.pdf}
+\caption{All-shell monotonicity mechanism. \textbf{a}: Exact inner-shell damping $\pi D(x)/k$ versus the single-$s$-wave worst-case outer envelope $\pi U(x)/k$ for $n=16$ across the full classical region $t = x/n^2 \in (0,2)$. \textbf{b}: Uniformly certified wave-kernel spectral lower bound $\mathcal{D}$ (solid step curve, $m=1,2,3$) versus the outer-shell upper bound \eqref{eq:Ubulk} (dashed curve) for all $n\ge 512$ and $\Lambda\ge 5.3$; the remaining turning-point strip $\Lambda<5.3$ is closed by the adjacent-shell comparison of Section~\ref{sec:turning}.}
+\label{fig:envelope}
+\end{figure}
+
+\subsection{Adjacent-shell comparison in the turning layer (\texorpdfstring{$n\ge 512$}{n >= 512}, \texorpdfstring{$0<\Lambda<5.3$}{0 < Lambda < 5.3})}\label{sec:turning}
+
+The remaining region satisfies $t>1$ and $0<\Lambda<5.3$. For any $j\ge 500$, set $x_j:=2j^2$, $\kappa_j:=(2j^4)^{-1/3}$, $s_j:=\kappa_j(x_j-x)$, $\delta_j:=(2j)^{-2/3}\le 0.01$, and $u_j(x) = U_j y_j(s_j)$ with $U_j = u_j(x_j)>0$. Then $y=y_j$ satisfies
+\begin{equation}\label{eq:turn_ode}
+ \ddot y + \frac{s}{1-\delta s}y = 0, \qquad y(0) = 1, \qquad w := 1-\delta s.
+\end{equation}
+Since $\Lambda^2 = 4s_n^3 w > 5.3^2$ at $s_n = 1.93$ for all $\delta\le 0.01$, it suffices to cover $0\le s_n \le 1.93$. On the decaying tail $u=-s\ge 0$, $v(u):=y(-u)>0$ solves $v'' = uv/(1+\delta u)$, so $q:=-v'/v$ satisfies the Riccati equation $dq/d(-u) = u/(1+\delta u) - q^2$ with $0\le q(6)<3$ (tested by $e^{-2(u-6)}$). Monotone backward propagation over 6000 subintervals certifies $0.726 < \dot y(0) < 0.730$. A 49-term power series on 20 parameter boxes covering $(\delta,\dot y(0))\in [0,0.01]\times[0.726,0.730]$ encloses $y,\dot y$ on $[-1.40,1.93]$ to $10^{-16}$, proving $y>0$ everywhere on that interval and fixing the amplitude invariant $\mathcal{J} = J/(U_j^2\kappa_j)\in(2.50,2.61)$ at $s_j=2$. By \eqref{eq:Jbound}, adjacent inner shells $1\le i\le 8$ obey $U_{n-i}^2/U_n^2 > 0.86$ and $s_n - 0.41i \le s_{n-i} \le s_n$.
+
+Where $\dot y(s_n)>0$, $R_{n0}$ decreases, and for any $\ell\ge 1$ the Wronskian $(f_\ell' u_n - f_\ell u_n')' = \ell(\ell+1)f_\ell u_n/x^2$ integrated inward from infinity implies $f_\ell'/f_\ell \le u_n'/u_n$, so every subshell density decreases. On all remaining subintervals of $[0,1.93]$, summing the minimum squared amplitudes of the eight adjacent inner shells certifies $U/U_n^2 < 0.732 \sum_{i=1}^8 m_i^2 < 0.86\sum_{i=1}^8 m_i^2 \le D/U_n^2$. This completes the proof of Theorem~\ref{thm:all}.
+
+\section{Transfer to large-\texorpdfstring{$Z$}{Z} interacting atoms and second-shell structure}
+
+Rescaling lengths by $x=ZR$ and energies by $Z^2$, \eqref{eq:ham} becomes $H_\beta = H_0 + \beta\sum_{i<j}|x_i-x_j|^{-1}$ with $\beta = 1/Z\downarrow 0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:largeZ}]
+\emph{Step 1 (Compact-interval convergence of density and slope).} Fix $N\ge 1$ with highest occupied principal shell $n$. Because the ground eigenspace of $H_0$ is isolated and finite-dimensional and Coulomb interactions are infinitesimally operator-bounded relative to $-\Delta$ by Hardy's inequality, normalized ground states $\Psi_\beta$ satisfy $0\le E_\beta - E_0 \le C_N\beta$ and hence $\norm{(H_0-E_0)\Psi_\beta}_2 = O(\beta)$ with uniformly bounded $H^2$ norm. Thus any sequence $\beta_k\downarrow 0$ has a subsequence converging in $H^2$ to a ground state $\Psi_0$ of $H_0$. Pairing the eigenvalue equation with $\Psi_\beta$ on the ball $|X|<x$ in one coordinate $X$ (integrating over all remaining coordinates $y$ and spins) yields the weak radial flux identity for $u_\beta(x) := \bar\rho_\beta(x)/N$:
+\begin{equation}\label{eq:flux}
+ u_\beta'(x) = \frac{2}{4\pi x^2}\int_{|X|<x}\!\left(|\nabla_{\mathrm{all}}\Psi_\beta|^2 + 2(V_\beta - E_\beta)|\Psi_\beta|^2\right)\dd X\dd y.
+\end{equation}
+Since $\Psi_\beta\in H^2$, Sobolev embedding bounds $\sup_X\norm{\Psi_\beta(X,\cdot)}_{L^2_y}\le C\norm{\Psi_\beta}_{H^2}$, giving $O(x^3)$ mass and $O(x^2)$ nuclear potential in the ball; Hardy's inequality in $X$ bounds the gradient term by $4x^2\norm{\nabla_X\nabla_{\mathrm{all}}\Psi_\beta}^2$, and shifted Hardy bounds in $y$ with Cauchy--Schwarz bound the remaining Coulomb terms by $O(x^{5/2})$. Polarization transfers these $H^2$ bounds to $\Psi_\beta-\Psi_0$, so both $u_\beta\to u_0$ and $u_\beta'\to u_0'$ uniformly on $[0,L]$ for every finite $L>0$. By Kato's cusp condition $u_0'(0^+)=-2u_0(0)<0$ and Theorem~\ref{thm:all}, $u_0'$ has a strictly negative maximum on $[0,L]$, whence $\bar\rho_\beta'(x)<0$ on $(0,L]$ for all sufficiently small $\beta$.
+
+\emph{Step 2 (Far-field decay).} Set $I_\beta := E_\beta(N-1) - E_\beta(N)\to 1/(2n^2)$ and $v(x) := x\sqrt{u_\beta(x)}$, which is strictly positive on $(0,\infty)$ by the atomic positivity theorem of Fournais et al.\ \cite{positivity}. Writing $\Phi(x) = x\Psi_\beta(x\omega,y)$ as a Hilbert-space-valued function of $x$, dropping nonnegative angular kinetic energy and electron repulsion, and using $H_{\mathrm{ion}}\ge E_\beta(N-1)$ together with $vv'' = \operatorname{Re}\langle\Phi,\Phi''\rangle + \norm{\Phi'}^2 - |v'|^2 \ge \operatorname{Re}\langle\Phi,\Phi''\rangle$ gives the Hoffmann-Ostenhof inequality \cite{outer}
+\begin{equation}
+ v''(x) \ge 2\left(I_\beta - \frac{1}{x}\right)v(x).
+\end{equation}
+Setting $L := 2n^2 + 1$, for all sufficiently small $\beta$ we have $v''>0$ on $[L,\infty)$. Since $v>0$ and $v\in L^2(0,\infty)$, $v$ is strictly decreasing on $[L,\infty)$, ruling out any rebound of either $\bar\rho_\beta = Nv^2/x^2$ or $4\pi x^2\bar\rho_\beta = 4\pi N v^2$. This proves Part~1.
+
+\emph{Step 3 (Second-shell peaks and Kato lower-bound failure).} For $3\le N\le 10$, let $S$ and $P$ be the expected $2s$ and $2p$ occupations of an interacting limit state $\Psi_0$. Then $f_0(x) := 32\pi\bar\rho_0(x) = 64e^{-2x} + e^{-x}\bigl[S(x-2)^2 + \frac{P}{3}x^2\bigr]$. Differentiating $x^2f_0(x)$ gives $G(x) := \frac{e^x}{x}(x^2f_0)' = 128(1-x)e^{-x} + S(x-2)(-x^2+6x-4) + \frac{P}{3}x^2(4-x)$, whose signs at $x=0,2,4,6$ alternate $+,-,+,-$ whenever $S\ge 1$ and $P\le 6$, while $G'''(x) = 128(x-4)e^{-x} - 6S - 2P \le 128e^{-5} - 6 < 0$. By Rolle's theorem, $x^2f_0$ has exactly three simple positive critical points (two maxima and one minimum). Differentiating \eqref{eq:flux} on compact shells away from the origin shows uniform convergence of $u_\beta''$, preserving the exact number of nondegenerate critical points on $(0,L]$ while $2f_\beta + xf_\beta'>0$ near $x=0$ and $v'<0$ on $[L,\infty)$ exclude extra roots, proving Part~2.
+
+Finally, $e^x(f_0'+2f_0) = x\bigl[S(x-2) + \frac{P}{3}(x+2)\bigr]$, which is strictly negative at $x=1/8$ if and only if $45S > 17P$. By Friesecke and Goddard \cite[Theorem~3.1 and Table~2]{friesecke}, every interacting $Z\to\infty$ limit multiplet satisfies $(S,P)=(1,0)$ for $N=3$, $S = 2/(1+c_N^2)$ with $|c_N|<1/4$ for $N\in\{4,5,6\}$, and $(S,P)=(2,N-4)$ for $7\le N\le 10$. In all cases $3\le N\le 9$, $45S > 17P$, so uniform convergence of $u_\beta$ and $u_\beta'$ at $x=1/8$ yields \eqref{eq:kato_fail}.
+\end{proof}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

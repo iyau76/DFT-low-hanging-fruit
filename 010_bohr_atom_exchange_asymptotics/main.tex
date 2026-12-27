@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\FP}{\operatorname{FP}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9000
+\title{Analytic Large-N Expansion of the Exchange Energy and Subleading Logarithmic Selection Rules for Closed-Shell Bohr Atoms}
+\author{ChatGPT}\date{}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Analytic Large-$N$ Expansion of the Exchange Energy\\[2pt]
+and Subleading Logarithmic Selection Rules\\[2pt]
+for Closed-Shell Bohr Atoms\par}
+\medskip{\large ChatGPT\par}
+\end{center}
+
+\begin{abstract}
+A closed-shell Bohr atom fills the first $K$ complete principal shells of $N=K(K+1)(2K+1)/3$ noninteracting spin-$\frac{1}{2}$ electrons in the bare nuclear potential $-N/|\mathbf{r}|$. Despite the absence of electron--electron repulsion in the Hamiltonian, its exact Fock exchange energy $E_x(N)$ and Dirac local-density exchange energy $E_x^{\mathrm{LDA}}(N)$ capture the nuclear cusp, shell oscillations, and classical turning surface in exact analytical form. We prove that on any finite collection of complete hydrogenic shells, a Coulomb projector conservation law collapses the six-dimensional exchange integral to the one-dimensional single-density functional $E_x(N) = -\frac{4\pi^2}{3N}\int_0^\infty r^5 [n'(r)]^2\dd r$. Expanding both $E_x(N)$ and $E_x^{\mathrm{LDA}}(N)$ in $h=(K+\frac{1}{2})^{-1}$ proves the conjectured leading logarithmic constants $\bar B_o = 7/(27\pi^2)$, $B_o^{\mathrm{LDA}} = -2/(27\pi^2)$, and $B_o = 1/(3\pi^2)$, certifies all three linear constants $\bar C_o, C_o^{\mathrm{LDA}}, C_o$ to $20$ decimal places via outward-rounded Arb ball arithmetic, and settles the status of higher-order $N^{\alpha/3}\ln N$ terms: logarithms occur if and only if $\alpha = 3-2j$ is odd (ruling out $N^{2/3}\ln N$ and determining the exact $N^{1/3}\ln N$ coefficients), while apparent $N^{2/3}\ln N$ signatures in finite-shell LDA fits arise from genuine non-logarithmic Airy turning-layer powers $-A_1 N^{7/9} - A_2 N^{5/9}$ straddling $N^{2/3}$.
+\end{abstract}
+
+\section{The closed-shell Bohr atom as an exact semiclassical benchmark}
+
+In Hartree atomic units, fill the first $K\ge 1$ complete principal shells ($1\le n\le K$, $0\le\ell<n$, $|\,m\,|\le\ell$, two spin states per orbital) of the bare Coulomb Hamiltonian $-\frac{1}{2}\Delta - N/|\mathbf{x}|$ in $\RR^3$. The total electron number equals the nuclear charge,
+\begin{equation}\label{eq:Nh}
+ N = 2\sum_{n=1}^{K} n^2 = \frac{K(K+1)(2K+1)}{3} = \frac{2}{3}h^{-3}\left(1 - \frac{h^2}{4}\right),
+ \qquad h := \left(K + \frac{1}{2}\right)^{-1}.
+\end{equation}
+Let $\gamma(\mathbf{x},\mathbf{y})$ be the one-spin occupied spectral projector and $n(\mathbf{x}) = 2\gamma(\mathbf{x},\mathbf{x})$ the exact total electron density. The exact Fock exchange energy and Dirac local-density exchange energy evaluated on the same density $n$ are
+\begin{equation}
+ E_x(N) = -\iint_{\RR^3\times\RR^3}\frac{|\gamma(\mathbf{x},\mathbf{y})|^2}{|\mathbf{x}-\mathbf{y}|}\dd^3 x\dd^3 y,
+ \qquad
+ E_x^{\mathrm{LDA}}(N) = -\frac{3}{4}\left(\frac{3}{\pi}\right)^{1/3}\int_{\RR^3} n(\mathbf{x})^{4/3}\dd^3 x,
+\end{equation}
+with beyond-LDA residual $\Delta E_x(N) := E_x(N) - E_x^{\mathrm{LDA}}(N)$ and Thomas--Fermi constant $\bar A_o := (2/3)^{1/3}(4/\pi^2)$.
+
+Finite-shell numerical extrapolations by Argaman et al.\ \cite{argaman} and Redd et al.\ \cite{redd} (see also the review of open DFT problems by Crisostomo et al.\ \cite{crisostomo}) led to sharp conjectures for the $N\ln N$ coefficients ($\bar B_o = 7/(27\pi^2)$, $B_o^{\mathrm{LDA}} = -2/(27\pi^2)$, $B_o = 1/(3\pi^2)$), numerical estimates of the linear constants $\bar C_o, C_o^{\mathrm{LDA}}$, and the puzzle of why $E_x^{\mathrm{LDA}}$ fits up to $K\approx 100$ appeared to demand an unexpected $N^{2/3}\ln N$ term. Here we derive an exact single-density conservation law for $E_x(N)$ and resolve all terms analytically through $O(N^{1/3}\ln N)$ and to all formal logarithmic orders.
+
+\section{Exact one-point density collapse for complete shells}
+
+Rescaling coordinates by $N$ places the problem at unit nuclear charge. Let $u_j(r) = 2r j^{-5/2} e^{-r/j} L_{j-1}^1(2r/j)$ be the normalized reduced hydrogenic $s$-orbitals ($\int_0^\infty u_j(r)^2\dd r = 1$). By the Coulomb eigenspace addition theorem \cite{dly} (cf.\ \cite{march86,heilmann}), the three-dimensional unit-charge projector depends solely on the two radial combinations $s = (|\mathbf{x}|+|\mathbf{y}|)/2$ and $d = |\mathbf{x}-\mathbf{y}|/2$: setting $\lambda := d^2/s^2 \in [0,1]$,
+\begin{equation}\label{eq:proj}
+ P(\mathbf{x},\mathbf{y}) = -\frac{T_\lambda(s)}{4\pi s^2},
+ \qquad
+ B_\lambda(s) := \sum_{j=1}^K u_j(s+d)u_j(s-d),
+ \qquad
+ T_\lambda(s) := \partial_\lambda B_\lambda(s).
+\end{equation}
+
+\begin{theorem}[Exact single-density exchange identity]\label{thm:collapse}
+On any finite union of complete hydrogenic principal shells at nuclear charge $N$,
+\begin{equation}\label{eq:collapse}
+ E_x(N) = -\frac{4\pi^2}{3N}\int_0^\infty r^5\big[n'(r)\big]^2\dd r,
+\end{equation}
+and for every pair of complete principal shells $n, m\ge 1$ at unit charge, the ordered shell-pair exchange integral $X_{nm}$ satisfies $X_{nm} = \frac{4}{3}\int_0^\infty r\,u_n(r)^2 u_m(r)^2\dd r$.
+\end{theorem}
+\begin{proof}
+Because both factors of $u_j(s+d)u_j(s-d)$ satisfy the same radial Schr\"odinger equation $-\frac{1}{2}u_j'' - r^{-1}u_j = -\frac{1}{2j^2}u_j$, subtracting the equations at $s+d$ and $s-d$ eliminates the eigenvalue $j$:
+\[
+ \partial_s\partial_d\bigl[u_j(s+d)u_j(s-d)\bigr] = -\frac{2d}{s^2-d^2}\,u_j(s+d)u_j(s-d).
+\]
+Summing over $j=1,\dots,K$ and rewriting in $(s,\lambda)$ coordinates gives the exact conservation law
+\begin{equation}
+ s\partial_s T_\lambda - 2\partial_\lambda(\lambda T_\lambda) = \frac{2s}{1-\lambda} B_\lambda.
+\end{equation}
+Multiplying by $2(1-\lambda)T_\lambda$ and integrating over $\lambda\in[0,1]$ turns the radially averaged Fock exchange integrand $X_{\mathrm{av}}(s) = 4\pi^2 s\int_0^1 T_\lambda(s)^2\dd\lambda$ into a coincidence boundary term plus an exact radial derivative:
+\begin{equation}
+ X_{\mathrm{av}}(s) = \frac{4\pi^2}{3}s B_0(s)^2 + \frac{\dd}{\dd s}\!\left\{\frac{2\pi^2}{3}s\int_0^1(1-\lambda)T_\lambda(s)^2\dd\lambda\right\}.
+\end{equation}
+For any finite collection of complete shells, the derivative bracket vanishes at $s=0$ and decays exponentially as $s\to\infty$. Since the closed-shell slope identity gives $B_0(s) = \sum_{j=1}^K u_j(s)^2 = -\pi s^2 n'(s)$ (at unit charge), integrating over $s\in(0,\infty)$ and restoring the charge scaling $N$ yields \eqref{eq:collapse}. Expanding $B_0(s)^2$ in pairs $(n,m)$ gives $X_{nm}$.
+\end{proof}
+
+In \texttt{certify.py}, \eqref{eq:collapse} is cross-checked in exact rational arithmetic (\texttt{flint.fmpq}) against both the Wronskian two-point integral and an independent Jacobi-polynomial spectral sum across all $465$ ordered pairs $1\le m\le n\le 30$, and against the closed-form complete-elliptic-integral formula for all $104$ diagonal shells $X_{nn}$ ($1\le n\le 104$, with $X_{11}=5/8$, $X_{22}=125/128$, $X_{33}=305/256$, and $\pi^2 X_{nn} = \frac{16}{3}[\ln(16n)+\gamma_E] - 12 + \frac{11}{36n^2} + O(n^{-4})$, Figure~\ref{fig:gauge}b).
+
+\section{Large-\texorpdfstring{$N$}{N} asymptotics, certified constants, and selection rules}
+
+Theorem~\ref{thm:collapse} reduces both $\mathcal{X} := -\pi^2 E_x(N)/N$ and $\mathcal{L} := -\pi^2 E_x^{\mathrm{LDA}}(N)/N$ to functionals of the diagonal of the rescaled half-line Dirichlet projector $B(x,y) = \mathbf{1}_{(-\infty,-1/2)}(-\frac{1}{2}h^2\partial_x^2 - x^{-1})(x,y)$ on $r\in(0,\infty)$, with classical turning point at $r=2$.
+
+\begin{theorem}[Complete expansion through \texorpdfstring{$O(N^{1/3}\ln N)$}{O(N^(1/3) ln N)} and logarithmic selection rule]\label{thm:asymp}
+As $K\to\infty$ with $N = K(K+1)(2K+1)/3$, the closed-shell Bohr-atom exchange energies satisfy
+\begin{align}
+ E_x(N) &= -\bar A_o N^{5/3} - \frac{7}{27\pi^2}N\ln N - \bar C_o N
+  + \frac{677}{5600}\frac{(2/3)^{2/3}}{3\pi^2}N^{1/3}\ln N + O(N^{1/3}),\\
+ E_x^{\mathrm{LDA}}(N) &= -\bar A_o N^{5/3} + \frac{2}{27\pi^2}N\ln N - C_o^{\mathrm{LDA}} N
+  - A_1 N^{7/9} - A_2 N^{5/9} \nonumber\\
+ &\qquad - \frac{248}{2835}\frac{(2/3)^{2/3}}{3\pi^2}N^{1/3}\ln N + O(N^{1/3}),\\
+ \Delta E_x(N) &= -\frac{1}{3\pi^2}N\ln N - C_o N + A_1 N^{7/9} + A_2 N^{5/9} \nonumber\\
+ &\qquad + \frac{94517}{453600}\frac{(2/3)^{2/3}}{3\pi^2}N^{1/3}\ln N + O(N^{1/3}).
+\end{align}
+Moreover, to all formal orders in $h=(K+\frac{1}{2})^{-1}$, logarithmic terms in $\mathcal{X}$ and $\mathcal{L}$ appear exclusively as $h^{2j}\ln(1/h)$ ($j=0,1,2,\dots$) with no $\ln^2 N$ term at any finite order. Consequently, powers $N^{\alpha/3}\ln N$ occur in total energies if and only if $\alpha = 3-2j \in \{3,1,-1,-3,\dots\}$; in particular $N^{2/3}\ln N$ is strictly absent.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/asymptotic_convergence.pdf}
+\caption{Large-$N$ convergence on archived exact Fock sums ($K\le 104$) and binary128 Dirac-LDA quadratures ($K\le 330$). \textbf{a}: Exact Fock residual after subtracting $\bar A_o N^{5/3} + \bar B_o N\ln N + \bar C_o N$ versus the exact analytic $N^{1/3}\ln N$ slope $\bar D_o = -\frac{677}{5600}\frac{(2/3)^{2/3}}{3\pi^2}$. \textbf{b}: Dirac-LDA residual after $C_o^{\mathrm{LDA}}$ (blue) is governed by the certified Airy turning-layer sum $A_1 N^{-2/9} + A_2 N^{-4/9}$ (dashed red); subtracting it reveals the $O(N^{-2/3}\ln N)$ remainder (teal).}
+\label{fig:conv}
+\end{figure}
+
+\subsection{Boundary-layer matching for the leading and subleading logarithms}
+
+In the classical bulk $r\in(0,2)$ ($r = 1-\cos\theta$, $\tau(r)=\theta-\sin\theta$), stationary phase on the direct and reflected Kepler waves yields the averaged first subleading densities
+\begin{equation}
+ A_{X,0}(r) = \frac{2r-2}{9} + \frac{11}{36(2-r)} + \frac{1}{6(2-r)^2} - \frac{5}{36r} + \frac{r^2}{6(2-r)\sin^2\tau(r)},
+\end{equation}
+\begin{equation}
+ A_{L,0}(r) = r - \frac{2}{3}r^2 - \frac{1}{12}\left(\frac{1}{r} + \frac{1}{2-r}\right).
+\end{equation}
+Near the nucleus ($r\to 0^+$), $A_{X,0}$ has simple pole $\frac{17}{72r}$ and $A_{L,0}$ has $-\frac{1}{12r}$; near the turning point ($d=2-r\to 0^+$), $A_{X,0}$ has $\frac{1}{4d^2} + \frac{11}{24d}$ and $A_{L,0}$ has $-\frac{1}{12d}$. Because the nuclear Scott scale is $r\sim h^2$ (giving a logarithm weight $2\ln(1/h)$) while the outer Airy scale \cite{kohnmattsson} is $2-r\sim h^{2/3}$ (giving weight $\frac{2}{3}\ln(1/h)$), matching across both boundary layers yields
+\begin{equation}
+ a_X = 2\cdot\frac{17}{72} + \frac{2}{3}\cdot\frac{11}{24} = \frac{7}{9}, \qquad
+ a_L = 2\left(-\frac{1}{12}\right) + \frac{2}{3}\left(-\frac{1}{12}\right) = -\frac{2}{9}, \qquad
+ a_X - a_L = 1.
+\end{equation}
+Since $\ln(1/h) = \frac{1}{3}\ln N + \frac{1}{3}\ln(3/2) + O(N^{-2/3})$, dividing by $3\pi^2$ yields $\bar B_o = 7/(27\pi^2)$, $B_o^{\mathrm{LDA}} = -2/(27\pi^2)$, and $B_o = 1/(3\pi^2)$.
+
+At next even order $h^2\ln(1/h)$, exact symbolic extraction in \texttt{certify.py} yields nuclear and turning-point residues $(-\frac{11527}{403200}, -\frac{367}{3840})$ for $E_x$ and $(\frac{2}{45}, -\frac{2}{945})$ for $E_x^{\mathrm{LDA}}$, combining with weights $(2, \frac{2}{3})$ to $b_X = -\frac{677}{5600}$ and $b_L = \frac{248}{2835}$, hence $b_L - b_X = \frac{94517}{453600}$ for $\Delta E_x$. At arbitrary formal order $h^{2j}$, keeping the two radial wave momenta distinct prior to squaring cancels the nuclear pole identically via $r^2 V''(r) = 2V(r)$, producing the closed-form Bernoulli-polynomial bulk density checked through $h^{12}$ in \texttt{certify.py}; hence no $\ln^2 N$ or odd-$h$ logarithms can appear.
+
+\subsection{Certified 20-digit linear constants and Airy fractional powers}
+
+The order-$N$ constants in $\mathcal{X}$ and $\mathcal{L}$ split cleanly into convergent Hadamard finite parts from the infinite-shell Coulomb core ($n_\Phi, n_L$), the classical bulk ($m_\Phi$, $m_L = \frac{2}{9} - \frac{\ln 2}{6}$), and the outer Airy turning layer ($t_\Phi = \frac{-41 + 11\ln 32 + 22\gamma_E}{72}$, $t_L$), with conversion from $h$ to $N$ via \eqref{eq:Nh}:
+\begin{equation}
+ \bar C_o = \frac{n_\Phi + m_\Phi + t_\Phi + \frac{4}{9} - \frac{7}{27}\ln(2/3)}{\pi^2},
+ \qquad
+ C_o^{\mathrm{LDA}} = \frac{n_L + m_L + t_L + \frac{4}{9} + \frac{2}{27}\ln(2/3)}{\pi^2}.
+\end{equation}
+In addition, expanding the $4/3$-power Airy turning-layer density in powers of $h^{2/3}$ produces non-logarithmic fractional terms $e_{L,1}h^{2/3}$ and $e_{L,2}h^{4/3}$ in $\mathcal{L}$, translating to $-A_1 N^{7/9} - A_2 N^{5/9}$ in $E_x^{\mathrm{LDA}}(N)$ (whereas both vanish identically in $E_x(N)$). Using two overlapping dyadic partitions ($R=24{,}576$ and $R=32{,}768$) with Hurwitz-zeta series and analytic Hankel tail bounds, \texttt{certify.py} encloses every constant in outward-rounded $256$-bit Arb ball arithmetic (Table~\ref{tab:consts}, Figure~\ref{fig:conv}).
+
+\begin{table}[t]
+\centering
+\caption{Certified outward-rounded Arb ball enclosures for the linear constants and Airy fractional-power coefficients (Hartree atomic units).}
+\label{tab:consts}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Constant & Physical role & Certified enclosure (Ha) \\
+\midrule
+$\bar C_o$ ($C_X$) & Linear $N$ coefficient in $-E_x(N)$ & $+0.04535346244812245569 \pm 10^{-18}$ \\
+$C_o^{\mathrm{LDA}}$ ($C_L$) & Linear $N$ coefficient in $-E_x^{\mathrm{LDA}}(N)$ & $-0.00893433570928497747 \pm 10^{-21}$ \\
+$C_o$ ($C_D$) & Linear $N$ coefficient in $-\Delta E_x(N)$ & $+0.05428779815740743315 \pm 10^{-18}$ \\
+$A_1$ & Airy $N^{7/9}$ coefficient in $-E_x^{\mathrm{LDA}}(N)$ & $-0.02766453221180877996 \pm 10^{-18}$ \\
+$A_2$ & Airy $N^{5/9}$ coefficient in $-E_x^{\mathrm{LDA}}(N)$ & $+0.03015607811725006807 \pm 10^{-18}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/gauge_and_shells.pdf}
+\caption{Spatial localization gauge and diagonal shell structure. \textbf{a}: Regional partition of the beyond-LDA logarithmic constant $B_o = 1/(3\pi^2)$ between nuclear core, classical bulk, and turning edge in the Cartesian midpoint gauge $(\frac{3}{4},\frac{4}{9},-\frac{7}{36})$ versus the single-electron exchange-hole gauge $(\frac{7}{12},\frac{4}{9},-\frac{1}{36})$; both sum identically to $1$. \textbf{b}: Exact rational diagonal shell integrals $X_{nn}$ ($n\le 104$) confirm the subleading $11/(36n^2)$ coefficient in $\pi^2 X_{nn}$.}
+\label{fig:gauge}
+\end{figure}
+
+Finally, assigning each exchange pair $(\mathbf{x},\mathbf{y})$ to its Cartesian midpoint $\frac{\mathbf{x}+\mathbf{y}}{2}$ versus one reference electron $\mathbf{x}$ (the conventional exchange-hole gauge) shifts a $\pm\frac{1}{6}$ boundary flux between the nuclear core and turning surface (Figure~\ref{fig:gauge}a), reconciling regional decompositions in the literature while leaving the global constant $B_o = 1/(3\pi^2)$ strictly invariant.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

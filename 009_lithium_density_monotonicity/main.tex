@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[width=160mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{145B83}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,pdfusetitle]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1.3pt}
+\setlength{\textfloatsep}{14pt plus 3pt minus 2pt}
+\setlength{\intextsep}{14pt plus 3pt minus 2pt}
+\raggedbottom
+\clubpenalty=9500 \widowpenalty=9500 \displaywidowpenalty=9000
+\title{Global Strict Monotonicity of the Ground-State Electron Volume Density of Neutral Lithium}
+\author{ChatGPT}\date{}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Global Strict Monotonicity of the Ground-State\\[2pt]
+Electron Volume Density of Neutral Lithium\par}
+\medskip{\large ChatGPT\par}
+\end{center}
+
+\begin{abstract}
+Neutral lithium ($N=Z=3$) is the lightest Coulomb atom in which Pauli antisymmetry forces spatial nodes and opens a second principal shell whose $2s$ lobe rises beyond its radial node. Positivity-based methods that prove density monotonicity for two-electron atoms break down, while the shell transition near $r\approx 2.24\,a_0$ flattens the logarithmic slope of the volume density so sharply that high-precision energy bounds alone do not determine the sign of $\rho'(r)$. Taking as external input the three-electron helium operator bound $T-2V+W\ge -2.903724674$\,Ha of Shelley, Yang, and Tartakovsky, we prove that every normalized nonrelativistic ground state of neutral lithium has total orbital angular momentum $L=0$, spherically symmetric volume density $\rho(r)$, and strictly negative radial derivative $\rho'(r)<0$ for all $r>0$. The proof combines negative-order Sobolev residual weighting ($H^{-1}$ heat-kernel control), a radially averaged exterior energy-flux identity bridging $[0.03, 2.14]\,a_0$ without bounding normal derivatives of the wavefunction error, an interior energy estimate on $[0,0.03]\,a_0$, and an outer Riccati differential barrier on $[2.14,\infty)\,a_0$ powered by the exact spectral gap and mean-square radius of the $\mathrm{Li}^+$ core.
+\end{abstract}
+
+\section{Antisymmetry, shell flattening, and main theorem}
+
+In Hartree atomic units, the fixed-nucleus, nonrelativistic three-electron Hamiltonian for neutral lithium ($Z=3$) is
+\begin{equation}\label{eq:Hli}
+ H = T - 3V + W, \qquad
+ T = -\frac{1}{2}\Delta_{\RR^9}, \qquad
+ V = \sum_{i=1}^3 \frac{1}{|x_i|}, \qquad
+ W = \sum_{1\le i<j\le 3}\frac{1}{|x_i-x_j|},
+\end{equation}
+acting on totally antisymmetric spin-$\frac{1}{2}$ wavefunctions $\Psi$. Denote by $\rho$ the spin-summed one-electron volume density normalized to $\int_{\RR^3}\rho = 3$, and by $\bar\rho(r)$ its spherical average.
+
+The question whether atomic ground-state volume densities decrease monotonically away from the nucleus dates back to \cite{weinstein,outer,ober}. For two electrons, the ground state is strictly positive and symmetric, permitting path-reflection and flux-comparison arguments. In lithium, the two same-spin electrons force sign changes in every spatial component, and the $2s$ orbital creates an outer lobe rising beyond its node. Conventional variational calculations achieve microhartree energy accuracy, yet a tiny $L^2$ error in the wavefunction can carry a large local gradient near Coulomb cusps or across the $1s/2s$ transition shoulder around $r\approx 2.235\,a_0$, masking the sign of $\rho'(r)$.
+
+\begin{theorem}[Global monotonicity of neutral lithium]\label{thm:li}
+Assume the three-electron fermionic operator lower bound
+\begin{equation}\label{eq:syt_input}
+ T - 2V + W \ge -2.903724674\ \mathrm{Ha}
+\end{equation}
+established in \cite[Sections~5--6]{syt}. Then every normalized ground state of \eqref{eq:Hli} transforms in the unique $L=0$ spatial representation (with spin multiplicity $2$), its spin-summed volume density $\rho(r)$ is spherically symmetric, and
+\begin{equation}
+ \rho'(r) < 0 \qquad \text{for all } r \in (0,\infty).
+\end{equation}
+\end{theorem}
+
+The external spectral inequality \eqref{eq:syt_input} is used as a literature theorem and is not re-certified here; it carries the non-binding threshold of $\mathrm{He}^-$, whereas the two-electron helium ground energy alone does not suffice to isolate the lithium $1s^2 2s$ subspace. All remaining arithmetic steps are checked in exact rational and outward-rounded 220--225-bit Arb ball arithmetic by \texttt{certify.py}, using exact integer Hylleraas and explicitly correlated Gaussian (ECG) tables alongside archived 9D Gaussian heat-kernel and radial-slice enclosures in \texttt{li\_certificates.json} (see \texttt{AUDIT.md} for the exact boundary between re-run and archived numerical steps).
+
+\section{Spectral isolation and negative-Sobolev error control}
+
+Restrict first to the $S_z=\frac{1}{2}$, $M_L=0$ joint symmetry sector in the spatial representation $\uparrow\uparrow\downarrow$ (antisymmetric under $P_{12}$ exchanging $x_1$ and $x_2$). Every spin and orbital multiplet appears in this sector; once a single one-dimensional spatial eigenspace below threshold is isolated, rotational and spin invariance recover the full $L=0$ doublet.
+
+Set $z := -7.478060$\,Ha, $q := H - z$, and $a := 3/8$. Rescaling \eqref{eq:syt_input} in length to absorb $5/8$ of the kinetic energy gives the hydrogenic comparison operator
+\begin{equation}\label{eq:comp}
+ q \ge A := aT - V + c, \qquad
+ c := 7.478060 - \frac{8}{5}(2.903724674) = 2.8321005216.
+\end{equation}
+The single-particle comparison charge is $Q := 1/a = 8/3$, with hydrogenic eigenvalues $-1/(2an^2)$. By Pauli exclusion, on the orthogonal complement of the two configurations $1s^2 2s$ and $1s^2 2p_0$ the lowest three-electron sum uses at most $19/(18a)$, leaving a strict positive gap $A \ge c - 19/(18a) > 1/58$. Hence at most one even-parity $S$ state and one odd-parity $P$ state can lie below $z$.
+
+\paragraph{Eliminating odd-parity $P$ states.}
+Choose $a' := 0.373$ and let $p$ be the normalized $1s^2 2p_0$ determinant at charge $1/a'$. Within the odd-parity sector,
+\[
+ q \ge 0.002\,T + c - \frac{19}{18a'} - \frac{5}{72a'}|p\rangle\langle p|.
+\]
+Introducing the negative-Sobolev norm $\norm{R}_{-1}^2 := \langle R, J^{-1}R\rangle$ with $J := T + 1/25$, the archived $P$-state trial vector $v$ and source $f$ satisfy $q[v]>0.084$, $\norm{qv+f}_{-1}^2 < 0.00016$, and $c - \frac{19}{18a'} - \frac{5}{72a'}(1 - |\langle p,f\rangle|^2/\norm{f}^2) > 0.002/25$. Thus on $w\perp f$ we have $q[w]\ge 0.002 J[w]$ and $|q(v,w)|^2 \le 0.08\,q[w]$; completing the square over $\lambda v + w$ proves $q > 0$ on the entire odd-parity sector.
+
+\paragraph{Unique $L=0$ ground state and split Hilbert-space error.}
+The normalized even-parity $900$-term ECG trial state $u$ satisfies
+\begin{equation}\label{eq:Sres}
+ 0 < \delta := -q[u] < 2\times 10^{-7}, \qquad
+ \norm{R}^2 < 0.105, \qquad
+ \norm{R}_{-1} < 0.0004, \qquad
+ T[u] < 7.5,
+\end{equation}
+where $R := qu$. Here $\norm{R}_{-1}^2$ is bounded from above by representing $(T+0.04)^{-1}$ as a Laplace integral of the heat kernel $F(s) = \langle R, e^{-sT}R\rangle$, evaluated by log-time Poisson summation ($h=\ln 4$, $-15\le j\le 3$) with analytic geometric tails. Weighting by $(T+0.04)^{-1}$ suppresses high-momentum cusp mismatch in the Gaussian basis while keeping low-frequency deformation errors sharply visible. Since $E = \inf\sigma(H) < z$ and only the $1s^2 2s$ channel can go negative, the ground state is unique in this sector with $L=0$ and spherical density $\rho(r)$.
+
+Scale the real exact ground state $\Psi$ to have the same projection onto $1s^2 2s$ as $u$, and decompose $\Psi = u + e$ with $e = e_c + e_b$, where $e_c = \frac{1-P_{12}}{\sqrt{2}}\phi(x_1)h(x_2)\phi(x_3)$ is the core-preserving projection ($\phi$ is the charge-$Q$ $1s$ orbital, $h\perp\{1s,2s\}$) and $e_b$ has at most one $1s$ electron. Setting $X^2 := A[e_c]$ and $Y^2 := A[e_b]$, the hydrogenic spectrum yields
+\begin{equation}\label{eq:XYkin}
+ \norm{h}^2 \le 58X^2, \qquad \norm{e_b} \le 1.1\,Y, \qquad
+ T[h] \le 50X^2, \qquad T[e_b] \le 25Y^2.
+\end{equation}
+For the core-preserving residual $\langle R, e_c\rangle$, replacing $\phi$ by a $9$-Gaussian core approximation $b$ (with certified $L^2$/$H^1$ errors $e_0, e_1$), contracting $R$ against $\sqrt{2}b(x_1)b(x_3)$ to a radial function $F_0(r)$ with primitive $A_0(r) = \int_0^r s^2 F_0(s)\dd s$, and integrating by parts gives $|\langle F_0,h\rangle| \le \sqrt{8\pi\int_0^\infty A_0(r)^2 r^{-2}\dd r}\,\sqrt{T[h]}$, certified by log-trapezoidal quadrature on the strip $|\mathrm{Im}\ln r|\le\pi/6$. Combining with the $H^{-1}$ bound on $e_b$ gives $|\langle R,e\rangle|\le \eta_c X + \eta_b Y$ ($\eta_c = 0.00078$, $\eta_b = 0.00201$). Bootstrapping $q[\Psi] = -D\norm{\Psi}^2$ ($D:=z-E>0$) and $q[e] = -\langle R,e\rangle - D\langle\Psi,e\rangle$ yields
+\begin{equation}\label{eq:errbounds}
+ D < 6\times 10^{-6}, \quad
+ X < 0.00155, \quad Y < 0.00215, \quad
+ \norm{e} < m := 0.0121, \quad \sqrt{T[e]} < k := 0.0442.
+\end{equation}
+
+\section{Averaged spherical-flux bridge and near-nucleus control}
+
+With spherical slice measure $\dd\mu_i = s^2\dd\omega_i\dd x_{\ne i}$ on $|x_i|=s$, define
+\begin{equation}
+ P_w(s) := \sum_{i=1}^3 \int w^2\dd\mu_i, \qquad
+ U_w(s)^2 := \sum_{i=1}^3 \int |\partial_{r_i}w|^2\dd\mu_i, \qquad
+ b_s(w) := -\frac{1}{2}\sum_{i=1}^3 \int w\,\partial_{r_i}w\dd\mu_i,
+\end{equation}
+so $P_w = 4\pi s^2\bar\rho_w$ and $b_s(w) = -\pi s^2\bar\rho_w'(s)$. Every Coulomb eigenfunction lies in $H^2$ by Hardy's inequality, making $s\mapsto b_s(\Psi)$ continuous on $(0,\infty)$. Along each radial half-line, $\int w^2\dd\mu_i \le \norm{w}\norm{\nabla_i w}$; applying this to $e_c$ (whose three orbital terms are orthogonal) and $e_b$ bounds the error slice by $\sqrt{P_e(s)}\le M(s)$ uniformly in terms of \eqref{eq:errbounds}.
+
+To avoid estimating the normal derivative $\partial_{r_i}e$ on $|x_i|=s$, set $\Theta_s := \sum_{i=1}^3 \one_{|x_i|>s}$ and let $B_s(w)$ be the quadratic form of $H-E$ weighted by $\Theta_s$. Green's formula gives $B_s(w) = b_s(w) + \langle\Theta_s w, (H-E)w\rangle$; in particular $B_s(\Psi) = b_s(\Psi)$. Expanding $\Psi = u+e$ and transferring derivatives onto $u$ gives
+\begin{equation}\label{eq:bs_id}
+ b_s(\Psi) \ge b_s(u) - U_u(s)M(s) + B_s(e) + \langle\Theta_s(u+2e), R\rangle - 3Dm^2.
+\end{equation}
+Dropping the nonnegative exterior kinetic energy, electron repulsion, and using $H_{\mathrm{ion}}\ge E_2 > E$ gives $B_s(e) \ge -3\langle V\rangle_e \ge -6\sqrt{9/8}\,km$, and the same step on a shell $r\le s$ yields $b_r(\Psi) \ge b_s(\Psi) - \frac{3}{r}\int_r^s P_\Psi(v)\dd v$.
+
+Averaging \eqref{eq:bs_id} over $s\in[r,r+h]$ replaces the discontinuous indicator $\Theta_s$ by an $H^1$ linear ramp, enabling $\norm{R}_{-1}<0.0004$ to control the residual pairing via the Leibniz rule. On any panel $r\in[l,d]$, letting $p, M_*, U_*, b_*$ enclose $\sqrt{P_u}, M, U_u, b_s(u)$ over $[l,d+h]$, we obtain
+\begin{equation}\label{eq:bridge}
+\begin{aligned}
+ b_r(\Psi) \ge\ & b_* - U_* M_* - 6\sqrt{9/8}\,km - 3Dm^2 - \frac{3}{2}\delta - 3(\eta_c\cdot 0.00155 + \eta_b\cdot 0.00215)\\
+ &- 0.0004\left[\frac{3}{2}\bigl(\sqrt{7.54} + 2\sqrt{k^2+m^2/25}\bigr) + \frac{p+2M_*}{\sqrt{2h}}\right]
+ - \frac{3h}{2l}(p+M_*)^2.
+\end{aligned}
+\end{equation}
+Using binary-grouped radial Gaussian envelopes valid across entire subintervals (no grid sampling gaps), \texttt{certify.py} verifies that the right-hand side of \eqref{eq:bridge} exceeds $0.0005$ (minimum certified value $0.0008288$ near $r=1.876\,a_0$) across $165$ adaptive panels covering $[0.03, 2.14]\,a_0$ (Figure~\ref{fig:bridge}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/flux_bridge.pdf}
+\caption{Interior flux-bridge certification on $[0.03, 2.14]\,a_0$. \textbf{a}: Trial spherical flux $b_r(u)$ (dashed) and certified lower bound \eqref{eq:bridge} on the exact flux $b_r(\Psi)$ (solid), reaching its tightest positive margin $0.000829$ near $r=1.88\,a_0$. \textbf{b}: Fractional breakdown of the certified error budget relative to $b_r(u)$ across all $165$ radial panels, showing how the $H^{-1}$ residual mask and slice cross term stay strictly below $b_r(u)$ throughout the $1s/2s$ transition.}
+\label{fig:bridge}
+\end{figure}
+
+\paragraph{Near-nucleus region $[0, 0.03]\,a_0$.}
+From $(H-E)e = -R - Du$ and Hardy bounds for $-3V$ and $W$, we obtain $\norm{\Delta e} < 2.2$. A weighted Fourier Cauchy--Schwarz estimate bounds the pointwise slice norm uniformly by $\sup_x \sum_i \norm{e(x_i=x,\cdot)}^2 \le \norm{\nabla e}\norm{\Delta e}/(2\pi) < 0.15^2$, while the radial half-line Poincar\'e inequality on $s\nabla e$ gives $\sum_i\int_{|x_i|<r}|\nabla e|^2 \le 4r^2\norm{\Delta e}^2/\pi^2$. On $r\in(0, r_0]$ ($r_0=0.03$), enclosing the trial density $\rho\in[\rho_-,\rho_+]$ and full kinetic slice $K_+$ over $30$ subintervals, the interior energy identity $-b_r(\Psi)$ gives
+\begin{equation}
+ \frac{b_r(\Psi)}{r^2} \ge 6\pi L^2 - \frac{k_0^2}{2} - 6m_0 k_0 - 7.48 m_0^2 > 0,
+\end{equation}
+where $L = \sqrt{\rho_-}-0.15 > 0$, $m_0 = \sqrt{4\pi r_0/3}(\sqrt{\rho_+}+0.15)$, and $k_0 = \sqrt{4\pi r_0 K_+/3} + 4.4/\pi$. Thus $\rho'(r)<0$ on $(0, 2.14]\,a_0$.
+
+\section{Ion-gap screening and outer Riccati barrier on \texorpdfstring{$[2.14,\infty)\,a_0$}{[2.14, infty) a0}}
+
+To cover the $2s$ shoulder at $r\approx 2.235\,a_0$ and all $r\ge 2.14\,a_0$, unscreened comparison $H_2 - E_2 + V \ge 0$ fails until $r > 3/I \approx 15.2\,a_0$. Instead, we retain the excitation cost of polarizing the $\mathrm{Li}^+$ core. Let $H_2$ be the two-electron spatial Hamiltonian for $Z=3$, $\phi$ its unique positive normalized ground state, $E_2$ its ground energy, and $V = |X-y_1|^{-1} + |X-y_2|^{-1}$ at $|X|=r$.
+
+\begin{lemma}[Certified $\mathrm{Li}^+$ gap, ionization energy, and screened comparison]\label{lem:outer}
+The two-electron $\mathrm{Li}^+$ ion and neutral $\mathrm{Li}$ satisfy
+\begin{equation}\label{eq:li_consts}
+ I := E_2 - E_3 \ge 0.19774, \qquad
+ H_2 - E_2 \ge g(1 - |\phi\rangle\langle\phi|)\ \ (g = 1.65), \qquad
+ M := \langle\phi, |y_1|^2\phi\rangle < 0.48.
+\end{equation}
+Consequently, for every $r\ge 2.14\,a_0$, $H_2 - E_2 + V \ge k(r) := \frac{2r}{r^2 + 0.16}$.
+\end{lemma}
+\begin{proof}
+Dropping electron repulsion places the first excited spatial threshold of $H_2$ above $-9/2 - 9/8 = -45/8$. Evaluating an explicit degree-$8$ Hylleraas trial state
+\[
+ f(r_1,r_2,d) \propto e^{-2.7(r_1+r_2)}\!\sum_{i+j+k\le 8} c_{ijk}\,r_1^i r_2^j d^k
+\]
+in $220$-bit Arb arithmetic at $E_* = -7.279913$ gives
+\[
+ \mu = \langle f,H_2 f\rangle < -7.2799, \quad
+ \norm{(H_2-E_*)f} < 0.021, \quad
+ \norm{r_1(H_2-E_*)f} < 0.0063, \quad
+ \norm{r_1 f} < 0.669.
+\]
+Temple's inequality \cite{temple} certifies $-7.2802 < E_2 < -7.2799$, yielding $g = 1.65 < -45/8 - E_2$. By weighted IMS localization on $p = \min(r_1, L)$ applied to $\delta = \phi - f$ ($\norm{\delta}<0.013$), $D_L := \norm{p\delta}$ satisfies
+\[
+ 1.65\bigl[D_L^2 - 0.013^2(0.669+D_L)^2\bigr] \le D_L(0.0063 + 0.0003\cdot 0.669) + \frac{0.013^2}{2},
+\]
+forcing $D_L < 0.015$ and hence $M \le (0.669+0.015)^2 < 0.48$. Independently, evaluating the integer $3$-electron ECG basis derived from \cite{sytdata} in $220$-bit Arb arithmetic gives $E_3 < -7.47794$, hence $I \ge 0.19774$.
+
+For $r\ge 2.14$, set $b := g - k(r) > 0$. By weighted Cauchy--Schwarz, $H_2 - E_2 + V \ge k(r)$ follows from $g\langle\phi, (b+V)^{-1}\phi\rangle \le 1$. Writing $\bar d = (d_1+d_2)/2$, harmonic-arithmetic comparison gives $(b+V)^{-1} \le h(\bar d)$ with $h(t) = t/(bt+2)$ increasing and concave. Rotational symmetry of $\phi$ gives spherical distance averages $\le r + s^2/(3r)$, so Jensen's inequality yields $\langle (b+V)^{-1}\rangle_\phi \le h(r + M/(3r)) \le h(r + 0.16/r) = 1/g$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/outer_barrier.pdf}
+\caption{Outer-region Riccati certification on $[2.14,\infty)\,a_0$. \textbf{a}: Exact integer Riccati upper bound $2(q(r)-1/r)$ on $\rho'(r)/\rho(r)$ compared with an illustrative CCSD/cc-pCVTZ curve (not used in the proof), certifying strict negativity at $r=2.14\,a_0$ and $\rho'/\rho < -0.1114\,a_0^{-1}$ at the shoulder $r=2.235\,a_0$. \textbf{b}: Screened radial curvature $F(r) = 2(I - 3/r + 2r/(r^2+0.16))$ versus the unscreened bound $2(I-3/r)$, illustrating how core spectral-gap screening brings positive curvature inward by nearly $10\,a_0$.}
+\label{fig:outer}
+\end{figure}
+
+Setting $v(r) := r\sqrt{\bar\rho(r)} > 0$ (strict positivity by \cite{positivity}), the radial Hoffmann-Ostenhof inequality \cite{outer} with Lemma~\ref{lem:outer} yields
+\begin{equation}\label{eq:vdd}
+ v''(r) \ge F(r)v(r), \qquad F(r) := 2\left(0.19774 - \frac{3}{r} + \frac{2r}{r^2 + 0.16}\right) \qquad (r\ge 2.14),
+\end{equation}
+with $F'(r) \ge 2/r^2 > 0$ (Figure~\ref{fig:outer}b). Setting $q(r) \equiv -0.45$ for $r\ge 12$ (where $0.45^2 < F(12)$) and propagating a continuous piecewise-linear barrier backward across $98{,}600$ equal steps of width $10^{-4}$ in exact integer arithmetic on $[2.14, 12]$ certifies
+\begin{equation}
+ q' + q^2 \le F(r), \qquad q(r) < \frac{1}{r} \qquad \text{for all } r \ge 2.14,
+\end{equation}
+with $q(2.14) = 0.464012570508 < 1/2.14$. If $w := v' - qv$ were ever positive at some $r_1\ge 2.14$, then $w' + qw \ge 0$ would keep $w>0$ for all $r\ge r_1$ and force $v$ to grow at least like $e^{0.45r}$ on $[12,\infty)$, contradicting $v\in L^2$. Therefore $v'/v \le q < 1/r$ everywhere on $[2.14,\infty)$, giving $\rho'(r)/\rho(r) = 2(v'/v - 1/r) \le 2(q(r) - 1/r) < 0$ (in particular $\rho'(2.235)/\rho(2.235) < -0.1114\,a_0^{-1}$, Figure~\ref{fig:outer}a). Joining $[0,0.03]$, $[0.03,2.14]$, and $[2.14,\infty)$ completes the proof of Theorem~\ref{thm:li}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

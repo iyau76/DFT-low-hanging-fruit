@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "008",
+  "title": "任意主壳层填充下氢样体密度的严格单调性与多电子原子大核电荷定理",
+  "kind": "解析证明与区间界",
+  "statement": "任意有限电子数与任意主壳层填充下的氢样基态球平均体密度全空间严格递减；对每个固定 N，充分大 Z 下的精确相互作用基态保持该结论，而双电子核尖点左界在 3<=N<=9 即告失效。",
+  "hypotheses": [
+    "固定点核、三维非相对论、无外场、自旋 1/2 费米子",
+    "先固定有限电子数 N，再取足够大核电荷 Z > Z_0(N)"
+  ],
+  "requires": [],
+  "check": "闭壳望远镜恒等式、n<=10 Bernstein 证书、8<=n<=511 ODE 区间包围、波核谱投影与外转折点比较",
+  "manual": "单粒子氢样径向方程、一维波动方程有限传播速度与谱演算、H^2 强收敛及远区正曲率比较；Friesecke–Goddard 极限占据系数。",
+  "output": "CERTIFIED: hydrogenic shell monotonicity for all n >= 2 (Bernstein n <= 10, ODE 8 <= n <= 511, wave-kernel bulk, turning-point edge) and second-shell slope bounds",
+  "formalized": false
+}
